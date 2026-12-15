@@ -95,7 +95,7 @@
 .project-grid .card div::after { display: none; }
 .project-grid .card h3 { font-size: .96rem; color: var(--wine); }
 .project-grid .card p { font-size: .82rem; line-height: 1.35; margin-top: .15rem; }
-.project-grid .card img, .project-grid .studio-cover { aspect-ratio: 2.45; }
+.project-grid .card img { aspect-ratio: 2.45; }
 @media (max-width: 600px) {
   #overview { padding: .75rem .45rem 0; }
   .filters { gap: .4rem; }
@@ -191,12 +191,6 @@
   pointer-events: none;
 }
 .gallery-controls > button { pointer-events: auto; }
-.divSlides .studio-cover {
-  aspect-ratio: 16 / 9;
-  text-align: center;
-  font: 600 clamp(1.05rem, 2vw, 1.6rem)/1.5 "Playfair Display", Georgia, serif;
-  padding: 1rem;
-}
 .divSlideshowProject .project-position button { width: 24px; }
 .story-heading, .story-facts, .story-links {
   display: flex;
@@ -303,3 +297,6 @@
 @media (max-width: 860px) {
   .filters button { padding-inline: .8rem; }
 }
+
+.story-heading .project-origin { max-width: 46ch; margin-top: .6rem; font-size: 1rem; font-weight: 400; line-height: 1.5; }
+.project-origin a { text-decoration: underline; text-underline-offset: .15em; }

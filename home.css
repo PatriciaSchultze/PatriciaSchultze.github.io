@@ -204,7 +204,7 @@ summary::-webkit-details-marker { display: none; }
   z-index: 1;
   box-shadow: 0 12px 30px #38281938, 0 3px 8px #38281920;
 }
-.cards .card :is(img, .studio-cover) { aspect-ratio: 1.6; }
+.cards .card img { aspect-ratio: 1.6; }
 .cards .card[data-position="-1"], .cards .card[data-position="1"] {
   visibility: visible;
   opacity: .68;

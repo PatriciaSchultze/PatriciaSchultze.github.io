@@ -96,42 +96,6 @@ function syncNavigation() {
 grid.addEventListener('scrollend', syncNavigation);
 new ResizeObserver(syncNavigation).observe(grid);
 
-// Studio and production references are available only in the local working copy.
-function addPreviewSlides(slides, files) {
-  slides.querySelector('.studio-cover')?.remove();
-  for (const [file, description] of files) {
-    const image = new Image();
-    image.alt = description;
-    image.loading = 'lazy';
-    image.src = '.local-preview/' + file;
-    slides.append(image);
-  }
-}
-
-if (localPreview) {
-  const [overview, contribution] = library.querySelectorAll('#secSelina .divSlides');
-  addPreviewSlides(contribution, [
-    ['image(20261214-162922).webp', 'Pause menu in the VR environment'],
-    ['image(20261214-161139).webp', 'Subtitles during dialogue']
-  ]);
-  addPreviewSlides(overview, [
-    ['selina-atrium.png', 'A room turned sideways beneath a glass roof'],
-    ['selina-courtyard.png', 'A courtyard with domed towers under a starry sky'],
-    ['selina-music-room.png', 'A colourful dance floor beside giant piano keys'],
-    ['selina-hall.png', 'A mechanical ring and a narrow walkway leading to a throne'],
-    ['image(20261214-161223).webp', 'The team at Trotzkind']
-  ]);
-  addPreviewSlides(library.querySelector('#secPurrfect .contribution .divSlides'), [
-    ['GeneralMiroBoardOverview.webp', 'Miro planning overview'],
-    ['GeneralMiroPlanning.webp', 'Planning notes'],
-    ['work-breakdown.jpg', 'Work breakdown structure'],
-    ['MilestonGoalsPurrfect.webp', 'Milestone goals'],
-    ['VerticalSliceToDosPurrfect.webp', 'Vertical slice tasks'],
-    ['CalenderPurrfect.webp', 'Project calendar'],
-    ['purrfectCatchTaiga - Kopie.webp', 'Taiga task board']
-  ]);
-}
-
 function setupGallery(container) {
   const slides = [...container.querySelector('.divSlides').children];
   for (const image of container.querySelectorAll('.divSlides > img')) {
