@@ -17,7 +17,8 @@ main { --inset: max(6vw, calc((100% - 1060px) / 2)); }
 h1 { margin: 0 0 1.4rem; font-size: clamp(2.7rem, 5vw, 4.3rem); }
 h1::after { margin: .32em 0 0; }
 p + p { margin-top: .85rem; }
-.profile .button { margin-top: 1.4rem; }
+.profile-downloads { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.4rem; }
+.profile-downloads .button { white-space: normal; text-align: center; }
 .topics {
   display: flex;
   flex-wrap: wrap;
