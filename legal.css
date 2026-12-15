@@ -1,0 +1,6 @@
+main { width: min(100% - 2 * var(--gutter), 72ch); margin: 0 auto 4rem; overflow-wrap: anywhere; }
+main section { padding-top: 2.5rem; }
+main section + section { margin-top: 2.5rem; border-top: 1px solid var(--line); }
+main p, main address { margin-top: 1rem; font-style: normal; }
+main h3 { margin-top: 1.75rem; color: var(--wine); }
+main a { color: var(--teal); text-decoration: underline; text-underline-offset: .18em; }

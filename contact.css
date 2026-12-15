@@ -1,137 +1,47 @@
-#secContactMain{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 10%;;
+body { display: flex; flex-direction: column; min-height: 100svh; }
+main { flex: 1; display: flex; flex-direction: column; }
+main .focus {
+  flex: 1;
+  background: var(--light-section);
+  margin-bottom: 0;
+  align-content: center;
+  padding-block: clamp(1.25rem, 3.5vw, 3.5rem);
+  font-size: .95rem;
 }
-
-.divHalfContact{
-    display: flex;
-   
-    width: 100%;
-    height: 50%;
+.focus h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
+.focus h3 { font-size: 1rem; }
+.focus .skills { gap: 1.15rem; }
+.focus .skills :is(p, ul) { font-size: .91rem; }
+.focus .skills, .focus details > ul { margin-top: 1rem; }
+.contact-links {
+  background: var(--warm-section);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
+  font-style: normal;
 }
-
-#divUpper{
-    display: flex;
-    justify-content: flex-start;
-    flex-direction: column;
-    align-items: center;
-    position: relative;
+.contact-links a {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: .5rem clamp(1rem, 10vw - 3.5rem, 5rem);
+  color: #111;
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  font-weight: 600;
+  overflow-wrap: anywhere;
 }
-
-
-.divQuarter{
-    display: flex;
-    align-items: start;
-    justify-content: center;
-    width: 50%;
-    height: 100%;
-    position: relative;
-    flex-direction: column;
+.contact-links a + a { border-left: 1px solid var(--line); }
+.contact-links .contact-icon { width: 2.8em; height: 2.8em; }
+.contact-links strong {
+  display: block;
+  margin-bottom: .35rem;
+  font: 700 clamp(2rem, 3vw, 2.8rem)/1.2 "Playfair Display", Georgia, serif;
+  color: var(--wine);
 }
-
-#divQuarterUpper{
-    
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
+.contact-links a:hover span { text-decoration: underline; text-underline-offset: .25rem; }
+@media (max-width: 720px) {
+  .contact-links { display: grid; gap: 1.25rem; }
+  .contact-links a { padding: 0; gap: .65rem; font-size: clamp(.95rem, 4.5vw, 1.1rem); }
+  .contact-links a + a { border: 0; }
 }
-
-.hContactMiddle{
-    font-size: 45px;
-    font-weight: 900;
-    margin-bottom: 35px;
-    border-bottom: 2px solid rgba(0, 0, 0, 0.103);
-}
-
-
-#divContactBothMiddle{
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    width: 100%;
-    gap: 20px;
-}
-
-.divContactMiddle{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    height: 100%;
-    border-bottom: 2px solid rgba(0, 0, 0, 0.382);
-    border-radius: 1px;
-    width: 45%;
-    box-sizing: border-box;
-    padding-bottom: 5px;
-}
-
-.pContactTitleMiddle{
-    font-size: 27px;
-    margin-bottom: 5px;
-    height: 35px;
-}
-
-#imgMail{
-    height: 22px;
-}
-
-.pContactTextMiddle:hover{
-    text-decoration: underline;
-}
-
-.pContactTextMiddle{
-    font-size: 20px;
-    color: rgb(0, 132, 138);
-}
-
-#divLower{
-    display: flex;
-    position: relative;
-    bottom: 10px;
-    left: 25px;
-}
-
-#divQuarterLower{
-   left: 3%;
-   
-}
-
-.hLooking{
-    font-size: 20px;
-    margin: 3px;
-}
-
-#pInternship{
-    font-size: 35px;
-    color: brown;
-    font-weight: bolder;
-}
-
-
-#ulLooking{
-    box-sizing: border-box;
-    margin: 20px;
-}
-
-.liLooking{
-    list-style-type: circle;     
-    position: relative;
-    left: 30px;
-    font-size: 18px;
-}
-
-#divQuarterMainLooking{
-    right: 3%;
-}
-
-.divLegal{
-    padding: 20px;
-}
-.hLegal{
-    margin-top: 10px;
-}
-

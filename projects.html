@@ -3,1508 +3,726 @@
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Patricia Schultze - Game Programmer</title>
-        <link rel="stylesheet" type="text/css" href="patriciaSchultze.css">
-        <link rel="stylesheet" type="text/css" href="projects.css">
-        <link rel="stylesheet" type="text/css" href="breakpoints.css">
-        <link rel="stylesheet" type="text/css" href="projectsBreakpoint.css">
+        <title>Projects | Patricia Schultze</title>
+        <link rel="stylesheet" href="home.css">
+        <link rel="stylesheet" href="project-cards.css">
+        <link rel="stylesheet" href="projects.css">
+        <script defer src="project-cards.js"></script>
+        <script defer src="projects.js"></script>
         <link rel="icon" type="image/x-icon" href="/images/LogoPS.jpg">
-
-
-        <!-- font embedding -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,200&display=swap" rel="stylesheet"> 
-        
-
+        <link rel="stylesheet" href="header.css">
+        <script defer src="header.js"></script>
+        <script defer src="footer.js"></script>
     </head>
 
     <body>
-        <!-- head /--> 
-        <header id="header">
-            <ul id="ulHeader">
-                <li><a class="headerLinks" href="index.html">HOME</a></li>
-                <li><a class="headerLinks activeHeaderLink" href="projects.html">PROJECTS</a></li>
-                <li><a class="headerLinks" href="index.html"> <img id="logo" src="images/LogoPS.jpg" alt="Logo - Patricia Schultze"> </a> </li>
-                <li><a class="headerLinks" href="contact.html">CONTACT</a></li>
-                <li><a class="headerLinks" href="about.html">ABOUT</a></li>
-            </ul>
-        </header>
+        <header class="site-header"></header>
 
 
-
-        <!-- middle section ..................................................................................................................../--> 
-        <div id="headerSpace"></div>
-
-        <div id="LandscapeWarning">
-            <p>Please turn your phone into landscape mode </p>
-            <p style="text-shadow: 0px 0px 10px rgb(0, 0, 0);">(portait mode will be available when I have time <font size = "-1">(-> this will happen very far in the future))</p>
-        </div>
-
-
-        <!-- sider ..................................................................................................................../--> 
-        <div id="divSiderNav">
-            <ul id="ulSider">
-                <div class="divSider" id="divGroup">
-                    <p class="pSider">Group Projects</p>
-                    <div class="divSiderLinks">
-                        <a class="aSiderLinks" href="#secMansion">Mansion of Time</a>
-                        <a class="aSiderLinks" href="#secHopsie">Hopsie Flopsie</a>
-                        <a class="aSiderLinks" href="#secDuoDash">Duo Dash</a>
-                    </div>
+        <main class="content">
+            <div id="overview">
+                <h1 class="sr-only">Projects</h1>
+                <div class="filters" role="group" aria-label="Filter projects"></div>
+                <div class="project-strip" role="group" aria-label="Browse projects">
+                    <button aria-label="Previous projects" aria-controls="project-list">‹</button>
+                    <div class="project-grid" id="project-list"></div>
+                    <button aria-label="Next projects" aria-controls="project-list">›</button>
                 </div>
-                <div class="divSider" id="divWebsites">
-                    <p class="pSider">Website</p>
-                    <div class="divSiderLinks">
-                        <a class="aSiderLinks" href="#secPension">Pension Schultze</a>
-                        <a class="aSiderLinks" href="#secPortfolio">My Portfolio</a>
-                    </div>
+                <div class="project-range" hidden>
+                    <input type="range" min="0" value="0" aria-label="Scroll through projects" aria-controls="project-list">
                 </div>
+            </div>
+            <div id="project-detail"></div>
+            <nav class="project-actions" aria-label="Project navigation">
+                <a class="project-nav-link" href="#overview">↑ All projects</a>
+                <a class="project-nav-link" id="next-project">Next project →</a>
+            </nav>
+        </main>
+        <footer class="site-footer"><noscript><a href="legal.html" lang="de">Impressum &amp; Datenschutz</a></noscript></footer>
 
-                <div class="divSider" id="Group">
-                    <p class="pSider">Robot</p>
-                    <div class="divSiderLinks">
-                        <a class="aSiderLinks" href="#secCutter">Carrot Cutter</a>
+        <template id="project-library">
+            <section class="secProjects project-story" id="secPurrfect">
+                <header class="story-heading">
+                    <div>
+                        <h2>Purrfect Catch</h2>
+                        <p>Fishing and dungeon crawling · Unity</p>
                     </div>
-                </div>
-                <div class="divSider" id="Group">
-                    <p class="pSider">Narrative</p>
-                    <div class="divSiderLinks">
-                        <a class="aSiderLinks" href="#secTunnels">The Tunnels</a>
-                        <!-- <a class="aSiderLinks" href="#secStories">Short Stories</a> -->
-                    </div>
-                </div>
-                <div class="divSider" id="Group">
-                    <p class="pSider">Other</p>
-                    <div class="divSiderLinks">
-                        <a class="aSiderLinks" href="#secFireWater">Fire Water</a>
-                        <a class="aSiderLinks" href="#secFirstUnreal">First Unreal Game</a>
-                    </div>
-                </div>
-            </ul>
-        </div>
-
-
-
-        <!-- viewport ..................................................................................................................../--> 
-        <div class="section1" id="divProjects">
-
-            
-
-            <!-- Mansion of Time ..................................................................................................................../--> 
-            <!-- Mansion of Time ..................................................................................................................../-->       
-            <!-- Mansion of Time ..................................................................................................................../--> 
-            <section class="secProjects" id="secMansion">
-                
-                <!-- Overview ..................................................................................................................../--> 
-                <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+                    <dl class="story-facts">
+                        <div><dt>Released</dt><dd>November 2025</dd></div>
+                        <div><dt>Team</dt><dd>12 people</dd></div>
+                        <div><dt>Role</dt><dd>Producer</dd></div>
+                        <div><dt>Platform</dt><dd>Steam</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Purrfect Catch overview">
                         <div class="divSlides">
-                            <iframe src="https://www.youtube.com/embed/lCr58DfvBDw?si=fiLaVDaETbqqlaRx" title="YouTube video player" frameborder="0"  referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <img loading="lazy" src="images/purrfect-catch-02.jpg" alt="The market on Whiskerback Island">
+                            <img loading="lazy" src="images/purrfect-island.jpg" alt="Arriving on Whiskerback Island">
+                            <img loading="lazy" src="images/purrfect-catch-03.jpg" alt="Fishing minigame">
+                            <img loading="lazy" src="images/purrfect-entrance.jpg" alt="The entrance to the first dungeon">
+                            <img loading="lazy" src="images/purrfect-catch-04.jpg" alt="Fighting in a dungeon">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Mansion of Time</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">"Mansion of Time" is a 2.5D point-and-click puzzle adventure game. <br>
-                                    In this game you are trapped in a time loop in the 1920s on Halloween. <br>
-                                    To return into your own time, you have to solve the puzzles and mysteries within the mansion and repair your time machine.</p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~6 months</li>
-                                <li class="liOverview">April 2024</li>
-                                <li class="liOverview">Uni Project 3rd Semester</li>
-                                <li id="liLinks">
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://nyrasaphira.itch.io/download-mansion-of-time">.exe</a>
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://alz113.itch.io/mansion-of-time">itch.io</a> 
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://drive.google.com/file/d/1Reo5lgcrtAqLmMUl-t1t7Gipx1iy4ZhT/view">PPX</a></li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>On Whiskerback Island, the fish you catch become your weapons in four dungeons. A hammerhead shark, for instance, makes a pretty good hammer.</p>
+                        <h3>How we worked</h3>
+                        <p>The leads and I mapped out milestones and dependencies in Miro. Everyone wrote their own tasks in Taiga and planned their week. Each week the leads reviewed the completed work.</p>
+                        <div class="story-links">
+                            <a href="https://store.steampowered.com/app/4065550/Purrfect_Catch/">View on Steam ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextMansion">We worked in a group of six. We were 2 programmers and 4 artists. <br>
-                                We had two 2D artists, one 3D artist and our art lead, who pretty much did anything else that was needed as well as the sound. The other two of us were programmers. <br>
-                                I was the producer of the team and next to organizing, talking to everyone, and planning, I also programmed. I did the entire UI and anything that came with it - I designed most of it, programmed the inventory and items, the dialogue system, the settings, the hints and trigger boxes and the saving system of the game. <br>
-                                In the very end then I pretty much worked within every other script as well to fix the bugs and to polish the game - I worked with the character movement, the interactable system, camera, the spawning, traps and puzzles and more. <br>
-                                It was our vision to create a game like the movies "Groundhog Day" and "Edge of Tomorrow", where the player has to learn step by step, what the right way is, pay attention to details and puzzle the solution together step by step. </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>My contribution</h3>
+                        <p>This was the largest team I’d worked with as a producer. I put together our production calendar and held regular one-on-ones. I also helped develop the characters and wrote the introduction and NPC dialogue.</p>
+                        <p>Reading a task in someone else’s words was a useful check on my own explanations. Sometimes we thought we’d agreed on a goal, but the card described something quite different. One-on-ones gave us time to catch those misunderstandings before they held up the team.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet MansionContentBullet" onclick="springeZuEintrag(0,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(1,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(2,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(3,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(4,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(5,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(6,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(7,11)">&#8226;</li>
-                                 <li class="bulletProject MansionContentBullet" onclick="springeZuEintrag(8,11)">&#8226;</li>
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Purrfect Catch — project details">
                         <div class="divSlides">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/Picture2.gif" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MansionOfTimepic.png" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MoT_charStyleGuide.png" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/Picture4.gif" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MoT_processRoom.png" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MoT_Room.png" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/Picture3.gif" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MoT_rooms.png" alt="">
-                            <img class="imgSlideProjects MansionContent" onclick="addingFullscreen()"  src="images/MoT_timeRewind.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,11)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,11)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel divDrittelMansion" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject" id="divSlideshowProjectMansion">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet MansionLearnBullet" onclick="springeZuEintrag(0,12)">&#8226;</li>
-                                 <li class="bulletProject MansionLearnBullet" onclick="springeZuEintrag(1,12)">&#8226;</li>
-                                 <li class="bulletProject MansionLearnBullet" onclick="springeZuEintrag(2,12)">&#8226;</li>
-                                 <li class="bulletProject MansionLearnBullet" onclick="springeZuEintrag(3,12)">&#8226;</li>
-                                 <li class="bulletProject MansionLearnBullet" onclick="springeZuEintrag(4,12)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects MansionLearn" onclick="addingFullscreen()" src="images/MoT_DiaChoose.png" alt="">
-                            <img class="imgSlideProjects MansionLearn" onclick="addingFullscreen()"  src="images/Mot_inventory.png" alt="">
-                            <img class="imgSlideProjects MansionLearn" onclick="addingFullscreen()"  src="images/MoT_DiaSelf.png" alt="">
-                            <img class="imgSlideProjects MansionLearn" onclick="addingFullscreen()"  src="images/MoT_settings.png" alt="">
-                            <img class="imgSlideProjects MansionLearn" onclick="addingFullscreen()"  src="images/MoT_pause.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,12)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,12)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23" id="divDrittelMansionLearn">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">Of course, I learned quite a lot about the programs we worked with &ndash; unity, codecks, miro, perforce and certainly about C# and programming. <br>
-                            But the thing I think I learned most about is being a producer and how to lead a working group. <br>
-                            In the beginning I thought as a producer it would be my main task to figure out, what needs to be done and talk with everyone who does what until what point. But only in the process of working I realized, I should have talked to everyone about their tasks in a way more detailed way and make more precise plans for each weeks’ goals instead just having this big list for everyone for only the milestones. I started this way too late in this project and I will definitely try to do better next time. <br>
-                            I also learned that discussing everything with everyone is not the right way. Of course, everyone&rsquo;s ideas are amazing, and everyone should see a part of their own vision within the game but if you are in a big group, it takes a lot of time when you only decide on something, when everyone is happy with something. <br>
-                            So, I realized, that if you do not ask people on some matters when you simply need a decision soon, that mostly no one minds and is actually happy, that they don&rsquo;t have to care. <br>
-                            I learned, that it&rsquo;s best to rather present an idea which then can be adjusted together in the group, than to present open questions.
-                            </p>
+                            <img loading="lazy" src="images/purrfect-catch-01.jpg" alt="Purrfect Catch main menu">
+                            <img loading="lazy" src="images/purrfect-sign.webp" alt="A sign beside a path on the island">
                         </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-
-
-             <!--Hopsie Flopsie ..................................................................................................................../--> 
-             <!--Hopsie Flopsie ..................................................................................................................../--> 
-             <!--Hopsie Flopsie ..................................................................................................................../--> 
-            <section class="secProjects" id="secHopsie">
-                
-                <!-- Overview ..................................................................................................................../--> 
-                <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secDuoDash">
+                <header class="story-heading">
+                    <div>
+                        <h2>Verdyn: Bound to Run</h2>
+                        <p>Local co-op platformer · Unreal Engine</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Verdyn · 2026</dt><dd>Solo rework</dd></div>
+                        <div><dt>Duration</dt><dd>2 months</dd></div>
+                        <div><dt><a href="#duo-dash">Duo Dash · 2024 ↓</a></dt><dd>Team of 8</dd></div>
+                        <div><dt>Duration</dt><dd>1 semester</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Verdyn — the updated game">
                         <div class="divSlides">
-                           <iframe src="https://www.youtube.com/embed/sZsIHahS7MM?si=3dr7QSELOex1sxtE" title="YouTube video player" frameborder="0" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                            <img loading="lazy" src="images/verdyn-city.webp" alt="Overgrown streets in Berlin">
+                            <img loading="lazy" src="images/verdyn-street.webp" alt="The route through the flooded street">
+                            <img loading="lazy" src="images/verdyn-gameplay.png" alt="Local co-op gameplay in Verdyn">
+                            <img loading="lazy" src="images/verdyn-note.webp" alt="A note about the abandoned city">
+                            <img loading="lazy" src="images/verdyn-trunks.webp" alt="Crossing the street on fallen trees">
+                            <img loading="lazy" src="images/verdyn-poison.webp" alt="Hazardous ground on the way to the tower">
+                            <img loading="lazy" src="images/verdyn-tower.webp" alt="The TV tower at the end of the route">
+                            <img loading="lazy" src="images/verdyn-map.webp" alt="Level layout seen from above">
+                            <img loading="lazy" src="images/time-to-play-03.jpg" alt="Verdyn main menu with the playtime timer">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Hopsy Flopsy</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">
-                                    Hopsy Flopsy is a touch-based 3D Jump&apos;n&apos;Run Action-Adventure game in angled-top-down perspective. <br>
-                                    The game is made for mobile devices.
-                                    Play a sea creature trying to cross the arduos city to reach the ocean!
-                                </p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~6 months</li>
-                                <li class="liOverview">September 2023</li>
-                                <li class="liOverview">Uni Project 2nd Semester</li>
-                                <li id="liLinks"><a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://github.com/AlbertSchiemann/HopsyFlopsyUnity">Git</a>
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://nyrasaphira.itch.io/download-hopsy-flopsy">.exe/.apk</a>
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://hammerbuddies.itch.io/hopsy-flopsy">itch.io</a> 
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://docs.google.com/document/d/1WyVc7k2eNsbl33eibc1YwyoVeY1B18aR/edit">GDD</a></li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>A robot and a plant make their way through an overgrown Berlin. Each can interact with the city in ways the other can’t. Together they follow a trail of notes towards the TV tower.</p>
+                        <h3>From Duo Dash to Verdyn</h3>
+                        <p>In my final semester, I spent two months turning our team prototype, Duo Dash, into Verdyn on my own. I rebuilt the first level from our original concept, rescaling and placing scenery to fit the sloping streets. Working with Blender, animation, shaders and sound gave me a better sense of the time each asset takes to make.</p>
+                        <p>Across the game, I fixed collision bugs, reworked materials and reorganised assets to reduce the project size. I also integrated the optional playtime timer from my bachelor’s thesis.</p>
+                        <div class="story-links">
+                            <a href="https://nyrasaphira.itch.io/download-verdyn">itch.io ↗</a>
+                            <a href="#secTimer">Time to Play ↗</a>
+                            <a href="#duo-dash">Original prototype ↓</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                In a group of ten we worked together on “Hopsy Flopsy”. <br>
-                                We were 5 artists, of which I worked closest with the UI artist and art lead. We had one producer, who also programmed, and 4 programmers, of which one took over the sound. <br>
-                                My task was the UI, and anything connected, meaning the design of the UI, the programming of it, anything there was to save in the game, the winning condition and rating of the level, the timer, the death, the settings and store, the main map, and the collectables.  <br>
-                                In the beginning I worked with Unity&apos;s old UI system, but I really wished for uniform buttons, which you could all change with one click. Because of that, someone suggested to me to look into Unity&apos;s new UI toolkit. In the end, I really liked the toolkit, but it was very hard for me to work with it especially in the beginning, because since the toolkit was so new there were very very few tutorials to help me. <br>
-                                And I drew the little sea creature icons for each of our team memerbs in the credits.
-
-                            </p>
+                <div class="prototype" id="duo-dash" tabindex="-1">
+                    <h2>Duo Dash</h2>
+                    <div class="story-row">
+                        <div class="divSlideshowProject" role="group" aria-label="Duo Dash — prototype and concept art">
+                        <div class="divSlides">
+                            <a class="trailer" href="https://www.youtube.com/watch?v=ah2j4QSjtLQ" target="_blank" rel="noopener noreferrer" aria-label="Watch the final Duo Dash trailer on YouTube (new tab)">
+                                <img src="images/duo-dash-trailer.jpg" alt="">
+                                <span>▶ Watch trailer on YouTube ↗</span>
+                            </a>
+                            <img loading="lazy" src="images/duo-dash-pond.png" alt="Duo Dash environment render with giant leaves over a pond and ivy-covered walls">
+                            <img loading="lazy" src="images/duo-dash-courtyard.png" alt="Duo Dash courtyard render with a tree and an abandoned car">
+                            <video preload="metadata" controls playsinline poster="images/duoDash.png" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
+                            <img loading="lazy" src="images/DD_RoboConcepts.png" alt="Robot concepts">
+                            <img loading="lazy" src="images/DD_RoboFinal.png" alt="Final robot design">
+                            <img loading="lazy" src="images/DD_plantCurrent.png" alt="Plant character design">
+                            <img loading="lazy" src="images/DD_plantConcepts.png" alt="Plant character sketches">
+                            <img loading="lazy" src="images/DD_plantEarly.png" alt="Early plant design">
+                            <img loading="lazy" src="images/DD_SettingConcepts.png" alt="Environment concepts">
+                            <img loading="lazy" src="images/DD_SettingIdeas.png" alt="Setting references">
                         </div>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet HFContentBullet" onclick="springeZuEintrag(0,21)">&#8226;</li>
-                                 <li class="bulletProject HFContentBullet" onclick="springeZuEintrag(1,21)">&#8226;</li>
-                                 <li class="bulletProject HFContentBullet" onclick="springeZuEintrag(2,21)">&#8226;</li>
-                                 <li class="bulletProject HFContentBullet" onclick="springeZuEintrag(3,21)">&#8226;</li>
-                                 <li class="bulletProject HFContentBullet" onclick="springeZuEintrag(4,21)">&#8226;</li>
-                                 <li class="bulletProject HFContentBullet" onclick="springeZuEintrag(5,21)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HopsyFlopsie.png" alt="">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HF_Lv2Far.png" alt="">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HF_GardenFurniture.jpg" alt="">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HF_start.png" alt="">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HF_LevelBlockOut.png" alt="">
-                            <img class="imgSlideProjects HFContent" onclick="addingFullscreen()"  src="images/HF_LevelDesign.png" alt="">
-
-
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,21)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,21)"><span>&#10095;</span></a>
+                        <div class="story-copy">
+                            <h3>The prototype</h3>
+                            <p>After watching people play Fire and Water, I wondered what a third dimension could add to a co-op puzzle. In our fourth semester, eight of us explored that idea in Duo Dash. We gave the robot and the plant different abilities so the two players would need each other to get through Berlin.</p>
+                            <div class="story-links">
+                                <a href="https://nyrasaphira.itch.io/download-our-newest-duodash-build">Download Duo Dash ↗</a>
+                                <a href="#secFireWater">Fire and Water ↗</a>
+                                <a href="#secDuoDash">Back to Verdyn ↑</a>
                             </div>
                         </div>
-                        
-
                     </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet HFLearnBullet" onclick="springeZuEintrag(0,22)">&#8226;</li>
-                                 <li class="bulletProject HFLearnBullet" onclick="springeZuEintrag(1,22)">&#8226;</li>
-                                 <li class="bulletProject HFLearnBullet" onclick="springeZuEintrag(2,22)">&#8226;</li>
-                                 <li class="bulletProject HFLearnBullet" onclick="springeZuEintrag(3,22)">&#8226;</li>
-                                 <li class="bulletProject HFLearnBullet" onclick="springeZuEintrag(4,22)">&#8226;</li>
-                                 <li class="bulletProject HFLearnBullet" onclick="springeZuEintrag(5,22)">&#8226;</li>
-                             </ol>
-                         </div>
+                    <div class="story-row contribution">
+                        <div class="story-copy">
+                            <h3>My contribution</h3>
+                            <p>As programming lead, I built the local co-op system and programmed all the gameplay apart from the UI. I also worked on level design. Towards the end, I took on much of the planning and coordination as co-producer.</p>
+                            <p>I revisited Fireboy and Watergirl to study cooperation and Super Mario Odyssey to study movement and jumping. While the team built the city, I used a separate test level to try out switches, seesaws, moving platforms and cable lifts with both characters.</p>
+                        </div>
+                        <div class="divSlideshowProject" role="group" aria-label="Duo Dash — testing co-op mechanics">
                         <div class="divSlides">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()" src="images/HF_world.png" alt="">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()"  src="images/HF_CreditsProg.png" alt="">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()"  src="images/HF_CreditsArt.png" alt="">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()"  src="images/HF_ToDoNotes.jpg" alt="">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()"  src="images/HF_Help.png" alt="">
-                            <img class="imgSlideProjects HFLearn" onclick="addingFullscreen()"  src="images/HF_Store.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,22)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,22)"><span>&#10095;</span></a>
-                            </div>
+                            <video preload="metadata" controls playsinline src="images/DD_switch.mp4" aria-label="Switch interaction"></video>
+                            <img loading="lazy" src="images/DD_testingLevel.png" alt="Test level for co-op mechanics">
+                            <video preload="metadata" controls playsinline src="images/DD_trampolin.mp4" aria-label="Trampoline interaction"></video>
+                            <img loading="lazy" src="images/DD_cablepull.png" alt="Cable lift mechanic">
+                            <video preload="metadata" controls playsinline src="images/DD_seesaw.mp4" aria-label="Seesaw interaction"></video>
                         </div>
-                        
-
                     </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">I got to learn that a game is a looooooot of work. <br>
-                            In the beginning I thought that we would surely be able to do way more. More levels, more features, more skins, more everything. <br>
-                            But in the beginning, I did not consider all the little details, which also need so much work, the bugs I got stuck in and which consumed unexpectedly much time, and just anything that you can not think of in the beginning and which you only learn about that it need to also get done on the way. <br>
-                            And, of course, I learned a lot about programming, the engine Unity, and especially about UI. <br>
-                            The UI design, which I am now also paying way much more attention to in other games, the logic behind it, the animations on hover and on click and anything else that is moving via sprites, like the waterbar. <br>
-                            And I found out that the more communication the better, especially if you have to work with people from other departments. <br>
-                            
-                           </p>
-                        </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-             <!-- DuoDash ..................................................................................................................../--> 
-             <!-- DuoDash ..................................................................................................................../--> 
-             <!-- DuoDash ..................................................................................................................../--> 
-             <section class="secProjects" id="secDuoDash">
-                
-                 <!-- Overview ..................................................................................................................../--> 
-                 <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secTimer">
+                <header class="story-heading">
+                    <div>
+                        <h2>Time to Play</h2>
+                        <p>Playtime management prototype · Unreal Engine</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Year</dt><dd>2026</dd></div>
+                        <div><dt>Project</dt><dd>Bachelor’s thesis</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Tools</dt><dd>Widget Blueprints</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Time to Play overview">
                         <div class="divSlides">
-                            <video controls src="images/DD_Gameplay.mp4" style="height: 100%; cursor: pointer;"></video>
+                            <img loading="lazy" src="images/timer-start.png" alt="Optional timer prompt at launch">
+                            <img loading="lazy" src="images/time-to-play-03.jpg" alt="Timer visible in the main menu">
+                            <img loading="lazy" src="images/timer-pause.png" alt="Paused game with the timer visible">
+                            <img loading="lazy" src="images/timer-break.png" alt="Break suggestions in the full game window">
+                            <img loading="lazy" src="images/timer-resume.png" alt="Return prompt in the full game window">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Duo Dash</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">
-                                    - still in progress - not done! - <br>
-                                    Duo Dash is a 3D Co-op platformer, in which the players control characters with different abilities and characteristics, with the goal of working together and finding all the necessary items to get to the next level. <br>
-                                    The main characters are a Plant and a Roboter.</p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~6 months</li>
-                                <li class="liOverview">~September 2024</li>
-                                <li class="liOverview">Uni Project 4th Semester</li>
-                                <li id="liLinks">
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://nyrasaphira.itch.io/download-our-newest-duodash-build">.exe</a>
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://mediadesignhochschule-my.sharepoint.com/:p:/g/personal/catrotnow_stud_mediadesign_de/EfqF8ar1D_tBnRViJu8HuFwBZ2gh3ajBcFVz5GzgNvNwRw?e=bPEC7V">PPX first</a>   
-                                                          
-                            </div>
+                    <div class="story-copy">
+                        <h3>How it works</h3>
+                        <p>How can a game help you stick to your plans for the evening while still letting you get lost in its world? Time to Play is an optional timer built into Verdyn: Bound to Run.</p>
+                        <p>Before you start, you choose how long you’d like to play. When time runs out, the hard timer closes the game. The soft timer pauses it for five minutes, suggests things to do away from the screen and then asks whether you’d like to continue.</p>
+                        <div class="story-links">
+                            <a href="#secDuoDash">Explore Verdyn ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                We are working right now on "Duo Dash" (still only the working title) in a group of 8. <br>
-                                We are three programmers, one producer and four artists. <br>
-                                This time I am the lead programmer and co-producer of our team. I also do level design. <br>
-                                As a programmer I am mainly responsible for all the mechanics in the game like interactables as the buttons and switches, the different platforms, the seesaw and the cable pull.
-                            </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>Designing the timer</h3>
+                        <p>For my bachelor’s thesis, I reviewed the literature, surveyed players about their preferences and built the prototype with Widget Blueprints in Unreal Engine. I wanted players to be able to change their minds mid-session, so they can adjust warnings, hide the countdown, reset the timer or switch it off. I haven’t tested the prototype with players yet.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet DuoContentBullet" onclick="springeZuEintrag(0,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(1,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(2,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(3,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(4,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(5,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(6,31)">&#8226;</li>
-                                 <!-- <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(7,31)">&#8226;</li>
-                                 <li class="bulletProject DuoContentBullet" onclick="springeZuEintrag(8,31)">&#8226;</li> -->
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Time to Play — project details">
                         <div class="divSlides">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_RoboConcepts.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_RoboFinal.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_plantCurrent.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_SettingConcepts.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_plantConcepts.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_plantEarly.png" alt="">
-                            <img class="imgSlideProjects DuoContent" onclick="addingFullscreen()"  src="images/DD_SettingIdeas.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,31)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,31)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet DuoLearnBullet" onclick="springeZuEintrag(0,32)">&#8226;</li>
-                                 <li class="bulletProject DuoLearnBullet" onclick="springeZuEintrag(1,32)">&#8226;</li>
-                                 <li class="bulletProject DuoLearnBullet" onclick="springeZuEintrag(2,32)">&#8226;</li>
-                                 <li class="bulletProject DuoLearnBullet" onclick="springeZuEintrag(3,32)">&#8226;</li>
-                                 <li class="bulletProject DuoLearnBullet" onclick="springeZuEintrag(4,32)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <video controls class="imgSlideProjects DuoLearn" onclick="addingFullscreen()" src="images/DD_switch.mp4" alt=""></video>
-                            <img class="imgSlideProjects DuoLearn" onclick="addingFullscreen()"  src="images/DD_testingLevel.png" alt="">
-                            <video controls class="imgSlideProjects DuoLearn" onclick="addingFullscreen()"  src="images/DD_trampolin.mp4" alt=""></video>
-                            <img class="imgSlideProjects DuoLearn" onclick="addingFullscreen()"  src="images/DD_cablepull.png" alt="">
-                            <video controls class="imgSlideProjects DuoLearn" onclick="addingFullscreen()"  src="images/DD_seesaw.mp4" alt=""></video>
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,32)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,32)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">Currently I am learning a lot about Unreal!
-                           </p>
+                            <img loading="lazy" src="images/time-to-play-01.jpg" alt="Personal timer settings">
+                            <img loading="lazy" src="images/timer-settings.png" alt="Timer configuration in the full game window">
+                            <img loading="lazy" src="images/time-to-play-02.jpg" alt="Five-minute break with suggestions for activities away from the screen">
+                            <img loading="lazy" src="images/time-to-play-04.jpg" alt="Choosing whether to continue after a break">
                         </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-             <!-- Pension Schultze ..................................................................................................................../--> 
-             <!-- Pension Schultze ..................................................................................................................../--> 
-             <!-- Pension Schultze ..................................................................................................................../--> 
-             <section class="secProjects" id="secPension">
-                
-                <!-- Overview ..................................................................................................................../--> 
-                <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secSelina">
+                <header class="story-heading">
+                    <div>
+                        <h2>Selina: Mind at Large</h2>
+                        <p>VR puzzle adventure · Unity</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Period</dt><dd>Sep 2024 – Mar 2025</dd></div>
+                        <div><dt>Duration</dt><dd>6 months</dd></div>
+                        <div><dt>Studio</dt><dd>Trotzkind</dd></div>
+                        <div><dt>Platform</dt><dd>Meta Quest</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Selina: Mind at Large overview">
                         <div class="divSlides">
-                            <img onclick="addingFullscreen()" style="height: 100%; cursor: pointer;" src="images/PensionSchultzeStart.png" alt="">
+                            <div class="studio-cover"><span>Selina: Mind at Large<br>Meta Quest VR</span></div>
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Pension Schultze</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">This is the Home page for my mother&apos;s Pension - "Pension Schultze".</p>
-                                <a href="PensionSchultze/PensionSchultze.html">PensionSchultze-home.de</a>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~1 week</li>
-                                <li class="liOverview">November 2023</li>
-                                <li class="liOverview">Graphics Programming</li>
-                                <li id="liLinks">
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="PensionSchultze/PensionSchultze.html">.de</a>
-                                    
-                                    </li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>Selina is coming to terms with the loss of her parents. She encounters Aniles, a part of herself she initially struggles to accept. The puzzles play with perspective and gravity in the space around you.</p>
+                        <div class="story-links">
+                            <a href="https://www.selinavr.com/">Official website ↗</a>
+                            <a href="https://www.meta.com/experiences/selina-mind-at-large/26936442492671236/">Meta Quest Store ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                My mother has always asked me, as I am a programmer, if I couldn&apos;t 'just' also program the website for her Bed &apos;n Breakfast. <br>
-                                When then in our Graphics Design class we were allowed to choose any topic, we covered in the lectures, for the homework as our exam and as we also had a lecture about HTML, I decided to program this website which I could also give my mother for her Bed &apos;n Breakfast, so she does not have to pay her current website&apos;s host that much anymore each month. <br>
-                                Unfortunately, the contract with her current website host always goes for 2 years and as my professor said it was enough to have one web page, there only is the home page done for now. <br>
-                                But in the future, I definitely plan to fnish this, so that my mother can use this one instead! <br>
-                                The website I did is very similar to the one which is online for our Pension right now (<a href="https://www.pension-schultze.de/">pension-schultze.de</a>). <br>
-                                As my mother is very happy with the current design, and after I did research of many other hotel websites I agreed and I also like this design, as most other webpages are very full and it is sometimes quite confusing to get the pieces of information you actually want. <br>   
-                                Still,  I didn&apos;t copy one line of code from the original and also did some few adjustments.
-                            </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>My contribution</h3>
+                        <p>During my internship at Trotzkind, I designed the menu structure and visual concepts, then programmed the navigation and interactions in Unity. An artist created the final graphics.</p>
+                        <p>I also transcribed the dialogue and built a system that automatically loads subtitles and synchronises them with the voice recordings.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet PensionContentBullet" onclick="springeZuEintrag(0,41)">&#8226;</li>
-                                 <li class="bulletProject PensionContentBullet" onclick="springeZuEintrag(1,41)">&#8226;</li>
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Selina: Mind at Large — project details">
                         <div class="divSlides">
-                            <img class="imgSlideProjects PensionContent" onclick="addingFullscreen()"  src="images/PeS_Concept.png" alt="">
-                            <img class="imgSlideProjects PensionContent" onclick="addingFullscreen()"  src="images/PeS_Positioning.png" alt="">                            
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,41)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,41)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet PensionLearnBullet" onclick="springeZuEintrag(0,41)">&#8226;</li>
-                                 <li class="bulletProject PensionLearnBullet" onclick="springeZuEintrag(1,42)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects PensionLearn" onclick="addingFullscreen()" src="images/PeS_Differences.png" alt="">
-                            <img class="imgSlideProjects PensionLearn" onclick="addingFullscreen()"  src="images/PeS_Flex.png" alt="">
-                          
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,42)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,42)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                            I learned the basics of HTML, JavaScript and CSS. <br>
-                            This was extremely helpful for working in Unity with the UI toolkit and USS, as I was working simultaneously on another project with the UI toolkit. <br>
-                            It is very similar and there still are not many tutorials out for the toolkit. <br>
-                            It also gave me more understanding how to place the elements better and how to use the positioning properties right and how the flex box and its children are working. <br>
-                            And it surely made me value the UI toolkit in Unity! It is definitely making UI things easier than plain HTML. <br>
-                            Also, having to work with CSS and its many classes, has shown me very much the importance of very precise naming conventions! Surely I have known of the importance before and I already sticked to a convention when I started the website. 
-                            But still I somehow got lost between all of the IDs and classes and eversince I am paying attention to a good naming convention even more.
-                           </p>
+                            <div class="studio-cover"><span>Menu design &amp; programming<br>Subtitle synchronisation</span></div>
                         </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-             <!-- My Portfolio ..................................................................................................................../--> 
-             <!-- My Portfolio ..................................................................................................................../--> 
-             <!-- My Portfolio ..................................................................................................................../--> 
-             <section class="secProjects" id="secPortfolio">
-                
-                 <!-- Overview ..................................................................................................................../--> 
-                 <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secMansion">
+                <header class="story-heading">
+                    <div>
+                        <h2>Mansion of Time</h2>
+                        <p>2.5D point-and-click puzzle adventure · Unity</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Released</dt><dd>April 2024</dd></div>
+                        <div><dt>Duration</dt><dd>~6 months</dd></div>
+                        <div><dt>Team</dt><dd>6 people</dd></div>
+                        <div><dt>University project</dt><dd>3rd semester</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Trailer, gameplay and team artwork">
                         <div class="divSlides">
-                            <img onclick="addingFullscreen()" style="height: 100%; cursor: pointer;" src="images/PortfolioStart.png" alt="">
+                            <a class="trailer" href="https://www.youtube.com/watch?v=lCr58DfvBDw" target="_blank" rel="noopener noreferrer" aria-label="Watch the Mansion of Time trailer on YouTube (new tab)">
+                                <img src="images/home-mansion.jpg" alt="">
+                                <span>▶ Watch trailer on YouTube ↗</span>
+                            </a>
+                            <img loading="lazy" src="images/MansionOfTimepic.png" alt="The mansion’s dining room on Halloween">
+                            <img loading="lazy" src="images/MoT_Room.png" alt="Exploring a room in the mansion">
+                            <img loading="lazy" src="images/mansion-storage.webp" alt="The mansion’s storage room">
+                            <img loading="lazy" src="images/MoT_timeRewind.png" alt="The time rewind effect">
+                            <img loading="lazy" src="images/MoT_rooms.png" alt="From room concept to finished scene">
+                            <img loading="lazy" src="images/MoT_processRoom.png" alt="Early 3D layout of the dining room">
+                            <img loading="lazy" src="images/MoT_charStyleGuide.png" alt="Character sketches and art direction">
+                            <img loading="lazy" src="images/Picture2.gif" alt="Character animation study — walking">
+                            <img loading="lazy" src="images/Picture3.gif" alt="Character animation study — posing">
+                            <img loading="lazy" src="images/Picture4.gif" alt="Front view of the animated character">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">My Portfolio</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">I programmed this website as my portfolio, so I can show some of my projects more easily than just in a PDF or anything similar.</p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~1 month</li>
-                                <li class="liOverview">July 2024</li>
-                                <li class="liOverview">internship application</li>
-                                <li id="liLinks"><a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="index.html">This</a></li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>It’s Halloween in the 1920s, and you’re living the same night over and over. To get back to your own time, you’ll need to explore the mansion, piece together clues and repair your time machine.</p>
+                        <p>Inspired by <em>Groundhog Day</em> and <em>Edge of Tomorrow</em>, we wanted each loop to give players a chance to notice something they’d missed. Our team included two programmers, two 2D artists, a 3D artist and an art lead who also handled sound.</p>
+                        <div class="story-links">
+                            <a href="https://alz113.itch.io/mansion-of-time">itch.io ↗</a>
+                            <a href="https://nyrasaphira.itch.io/download-mansion-of-time">Download ↗</a>
+                            <a href="https://drive.google.com/file/d/1Reo5lgcrtAqLmMUl-t1t7Gipx1iy4ZhT/view">Presentation ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                First, I looked at maaaany other portfolio webpages and made notes and started my concept, how each of my pages should look like and be structured and what I should write onto them. <br>
-                                Then I did the HTML skeletons, worked my way through the CSS and then the JavaScript. <br>
-                                Of course, in between I had to go back, adjust and redesign and then in the very end I could finally fill the website with content, text and images. <br>
-
-                            </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>My contribution</h3>
+                        <p>This was my first time producing a game. Alongside programming, I planned milestones and coordinated the team.</p>
+                        <p>I designed most of the interface and programmed all of it in C#. I built the inventory, dialogue and hint systems, settings, triggers and save system. Towards release, I also fixed bugs in movement, camera behaviour and puzzles.</p>
+                        <h3>What I learned</h3>
+                        <p>Our milestone list told us where we wanted to be in a month, but it didn’t always tell us what to do on Monday. I started breaking milestones down into weekly tasks with the team. Looking back, I wish I’d done that from the start.</p>
+                        <p>I also learned when to bring a proposal to the team. Giving people something specific to change often led to a better discussion than asking everyone to weigh in on every small decision.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet PortfolioContentBullet" onclick="springeZuEintrag(0,51)">&#8226;</li>
-                                 <li class="bulletProject PortfolioContentBullet" onclick="springeZuEintrag(1,51)">&#8226;</li>
-
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Interface and systems I programmed">
                         <div class="divSlides">
-                            <img class="imgSlideProjects PortfolioContent" onclick="addingFullscreen()"  src="images/PS_HTMLSkeleton.png" alt="">
-                            <img class="imgSlideProjects PortfolioContent" onclick="addingFullscreen()"  src="images/LogoPS.jpg" alt="">
-
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,51)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,51)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet PortfolioLearnBullet" onclick="springeZuEintrag(0,52)">&#8226;</li>
-                                 <li class="bulletProject PortfolioLearnBullet" onclick="springeZuEintrag(1,52)">&#8226;</li>
-
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects PortfolioLearn" onclick="addingFullscreen()" src="images/PS_Concept.png" alt="">
-                            <img class="imgSlideProjects PortfolioLearn" onclick="addingFullscreen()"  src="images/PS_Concepts.png" alt="">
-
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,52)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,52)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                            I refreshed what I had learned from my first website (<a href="PensionSchultze/PensionSchultze.html">PensionSchultze.de</a>) and also learned new things about HTML, CSS and especially JavaScript. <br>
-                            One very new thing I got to know about, are the breakpoints, which make it possible to show the website on different view widths and heights of the different devices. It made me whish that there was a uniform screen size for phones a lot! <br>
-                            And programming this website again showed to me that programming games really is what I am enjoying very much, while programming webites is o.k., but surely not what I want to do everyday. <br>
-                            Everytime when I was programming something for our Duo-Dash project after I sat quite some time on my website at the same day, I noticed with how much different motivation and fun I programmed each the website and the game.
-
-                           </p>
+                            <img loading="lazy" src="images/Mot_inventory.png" alt="Inventory and item descriptions in the journal">
+                            <img loading="lazy" src="images/MoT_DiaChoose.png" alt="Dialogue choices">
+                            <img loading="lazy" src="images/MoT_DiaSelf.png" alt="Character portrait and dialogue box">
+                            <img loading="lazy" src="images/MoT_settings.png" alt="Settings in the journal">
+                            <img loading="lazy" src="images/MoT_pause.png" alt="Pause menu">
                         </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-             <!-- Carrot Cutter ..................................................................................................................../--> 
-             <!-- Carrot Cutter ..................................................................................................................../--> 
-             <!-- Carrot Cutter ..................................................................................................................../--> 
-             <section class="secProjects" id="secCutter">
-                
-                 <!-- Overview ..................................................................................................................../--> 
-                 <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secHopsie">
+                <header class="story-heading">
+                    <div>
+                        <h2>Hopsy Flopsy</h2>
+                        <p>Touch-controlled 3D platformer · Unity</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Released</dt><dd>September 2023</dd></div>
+                        <div><dt>Duration</dt><dd>~6 months</dd></div>
+                        <div><dt>Team</dt><dd>10 people</dd></div>
+                        <div><dt>University project</dt><dd>2nd semester</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Hopsy Flopsy overview">
                         <div class="divSlides">
-                           <video controls src="images/Cut_Video.mp4" style="height: 100%; cursor: pointer;"></video>
+                            <a class="trailer" href="https://www.youtube.com/watch?v=sZsIHahS7MM" target="_blank" rel="noopener noreferrer" aria-label="Watch the Hopsy Flopsy trailer on YouTube (new tab)">
+                                <img src="images/home-hopsy.jpg" alt="">
+                                <span>▶ Watch trailer on YouTube ↗</span>
+                            </a>
+                            <img loading="lazy" src="images/HopsyFlopsie.png" alt="Hopsy Flopsy gameplay">
+                            <img loading="lazy" src="images/HF_Lv2Far.png" alt="Overview of the second level">
+                            <img loading="lazy" src="images/HF_GardenFurniture.jpg" alt="Garden furniture assets">
+                            <img loading="lazy" src="images/HF_start.png" alt="Start screen">
+                            <img loading="lazy" src="images/HF_LevelBlockOut.png" alt="Early level blockout">
+                            <img loading="lazy" src="images/HF_LevelDesign.png" alt="Level design">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Carrot Cutter</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">We built a robot that cuts fruits and vegetables into even pieces. He can recognize the size of objects, divide them into equal-sized pieces and cut them accordingly. <br>
-                                    The size is recognized by a camera. Since the motors we had available are not particularly powerful, our biggest focus was on finding a design that can generate enough power to cut even harder vegetables like carrots.</p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~6 months</li>
-                                <li class="liOverview">July 2022</li>
-                                <li class="liOverview">uni - TU lab</li>
-                                <li id="liLinks">
-                                    <a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://www.mintgruen.tu-berlin.de/robotikWiki/doku.php?id=projektesose22:ougpublic:start">docu</a>
-                                    <a class="aLinkProject" href="Robotik/Obst & Gemüse.pptx">PPX</a>
-                                    <a class="aLinkProject" href="Robotik/codeRobotik.zip">code.zip</a></li>                              
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>How does a sea creature get across a city and back to the ocean? In Hopsy Flopsy, you use touch controls to guide it through the streets from an angled, top-down perspective.</p>
+                        <p>Our team included five artists, a producer who also programmed and four programmers, one of whom handled sound.</p>
+                        <div class="story-links">
+                            <a href="https://www.youtube.com/watch?v=sZsIHahS7MM">Trailer ↗</a>
+                            <a href="https://github.com/AlbertSchiemann/HopsyFlopsyUnity">GitHub ↗</a>
+                            <a href="https://nyrasaphira.itch.io/download-hopsy-flopsy">Download ↗</a>
+                            <a href="https://hammerbuddies.itch.io/hopsy-flopsy">itch.io ↗</a>
+                            <a href="https://docs.google.com/document/d/1WyVc7k2eNsbl33eibc1YwyoVeY1B18aR/edit">Design document ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                In a group of 4 we built a robot to cut fruit and vegetables. The idea to build such robot came, as I am nearly daily cutting carrots for my horse and what a great idea to have a machine doing that for you! <br>
-                                So that, on the one hand, the carrot pieces ultimately have the same volume, no matter how wide the carrot itself is, and, on the other hand, the robot receives the information about where to start and where to stop cutting, we needed image processing. Programming this was my task. <br>
-                                To do this, we installed a camera whose colored image is converted into a black and white image using an existing program. We were able to process the camera image in Processing, but not in the Arduino program. Therefore, we wrote everything that has to do with the image in Processing and then transferred the data. Due to this simplification, the board that the carrot is on is white and the carrot is black on the screen.
-                            </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>My contribution</h3>
+                        <p>I worked with the UI artist and art lead to design and implement the interface, including the world map, shop, settings and collectibles. I also programmed saving, the timer, win and death conditions and level ratings.</p>
+                        <p>I switched to Unity’s UI Toolkit so I could change the style of every button in one place. I even drew a little sea creature for each team member in the credits.</p>
+                        <h3>What I learned</h3>
+                        <p>We had plans for more levels, features and skins. I hadn’t realised how much time the small details would take, from button feedback to animating the water bar. With few tutorials available for UI Toolkit, I spent a lot of time experimenting and checking in with the artists.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet CutterContentBullet" onclick="springeZuEintrag(0,61)">&#8226;</li>
-                                 <li class="bulletProject CutterContentBullet" onclick="springeZuEintrag(1,61)">&#8226;</li>
-                                 <li class="bulletProject CutterContentBullet" onclick="springeZuEintrag(2,61)">&#8226;</li>
-                                 <li class="bulletProject CutterContentBullet" onclick="springeZuEintrag(3,61)">&#8226;</li>
-                                 <li class="bulletProject CutterContentBullet" onclick="springeZuEintrag(4,61)">&#8226;</li>
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Hopsy Flopsy — project details">
                         <div class="divSlides">
-                            <video controls class="imgSlideProjects CutterContent" onclick="addingFullscreen()"  src="images/cut_möhrenCut.mp4" alt=""></video>
-                            <img class="imgSlideProjects CutterContent" onclick="addingFullscreen()"  src="images/Cut_Concept.jpg" alt="">
-                            <img class="imgSlideProjects CutterContent" onclick="addingFullscreen()"  src="images/Cut_Notes.jpg" alt="">
-                            <img class="imgSlideProjects CutterContent" onclick="addingFullscreen()"  src="images/Cut_Construct.jpg" alt="">
-                            <img class="imgSlideProjects CutterContent" onclick="addingFullscreen()"  src="images/Cut_ready.jpg" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,61)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,61)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet CutterLearnBullet" onclick="springeZuEintrag(0,62)">&#8226;</li>
-                                 <li class="bulletProject CutterLearnBullet" onclick="springeZuEintrag(1,62)">&#8226;</li>
-                                 <li class="bulletProject CutterLearnBullet" onclick="springeZuEintrag(2,62)">&#8226;</li>
-                                 <li class="bulletProject CutterLearnBullet" onclick="springeZuEintrag(3,62)">&#8226;</li>
-                                 <li class="bulletProject CutterLearnBullet" onclick="springeZuEintrag(4,62)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects CutterLearn" onclick="addingFullscreen()" src="images/Cut_ready.jpg" alt="">
-                            <img class="imgSlideProjects CutterLearn" onclick="addingFullscreen()"  src="images/Cut_Motro.jpg" alt="">
-                            <img class="imgSlideProjects CutterLearn" onclick="addingFullscreen()"  src="images/Cut_brettweiß.jpg" alt="">
-                            <img class="imgSlideProjects CutterLearn" onclick="addingFullscreen()"  src="images/Cut_blackwhite.jpg" alt="">
-                            <img class="imgSlideProjects CutterLearn" onclick="addingFullscreen()"  src="images/cut_outpu.jpg" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,62)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,62)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                            I learned how to build a robot with Arduino and how to code with the Arduino ide and Processing and pretty much anything that we did was new for me. <br>
-                            I never had worked with Arduino and its switchboard before nor have I connected something with a motor or welded anything myself. <br>
-                            It was really cool to get to know all of this and I am very sad that I wasn&apos;t able to take this little robot home, but that it in the end it had to be disassembled for the next uni projects.
-                           </p>
+                            <img loading="lazy" src="images/HF_world.png" alt="World map">
+                            <img loading="lazy" src="images/hopsy-world.webp" alt="Level selection for the first world">
+                            <img loading="lazy" src="images/HF_CreditsProg.png" alt="Programming credits">
+                            <img loading="lazy" src="images/HF_CreditsArt.png" alt="Art credits">
+                            <img loading="lazy" src="images/HF_ToDoNotes.jpg" alt="Development notes">
+                            <img loading="lazy" src="images/HF_Help.png" alt="Help screen">
+                            <img loading="lazy" src="images/HF_Store.png" alt="In-game shop">
                         </div>
                     </div>
                 </div>
-
-            </section>
-            
-
-
-
-             <!-- The Tunnels ..................................................................................................................../--> 
-             <!-- The Tunnels ..................................................................................................................../--> 
-             <!-- The Tunnels ..................................................................................................................../--> 
-             <section class="secProjects" id="secTunnels">
-                
-                <!-- Overview ..................................................................................................................../--> 
-                <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <div class="divSlides">
-                            <img onclick="addingFullscreen()" style="height: 100%; cursor: pointer;" src="images/Tunnels.png" alt="">
-                        </div>
-                    </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">The Tunnels</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">"The Tunnels" is a combined project of two classes I had in Canada - my Creative Writing class and my Animation class. <br>
-                                    <a class="aLinkProject" href="images/TheTunnels.docx">TheTunnels.docx</a></p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~6 months</li>
-                                <li class="liOverview">Summer 2019</li>
-                                <li class="liOverview">School Project</li>
-                                <li id="liLinks">
-                                    <a class="aLinkProject" href="images/TheTunnels.docx">TheTunnels.docx</a></li>                                
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                'The Tunnels' was a project which I started in my &apos;Media Design&apos; course in Canada. <br>
-                                Our task was to think of a story and create a storyboard for it. This was to be my first storyboard ever. <br>
-                                The given topic was: &apos;Urban exploration&apos;, and I decided to write a story about 2 guys who explore an old tunnel system, about which there is a monstrous legend. <br>
-                                At the same time, in my Creative Writing course we were given the task of writing a story, and I decided to take the opportunity to expand on &apos;The Tunnels&apos; story. <br>
-                                In the course of writing I felt like a different ending would fit better, so I changed what I had originally in mind when I did the storyboard. What the ending is like now, you can read in the <a href="images/TheTunnels.docx">document</a> here, as I don&apos;t want to spoiler anything more than I think it might surprise you a bit.<br>
-                            </p>
-                        </div>
-                    </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet TunnelsContentBullet" onclick="springeZuEintrag(0,71)">&#8226;</li>
-                                 <li class="bulletProject TunnelsContentBullet" onclick="springeZuEintrag(1,71)">&#8226;</li>
-                                 <li class="bulletProject TunnelsContentBullet" onclick="springeZuEintrag(2,71)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects TunnelsContent" onclick="addingFullscreen()"  src="images/Tunnels_process.png" alt="">
-                            <img class="imgSlideProjects TunnelsContent" onclick="addingFullscreen()"  src="images/tunnels_chars.png" alt="">
-                            <img class="imgSlideProjects TunnelsContent" onclick="addingFullscreen()"  src="images/tunnels_board.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,71)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,71)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet TunnelsLearnBullet" onclick="springeZuEintrag(0,72)">&#8226;</li>
-                                 <li class="bulletProject TunnelsLearnBullet" onclick="springeZuEintrag(1,72)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects TunnelsLearn" onclick="addingFullscreen()" src="images/tunnels_done.png" alt="">
-                            <img class="imgSlideProjects TunnelsLearn" onclick="addingFullscreen()"  src="images/tunnels_boardChars.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,72)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,72)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                            I did not only make my first storyboard but also did my very first 3D model and got to know about several programs for 2 and 3D animation. Unfortunately I do not remember many details but it still gave me a first understanding of how much work a movie and even a short littl video is. <br>
-                            In my Animation class I had started to model a tunnel system, there were problems in the end to transfer the files form the school computer to my own though, so I can not show anyhting of that.
-                           </p>
-                        </div>
-                    </div>
-                </div>
-
             </section>
 
-
-
-             <!-- Short Stories ..................................................................................................................../--> 
-             <!-- Short Stories ..................................................................................................................../--> 
-             <!-- Short Stories ..................................................................................................................../--> 
-             <section class="secProjects" id="secStories" style="display: none;">
-                
-                <!-- Overview ..................................................................................................................../--> 
-                <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secPocket">
+                <header class="story-heading">
+                    <div>
+                        <h2>Pocket Platformer</h2>
+                        <p>Level design workshop · Pocket Platformer</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Date</dt><dd>30 May 2026</dd></div>
+                        <div><dt>Location</dt><dd>Berlin</dd></div>
+                        <div><dt>Participants</dt><dd>Grades 4–6</dd></div>
+                        <div><dt>Role</dt><dd>Workshop support</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Levels and dialogue created by the children">
                         <div class="divSlides">
-                          
+                            <img loading="lazy" src="images/pocket-platformer-01.jpg" alt="The opening level at night">
+                            <img loading="lazy" src="images/pocket-intro.webp" alt="Introductory story text">
+                            <img loading="lazy" src="images/pocket-platformer-02.jpg" alt="An NPC sharing a clue">
+                            <img loading="lazy" src="images/pocket-level3.webp" alt="The third level at sunset">
+                            <img loading="lazy" src="images/pocket-platformer-03.jpg" alt="An optional expert challenge">
+                            <img loading="lazy" src="images/pocket-platformer-04.jpg" alt="A particularly challenging platforming level">
+                            <img loading="lazy" src="images/pocket-end.png" alt="Final message for the scavenger hunt">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Short Stories and Concepts</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf"></p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">--</li>
-                                <li class="liOverview">school, uni and freetime</li>
-                                <li class="liOverview">--</li>
-                                <li id="liLinks"><a class="aLinkProject" href="">Git</a>
-                                    <a class="aLinkProject" href="">.exe</a><a class="aLinkProject" href="">itch.io</a>
-                                     <a class="aLinkProject" href="">PPX</a></li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>A scavenger hunt in a platformer</h3>
+                        <p>At Havelland-Grundschule in Berlin, I helped a group of fourth to sixth graders turn part of a scavenger hunt into a game. The children built every level themselves in Pocket Platformer, without needing to write code.</p>
+                        <h3>Building one world together</h3>
+                        <p>We worked out how the levels could lead into one another and fit the story of the hunt. The children chose backgrounds, built platforms and put themselves into the world as NPCs. They wrote dialogue, hid clues and added optional challenges.</p>
+                        <h3>Playing each other’s levels</h3>
+                        <p>Some of the first versions were incredibly hard. A jump that seemed obvious to its designer could stop a classmate in their tracks. The children watched each other play, exchanged feedback and revised their levels.</p>
+                        <p>My favourite part was seeing them figure out which jumps everyone needed to make and where they could leave an extra challenge for the experts. By the end, they could hardly wait to see their parents play.</p>
+                        <div class="story-links">
+                            <a href="https://the-l0bster.itch.io/pocket-platformer">Explore the level editor ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX"></p>
-                        </div>
-                    </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet StoriesContentBullet" onclick="springeZuEintrag(0,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(1,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(2,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(3,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(4,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(5,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(6,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(7,81)">&#8226;</li>
-                                 <li class="bulletProject StoriesContentBullet" onclick="springeZuEintrag(8,81)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.gif" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.gif" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.gif" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesContent" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,81)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,81)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet StoriesLearnBullet" onclick="springeZuEintrag(0,82)">&#8226;</li>
-                                 <li class="bulletProject StoriesLearnBullet" onclick="springeZuEintrag(1,82)">&#8226;</li>
-                                 <li class="bulletProject StoriesLearnBullet" onclick="springeZuEintrag(2,82)">&#8226;</li>
-                                 <li class="bulletProject StoriesLearnBullet" onclick="springeZuEintrag(3,82)">&#8226;</li>
-                                 <li class="bulletProject StoriesLearnBullet" onclick="springeZuEintrag(4,82)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <img class="imgSlideProjects StoriesLearn" onclick="addingFullscreen()" src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesLearn" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesLearn" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesLearn" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <img class="imgSlideProjects StoriesLearn" onclick="addingFullscreen()"  src="images/.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,82)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,82)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                           </p>
-                        </div>
-                    </div>
-                </div>
-
             </section>
 
-
-
-             <!-- Fire Water ..................................................................................................................../--> 
-             <!-- Fire Water ..................................................................................................................../--> 
-             <!-- Fire Water ..................................................................................................................../--> 
-             <section class="secProjects" id="secFireWater">
-                
-                 <!-- Overview ..................................................................................................................../--> 
-                 <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                    <!-- Trailer ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
+            <section class="secProjects project-story" id="secFirstUnreal">
+                <header class="story-heading">
+                    <div>
+                        <h2>First Unreal Game</h2>
+                        <p>3D platformer · Unreal Engine</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Created</dt><dd>December 2022</dd></div>
+                        <div><dt>Duration</dt><dd>~2 days</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Project</dt><dd>University assignment</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="First Unreal Game overview">
                         <div class="divSlides">
-                            <img onclick="addingFullscreen()" style="height: 100%; cursor: pointer;" src="images/fireWater.png" alt="">
+                            <img loading="lazy" src="images/coins5WithChar.png" alt="Five-coin level">
+                            <img loading="lazy" src="images/FG_gameplay.png" alt="Gameplay overview">
+                            <img loading="lazy" src="images/FG_Concepts.jpeg" alt="Early concepts">
+                            <img loading="lazy" src="images/FG_concept.jpeg" alt="Level sketch">
+                            <img loading="lazy" src="images/FG_uiwin.png" alt="Win screen">
+                            <img loading="lazy" src="images/FG_ui.png" alt="Start screen">
                         </div>
                     </div>
-                    <!-- OverviewText ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel">
-                            <h3 class="divDrittelTitel1">Fire and Water</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <div class="divContentHalf">
-                                <p class="pContentHalf">
-                                    This is a Co-op 2D jump and run game. <br>
-                                    There are 2 characters, one fire char (red) and one water char (blue), which each are dying, if they touch the ground of the other element. All items (the squares) have to be collected to open the end doors.
-                                </p>
-                            </div>
-                            
-                            <div class="divQuarterMiddle"></div>
-                            <div class="divContentQuarters divFirstQuarters">
-                                <li class="liOverview">Duration:</li>
-                                <li class="liOverview">Release Date:</li>
-                                <li class="liOverview">Purpose:</li>
-                                <li class="liOverview">Links:</li>
-                                
-
-                            </div>
-                            <div class="divContentQuarters">
-                                <li class="liOverview">~1,5 days</li>
-                                <li class="liOverview">March 2024</li>
-                                <li class="liOverview">Software Engineering Exam</li>
-                                <li id="liLinks"><a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://github.com/NyraSaphira/PatriciaSchultze_Exam_SoftwareEngineering">Git</a>
-                                    <!-- <a class="aLinkProject" href="">.exe</a> -->
-                                    <a class="aLinkProject" href="images/Documentation of the Software Engineering Exam.docx">docu</a>
-                                    </li>                                
-                            </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>Five coins are scattered around a short platforming level. To collect them all, you’ll need to solve a puzzle and cross platforms that move or disappear beneath your feet.</p>
+                        <p>For my first project in a game engine, I had to design about five minutes of play. I used Blueprints to build the platforms and made my first start and win screens.</p>
+                        <div class="story-links">
+                            <a href="https://nyrasaphira.itch.io/download-projects">Download ↗</a>
                         </div>
                     </div>
                 </div>
-
-                <!-- Game Content.................................................................................................................../--> 
-                <div class="divDrittel" id="GameContent">
-                    <!-- Conetent Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>Process</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                This game is very much inspired by the game <a href="https://www.1001spiele.de/abenteuer/fireboy-and-watergirl-1-forest-temple">&apos;Fireboy & Watergirl&apos;</a>. <br>
-                                    This exam was about to write as clean code as possible and think and plan beforehand, how we want and have to connect each script. For this we were supposed to choose a simple game. <br>
-                                    Since I have loved to play the &apos;Fireboy & Watergirl&apos; game, I choose to program this.
-                                    As in the two big projects, Mansion of Time and Hopsy Flopsy, I did before, I was mainly responsible for the UI and saving everything and then in the end bug fixing everywhere, I knew my way around the engine, but I actually never did character movement or any physics from scratch. <br>
-                                    It was very fun to me, doing something different here!
-                                </a> 
-                            </p>
-                        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>Two coins in plain sight</h3>
+                        <p>I’d planned a challenge for each coin but only had time to build three. I placed the other two along the route to the clues for a locked door. Looking for coins led players straight to the objects whose colours and shapes revealed the code.</p>
                     </div>
-                    <!-- Content Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet FireWaterContentBullet" onclick="springeZuEintrag(0,91)">&#8226;</li>
-                                 <li class="bulletProject FireWaterContentBullet" onclick="springeZuEintrag(1,91)">&#8226;</li>
-                                 <li class="bulletProject FireWaterContentBullet" onclick="springeZuEintrag(2,91)">&#8226;</li>
-                             </ol>
-                         </div>
+                    <div class="divSlideshowProject" role="group" aria-label="First Unreal Game — project details">
                         <div class="divSlides">
-                            <img class="imgSlideProjects FireWaterContent" onclick="addingFullscreen()"  src="images/FW_help.png" alt="">
-                            <img class="imgSlideProjects FireWaterContent" onclick="addingFullscreen()"  src="images/classDiagram_Initial.png" alt="">
-                            <img class="imgSlideProjects FireWaterContent" onclick="addingFullscreen()"  src="images/classDiagram_finished.png" alt="">
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,91)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,91)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                </div>
-
-                <!-- My Work ..................................................................................................................../--> 
-                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                    <!-- Work Slideshow ..................................................................................................................../--> 
-                    <div class="divSlideshowProject">
-                        <!-- bullets -->
-                         <div class="divBulletContainer">
-                             <ol id="olBulletsProject">
-                                 <li class="bulletProject activeBullet FireWaterLearnBullet" onclick="springeZuEintrag(0,92)">&#8226;</li>
-                                 <li class="bulletProject FireWaterLearnBullet" onclick="springeZuEintrag(1,92)">&#8226;</li>
-                                 <li class="bulletProject FireWaterLearnBullet" onclick="springeZuEintrag(2,92)">&#8226;</li>
-                                 <li class="bulletProject FireWaterLearnBullet" onclick="springeZuEintrag(3,92)">&#8226;</li>
-                                 <li class="bulletProject FireWaterLearnBullet" onclick="springeZuEintrag(4,92)">&#8226;</li>
-                             </ol>
-                         </div>
-                        <div class="divSlides">
-                            <video controls class="imgSlideProjects FireWaterLearn" onclick="addingFullscreen()"  src="images/FW_fireWater.mp4" alt=""></video>
-                            <video controls class="imgSlideProjects FireWaterLearn" onclick="addingFullscreen()"  src="images/FW_diamond.mp4" alt=""></video>
-                            <video controls class="imgSlideProjects FireWaterLearn" onclick="addingFullscreen()"  src="images/FW_poison.mp4" alt=""></video>
-                            <video controls class="imgSlideProjects FireWaterLearn" onclick="addingFullscreen()"  src="images/FW_death.mp4" alt=""></video>
-                            <video controls class="imgSlideProjects FireWaterLearn" onclick="addingFullscreen()"  src="images/FW_teamwork.mp4" alt=""></video>
-                            <!-- arrows -->
-                            <div id="divArrowsProjects">
-                                <a class="arrow links" onclick="umschalten(-1,92)"><span>&#10094;</span></a>
-                                <a class="arrow rechts" onclick="umschalten(1,92)"><span>&#10095;</span></a>
-                            </div>
-                        </div>
-                        
-
-                    </div>
-                    <!-- Work Text ..................................................................................................................../--> 
-                    <div class="divDrittelText">
-                        <div class="divDrittelTitel divDrittelTitel23">
-                            <h3>What I learned</h3>
-                        </div>
-                        <div class="divDrittelInhalt">
-                           <p class="pLearnedText pDrittelText">
-                                I was very surprised, how fast this game was to program and was very excited about that, especially, when I watched other people play this game. <br>
-                                It was so interesting to see the different strategies, skills and approaches. Some people needed only around 10 minutes, others even an whole hour, but none of them gave up and I could see their fun and progress. <br>
-                                Watching them, having fun with my game, which only took me 1,5 days to program, was I think even more fun to me. Seeing them so concentrated, trying again and again, failing the one little puzzle, coming up together with another idea and trying again. <br>
-                                On the one hand this showed me again, why I love to be a game designer. And on the other hand this gave me the idea for our next group project: Duo Dash. If I was able to do a fun game within 1,5 days alone, what could we do in a group of 8 together within 6 months? <br>
-                                As Duo Dash is still in progress I do not know the answer to this yet, but I will see this soon in September, when our deadline for that game will be.
-                           </p>
+                            <img loading="lazy" src="images/FG_riddle.png" alt="Colour and shape puzzle">
+                            <video preload="metadata" controls playsinline src="images/FG_disappear.mp4" aria-label="Disappearing platforms"></video>
+                            <img loading="lazy" src="images/FG_jump.png" alt="Platforming challenge">
+                            <video preload="metadata" controls playsinline src="images/FG_Riddle.mp4" aria-label="Solving the door puzzle"></video>
+                            <video preload="metadata" controls playsinline src="images/FG_moving.mp4" aria-label="Moving platforms"></video>
                         </div>
                     </div>
                 </div>
-
             </section>
 
-
-
-
-             <!-- FirstUnreal ..................................................................................................................../--> 
-             <!-- FirstUnreal ..................................................................................................................../--> 
-             <!-- FirstUnreal ..................................................................................................................../--> 
-             <section class="secProjects" id="secFirstUnreal">
-                
-                                 <!-- Overview ..................................................................................................................../--> 
-                                 <div class="divDrittel columnLayoutLandscape columnLayoutWidth" id="divOverview">
-                                    <!-- Trailer ..................................................................................................................../--> 
-                                    <div class="divSlideshowProject">
-                                        <div class="divSlides">
-                                            <img onclick="addingFullscreen()" style=" cursor: pointer;" src="images/coins5WithChar.png" alt="">
-                                        </div>
-                                    </div>
-                                    <!-- OverviewText ..................................................................................................................../--> 
-                                    <div class="divDrittelText">
-                                        <div class="divDrittelTitel">
-                                            <h3 class="divDrittelTitel1">First Unreal Game</h3>
-                                        </div>
-                                        <div class="divDrittelInhalt">
-                                            <div class="divContentHalf">
-                                                <p class="pContentHalf">
-                                                    A small jump and run, where you have to collect 5 coins, each connected to a little challenge.
-                                                </p>
-                                            </div>
-                                            
-                                            <div class="divQuarterMiddle"></div>
-                                            <div class="divContentQuarters">
-                                                <li class="liOverview">Duration:</li>
-                                                <li class="liOverview">Release Date:</li>
-                                                <li class="liOverview">Purpose:</li>
-                                                <li class="liOverview">Links:</li>
-                                                
-                
-                                            </div>
-                                            <div class="divContentQuarters">
-                                                <li class="liOverview">~2 days</li>
-                                                <li class="liOverview">December 2022</li>
-                                                <li class="liOverview">Uni Project</li>
-                                                <li id="liLinks"><a target="_blank" rel="noopener noreferrer" class="aLinkProject" href="https://nyrasaphira.itch.io/download-projects">.exe</a></li>                                
-                                            </div>
-                                        </div>
-                                    </div>
-                                </div>
-                
-                                <!-- Game Content.................................................................................................................../--> 
-                                <div class="divDrittel" id="GameContent">
-                                    <!-- Conetent Text ..................................................................................................................../--> 
-                                    <div class="divDrittelText">
-                                        <div class="divDrittelTitel divDrittelTitel23">
-                                            <h3>Process</h3>
-                                        </div>
-                                        <div class="divDrittelInhalt">
-                                            <p class="pProcessText pDrittelText" id="pProcessTextX">
-                                                The requirements for this were to aim for ~5min playtime and having a puzzle in a little jump an run. <br>
-                                                I decided, that the player shall collect 5 coins, which I each connect with one challenge. <br>
-                                                As back then my programming skills were quite at their beginning, I had to cancel two originally planned challenges. Instead, I made it quite easy to reach two out of the five coins, by simply putting them on the ground. But I did not just place the coins randomly, but wanted to encourage th player to walk around the whole map and by that find all clues for the first riddle. <br>
-                                                The first riddle is a color-form puzzle, for which you have to find and see all objects with a special material and with that combine the code for a door.
-                                                The other two challenges were jump and run challenges for which you had to overcome disappearing and also moving platforms.
-                                            </p>
-                                        </div>
-                                    </div>
-                                    <!-- Content Slideshow ..................................................................................................................../--> 
-                                    <div class="divSlideshowProject divSlideshowProjectSecond">
-                                        <!-- bullets -->
-                                         <div class="divBulletContainer">
-                                             <ol id="olBulletsProject">
-                                                 <li class="bulletProject activeBullet FirstContentBullet" onclick="springeZuEintrag(0,101)">&#8226;</li>
-                                                 <li class="bulletProject FirstContentBullet" onclick="springeZuEintrag(1,101)">&#8226;</li>
-                                                 <li class="bulletProject FirstContentBullet" onclick="springeZuEintrag(2,101)">&#8226;</li>
-                                                 <li class="bulletProject FirstContentBullet" onclick="springeZuEintrag(3,101)">&#8226;</li>
-                                                 <li class="bulletProject FirstContentBullet" onclick="springeZuEintrag(4,101)">&#8226;</li>
-
-                                             </ol>
-                                         </div>
-                                        <div class="divSlides">
-                                            <img class="imgSlideProjects FirstContent" onclick="addingFullscreen()"  src="images/FG_Concepts.jpeg" alt="">
-                                            <img class="imgSlideProjects FirstContent" onclick="addingFullscreen()"  src="images/FG_gameplay.png" alt="">
-                                            <img class="imgSlideProjects FirstContent" onclick="addingFullscreen()"  src="images/FG_uiwin.png" alt="">
-                                            <img class="imgSlideProjects FirstContent" onclick="addingFullscreen()"  src="images/FG_ui.png" alt="">
-                                            <img class="imgSlideProjects FirstContent" onclick="addingFullscreen()"  src="images/FG_concept.jpeg" alt="">
-                                            <!-- arrows -->
-                                            <div id="divArrowsProjects">
-                                                <a class="arrow links" onclick="umschalten(-1,101)"><span>&#10094;</span></a>
-                                                <a class="arrow rechts" onclick="umschalten(1,101)"><span>&#10095;</span></a>
-                                            </div>
-                                        </div>
-                                        
-                
-                                    </div>
-                                </div>
-                
-                                <!-- My Work ..................................................................................................................../--> 
-                                <div class="divDrittel divReverseDrittel" id="divMyWork">
-                                    <!-- Work Slideshow ..................................................................................................................../--> 
-                                    <div class="divSlideshowProject">
-                                        <!-- bullets -->
-                                         <div class="divBulletContainer">
-                                             <ol id="olBulletsProject">
-                                                 <li class="bulletProject activeBullet FirstLearnBullet" onclick="springeZuEintrag(0,102)">&#8226;</li>
-                                                 <li class="bulletProject FirstLearnBullet" onclick="springeZuEintrag(1,102)">&#8226;</li>
-                                                 <li class="bulletProject FirstLearnBullet" onclick="springeZuEintrag(2,102)">&#8226;</li>
-                                                 <li class="bulletProject FirstLearnBullet" onclick="springeZuEintrag(3,102)">&#8226;</li>
-                                                 <li class="bulletProject FirstLearnBullet" onclick="springeZuEintrag(4,102)">&#8226;</li>
-                                             </ol>
-                                         </div>
-                                        <div class="divSlides">
-                                            <img class="imgSlideProjects FirstLearn" onclick="addingFullscreen()" src="images/FG_riddle.png" alt="">
-                                            <video controls class="imgSlideProjects FirstLearn" onclick="addingFullscreen()"  src="images/FG_disappear.mp4" alt=""></video>
-                                            <img class="imgSlideProjects FirstLearn" onclick="addingFullscreen()"  src="images/FG_jump.png" alt="">
-                                            <video controls class="imgSlideProjects FirstLearn" onclick="addingFullscreen()"  src="images/FG_Riddle.mp4" alt=""></video>
-                                            <video controls class="imgSlideProjects FirstLearn" onclick="addingFullscreen()"  src="images/FG_moving.mp4" alt=""></video>
-                                            <!-- arrows -->
-                                            <div id="divArrowsProjects">
-                                                <a class="arrow links" onclick="umschalten(-1,102)"><span>&#10094;</span></a>
-                                                <a class="arrow rechts" onclick="umschalten(1,102)"><span>&#10095;</span></a>
-                                            </div>
-                                        </div>
-                                        
-                
-                                    </div>
-                                    <!-- Work Text ..................................................................................................................../--> 
-                                    <div class="divDrittelText">
-                                        <div class="divDrittelTitel divDrittelTitel23">
-                                            <h3>What I learned</h3>
-                                        </div>
-                                        <div class="divDrittelInhalt">
-                                           <p class="pLearnedText pDrittelText">
-                                            This was my first contact with a game engine and I learned how to make simple blueprints, how to build a level, and the very basics about how an engine works. <br>
-                                            Also I did my very first UI, a start- and a winscreen. It is quite funny to look back to this first try I did just one and a half years ago.
-                                           </p>
-                                        </div>
-                                    </div>
-                                </div>
-            </section>
-
-        </div>
-       
-        <!-- foot /--> 
-        <div id="divFooter">
-            <footer id="foContact">
-                <!-- Contact -->
-                <h3 id="hContact" class="headings">Contact</h3>
-                <div id="divContactBoth">
-                    <div class="divContact">
-                        <p class="pContactTitle">    <img class="imgMail" src="images/mailBlue.png" alt="">  Mail:</p>
-                        <a class="pContactText" id="mail" href="mailto:patricia.schultze@gmx.de" style="color: white; ">patricia.schultze@gmx.de</a>
+            <section class="secProjects project-story" id="secFireWater">
+                <header class="story-heading">
+                    <div>
+                        <h2>Fire and Water</h2>
+                        <p>2D co-op platformer · Unity</p>
                     </div>
-                    <div class="divContact">
-                        <p class="pContactTitle">   Other:</p>
-                        <a  class="pContactText" id="linekdin" target="_blank" rel="noopener" href="https://www.linkedin.com/in/patricia-schultze">LinkedIn</a>
+                    <dl class="story-facts">
+                        <div><dt>Created</dt><dd>March 2024</dd></div>
+                        <div><dt>Duration</dt><dd>1½ days</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Project</dt><dd>Software engineering exam</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Fire and Water overview">
+                        <div class="divSlides">
+                            <video preload="metadata" controls playsinline poster="images/fireWater.png" src="images/FW_fireWater.mp4" aria-label="Two-player gameplay"></video>
+                            <img loading="lazy" src="images/fireWater.png" alt="Fire and Water level">
+                            <img loading="lazy" src="images/FW_help.png" alt="Controls and instructions">
+                            <video preload="metadata" controls playsinline src="images/FW_teamwork.mp4" aria-label="Players working together"></video>
+                        </div>
+                    </div>
+                    <div class="story-copy">
+                        <h3>The game</h3>
+                        <p>One player controls fire, the other water. Touching the opposite element is fatal. Both players have to collect all the squares before the exit doors open.</p>
+                        <p>For an exam on clean code, I chose to build a single level inspired by Fireboy and Watergirl, a childhood favourite. After working mostly on UI and saving, I got to plan how the scripts would interact and build character movement and physics from scratch.</p>
+                        <div class="story-links">
+                            <a href="https://github.com/NyraSaphira/PatriciaSchultze_Exam_SoftwareEngineering">GitHub ↗</a>
+                            <a href="images/Documentation of the Software Engineering Exam.docx">Exam notes (DOCX) ↗</a>
+                            <a href="https://www.1001spiele.de/abenteuer/fireboy-and-watergirl-1-forest-temple">Inspiration ↗</a>
+                            <a href="#secDuoDash">Verdyn ↗</a>
+                        </div>
                     </div>
                 </div>
-            </footer>
-        </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>Watching people play</h3>
+                        <p>I spent a day and a half making that one level. Most pairs played for ten to twenty minutes, some for half an hour. I could have sat there all afternoon watching them try out different ideas and laugh together when one worked. That’s where the idea for Duo Dash came from.</p>
+                    </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Fire and Water — project details">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/classDiagram_Initial.png" alt="Initial class diagram">
+                            <img loading="lazy" src="images/classDiagram_finished.png" alt="Final class diagram">
+                            <video preload="metadata" controls playsinline src="images/FW_diamond.mp4" aria-label="Collecting a square"></video>
+                            <video preload="metadata" controls playsinline src="images/FW_poison.mp4" aria-label="Hazard interaction"></video>
+                            <video preload="metadata" controls playsinline src="images/FW_death.mp4" aria-label="Character death"></video>
+                        </div>
+                    </div>
+                </div>
+            </section>
 
-       
-        <script src="projects.js"></script>
+            <section class="secProjects project-story" id="secCutter">
+                <header class="story-heading">
+                    <div>
+                        <h2>Carrot Cutter</h2>
+                        <p>Robotics and image processing · Processing &amp; Arduino</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Completed</dt><dd>July 2022</dd></div>
+                        <div><dt>Duration</dt><dd>~6 months</dd></div>
+                        <div><dt>Team</dt><dd>4 people</dd></div>
+                        <div><dt>Project</dt><dd>TU Berlin lab</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Carrot Cutter overview">
+                        <div class="divSlides">
+                            <video preload="metadata" controls playsinline poster="images/CarrotCutterBanana.png" src="images/Cut_Video.mp4" aria-label="Carrot Cutter demonstration"></video>
+                            <video preload="metadata" controls playsinline src="images/cut_möhrenCut.mp4" aria-label="Robot cutting a carrot"></video>
+                            <img loading="lazy" src="images/Cut_Concept.jpg" alt="Concept sketch">
+                            <img loading="lazy" src="images/Cut_Notes.jpg" alt="Project notes">
+                            <img loading="lazy" src="images/Cut_Construct.jpg" alt="Construction in progress">
+                            <img loading="lazy" src="images/Cut_ready.jpg" alt="Assembled robot">
+                            <img loading="lazy" src="images/Cut_Motro.jpg" alt="Motor assembly">
+                        </div>
+                    </div>
+                    <div class="story-copy">
+                        <h3>The robot</h3>
+                        <p>I cut carrots for my horse almost every day. That gave me an idea for our robotics lab. Could we build a machine that divides a carrot into pieces of roughly equal volume, even as it gets narrower?</p>
+                        <p>The four of us built a robot that uses a camera to measure fruit and vegetables. One of our biggest challenges was finding a mechanical design that could handle a carrot with the small motors available to us.</p>
+                        <div class="story-links">
+                            <a href="https://www.mintgruen.tu-berlin.de/robotikWiki/doku.php?id=projektesose22:ougpublic:start">Lab report ↗</a>
+                            <a href="Robotik/Obst &amp; Gemüse.pptx">Presentation ↗</a>
+                            <a href="Robotik/codeRobotik.zip">Code (ZIP) ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>My contribution</h3>
+                        <p>I was responsible for image processing. We used an existing program to turn the camera feed into a black silhouette on a white background. I worked in Processing to establish where the carrot began and ended and calculate the portions. We then passed the results to the Arduino.</p>
+                        <p>This was my first time working with Arduino, motors and electronics. Seeing the robot act on the measurements I’d calculated was incredibly satisfying. I would have loved to take it home, but we had to dismantle it for the next group.</p>
+                    </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Carrot Cutter — project details">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/Cut_brettweiß.jpg" alt="Camera setup with a white board">
+                            <img loading="lazy" src="images/Cut_blackwhite.jpg" alt="Black-and-white camera image">
+                            <img loading="lazy" src="images/cut_outpu.jpg" alt="Image processing output">
+                        </div>
+                    </div>
+                </div>
+            </section>
 
+            <section class="secProjects project-story" id="secPension">
+                <header class="story-heading">
+                    <div>
+                        <h2>Pension Schultze</h2>
+                        <p>Guesthouse homepage · HTML, CSS &amp; JavaScript</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Created</dt><dd>November 2023</dd></div>
+                        <div><dt>Duration</dt><dd>~1 week</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Course</dt><dd>Graphics programming</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="Pension Schultze overview">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/PensionSchultzeStart.png" alt="Guesthouse homepage">
+                            <img loading="lazy" src="images/PeS_Concept.png" alt="Layout concept">
+                            <img loading="lazy" src="images/PeS_Positioning.png" alt="Positioning the page elements">
+                        </div>
+                    </div>
+                    <div class="story-copy">
+                        <h3>The website</h3>
+                        <p>My mother had often asked if I could “just” build a website for her guesthouse. When we got to choose a topic for a university assignment, I finally had a reason to give it a try.</p>
+                        <p>After comparing hotel websites, I wanted to make the essentials easy to find. My mother liked her existing layout, so I kept it familiar and coded the homepage from scratch. The original demo loads Google Maps and Google Fonts.</p>
+                        <div class="story-links">
+                            <a href="PensionSchultze/PensionSchultze.html">Open demo ↗</a>
+                            <a href="https://www.pension-schultze.de/">Guesthouse website ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>What I learned</h3>
+                        <p>I was learning Unity’s UI Toolkit at the same time. Working with CSS helped me understand positioning and how children behave in a flex container. Losing track of my own classes and IDs also gave me a very practical reason to name them more carefully.</p>
+                    </div>
+                    <div class="divSlideshowProject" role="group" aria-label="Pension Schultze — project details">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/PeS_Differences.png" alt="Comparison with the reference design">
+                            <img loading="lazy" src="images/PeS_Flex.png" alt="Flexbox layout">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="secProjects project-story" id="secPortfolio">
+                <header class="story-heading">
+                    <div>
+                        <h2>My Portfolio</h2>
+                        <p>Personal portfolio · HTML, CSS &amp; JavaScript</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>First version</dt><dd>July 2024</dd></div>
+                        <div><dt>Duration</dt><dd>~1 month</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Purpose</dt><dd>Internship applications</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="My Portfolio overview">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/PortfolioStart.png" alt="Original portfolio homepage">
+                            <img loading="lazy" src="images/LogoPS.jpg" alt="PS logo">
+                        </div>
+                    </div>
+                    <div class="story-copy">
+                        <h3>The first version</h3>
+                        <p>I wanted to show how my games actually play, so I sketched each page and coded the site by hand in 2024. The screenshots show that first version. This was my first time working with responsive breakpoints, and I soon discovered how easily a layout that worked on one phone could fall apart on another.</p>
+                        <p>The linked guesthouse demo uses Google Maps and Google Fonts.</p>
+                        <div class="story-links">
+                            <a href="index.html">Visit Home ↗</a>
+                            <a href="PensionSchultze/PensionSchultze.html">Guesthouse demo ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>The 2026 redesign</h3>
+                        <p>Two and a half years later, I redesigned the site around one question. How quickly can someone find a game and see what I worked on? That led to the project filters and galleries you’re using now. I used AI to speed up layout experiments, editing, implementation and testing.</p>
+                    </div>
+                    <div class="divSlideshowProject" role="group" aria-label="My Portfolio — project details">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/PS_Concept.png" alt="First page layout sketch">
+                            <img loading="lazy" src="images/PS_Concepts.png" alt="Portfolio layout concepts">
+                            <img loading="lazy" src="images/PS_HTMLSkeleton.png" alt="Early HTML structure">
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <section class="secProjects project-story" id="secTunnels">
+                <header class="story-heading">
+                    <div>
+                        <h2>The Tunnels</h2>
+                        <p>Short story and storyboard · Creative writing &amp; animation</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Completed</dt><dd>Summer 2019</dd></div>
+                        <div><dt>Duration</dt><dd>~6 months</dd></div>
+                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Project</dt><dd>School in Canada</dd></div>
+                    </dl>
+                </header>
+                <div class="story-row">
+                    <div class="divSlideshowProject" role="group" aria-label="The Tunnels overview">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/Tunnels.png" alt="The Tunnels title artwork">
+                            <img loading="lazy" src="images/Tunnels_process.png" alt="Story development">
+                            <img loading="lazy" src="images/tunnels_chars.png" alt="Character studies">
+                            <img loading="lazy" src="images/tunnels_board.png" alt="Storyboard">
+                        </div>
+                    </div>
+                    <div class="story-copy">
+                        <h3>The story</h3>
+                        <p>At school in Canada, a prompt about urban exploration inspired my first storyboard. Two friends venture into an old tunnel system said to be home to a monster. When my creative writing class asked us to write a short story, I followed them a little further into the tunnels.</p>
+                        <div class="story-links">
+                            <a href="images/TheTunnels.docx">Read the story (DOCX) ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="story-row contribution">
+                    <div class="story-copy">
+                        <h3>A different ending</h3>
+                        <p>I thought I knew how the story ended. I’d already drawn it, after all. But as I wrote about the two friends, a different ending started to feel right. You can still see the original in the storyboard and compare it with the one in the short story.</p>
+                        <p>In animation class I also built my first 3D model of the tunnels. I couldn’t take it home from the school computer, but it gave me a new appreciation for the work behind even a short animation.</p>
+                    </div>
+                    <div class="divSlideshowProject" role="group" aria-label="The Tunnels — project details">
+                        <div class="divSlides">
+                            <img loading="lazy" src="images/tunnels_done.png" alt="Finished storyboard panels">
+                            <img loading="lazy" src="images/tunnels_boardChars.png" alt="Character drawings for the storyboard">
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </template>
     </body>
 </html>

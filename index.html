@@ -1,233 +1,66 @@
-<!-- responsive design, media query, flex direction -->
-
-
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-    <head>
-        <meta charset="UTF-8">
-        <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title>Patricia Schultze - Game Programmer</title>
-        <link rel="stylesheet" type="text/css" href="patriciaSchultze.css">
-        <link rel="stylesheet" type="text/css" href="contact.css">
-        <link rel="stylesheet" type="text/css" href="breakpoints.css">
-        <link rel="icon" type="image/x-icon" href="/images/roundLogo.jpg">
-        <!-- font embedding -->
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Roboto+Serif:opsz,wght@8..144,200&display=swap" rel="stylesheet"> 
-
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap" rel="stylesheet">
-        
-
-    </head>
-
-    <body>
-        <!-- head /--> 
-        <header id="header">
-            <ul id="ulHeader">
-                <li><a class="headerLinks activeHeaderLink" href="index.html">HOME</a></li>
-                <li><a class="headerLinks" href="projects.html">PROJECTS</a></li>
-                <li><a class="headerLinks" href="index.html"> <img id="logo" src="images/LogoPS.jpg" alt="Logo - Patricia Schultze"> </a> </li>
-                <li><a class="headerLinks" href="contact.html">CONTACT</a></li>
-                <li><a class="headerLinks" href="about.html">ABOUT</a></li>
-            </ul>
-        </header>
-
-
-
-        <!-- middle section /--> 
-            <div id="headerSpace"></div>
-
-            <div id="LandscapeWarning">
-                <p>Please turn your phone into landscape mode </p>
-                <p style="text-shadow: 0px 0px 10px rgb(0, 0, 0);">(portrait mode currently being updated)</p>
-            </div>
-                
-
-            <!-- Welcome -->
-            <section id="secWelcome" class="section1 column_layout">
-                <div id="divWelcomeTextCenter" class="divWelcome column_layout">
-                    <div id="divWelcomeText">                        
-                        <h1>Welcome</h1>
-                        <h3>to my</h3>
-                        <h2>portfolio website!</h2>
-                        <h5>🚧 Portfolio update in progress: I'm currently adding recent projects and updating content after completing this semester's exams.</h5>
-                        
-                    </div>
-                </div>
-                <div id="divHelloTextCenter" class="divWelcome column_layout">
-                    <div id="divHelloText">
-                        <h4>Patricia Schultze</h4>
-                        <h5>Game Programmer & Producer</h5>
-                        <h5>B.Sc. Game Design</h5>
-                        <h5>Currently: M.Sc. Computer Science </h5>
-                        <h5>Looking for a working student position</h5>
-                    </div>
-                </div>
-                <div id="divJumpButton">
-                    <a href="#secProjects" id="aJumpButton"><img id="imgJumpButton" src="images/arrow.png" alt=""> </a>  <!--&#11163; -->
-                </div>
-            </section>
-
-
-            <!-- Projects -->
-            <section id="secProjects" class="section2">
-                <div id="projectsHead">
-                    <h3 class="headings">Projects</h3>
-                    <hr class="shortLine">
-                </div>
-                <!-- bullets -->
-                <ol class="olBullets">
-                        <li class="liBullet" onclick="springeZuEintrag(0)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(1)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(2)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(3)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(4)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(5)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(6)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(7)">&#8226;</li>
-                        <li class="liBullet" onclick="springeZuEintrag(8)">&#8226;</li>
-                        <!-- <li class="liBullet" onclick="springeZuEintrag(9)">&#8226;</li> -->
-                </ol>
-                <div id="slideshow">
-                    <!-- slides -->
-                        
-                        <img data-url="projects.html#secMansion" class="imgSlide" src="images/MansionOfTimepic.png" alt="project: Mansion of Time - group">
-                        <img data-url="https://nyrasaphira.itch.io/download-verdyn" class="imgSlide" src="images/ScreenshotOilPart.png" alt="project: Mansion of Time - group">
-                        <img data-url="projects.html#secHopsie" class="imgSlide" src="images/HopsyFlopsie.png" alt="project: Hopsie Flopsie - group">
-                        <img data-url="projects.html#secDuoDash" class="imgSlide" src="images/duoDash.png" alt="project: Duo Dash - group"> 
-                        <img data-url="projects.html#secPension" class="imgSlide" src="images/PensionSchultzeStart.png" alt="project: Pension Schultze - solo">
-                        <img data-url="projects.html#secPortfolio" class="imgSlide" src="images/PortfolioStart.png" alt="project: My Portfolio - solo">
-                        <img data-url="projects.html#secCutter" class="imgSlide" src="images/CarrotCutterBanana.png" alt="project: Carrot Cutter - group">
-                        <img data-url="projects.html#secTunnels" class="imgSlide" src="images/Tunnels.png" alt="project: TheTunnels - solo">
-                        <!-- <img data-url="projects.html#secStories" class="imgSlide" src="images/.png" alt="project: Short Stories - solo"> -->
-                        <img data-url="projects.html#secFireWater" class="imgSlide" src="images/fireWater.png" alt="project: Fireboy Watergirl - solo"> 
-                        <img data-url="projects.html#secFirstUnreal" class="imgSlide"src="images/coins5WithChar.png" alt="project: First Game - solo">
-                       
-                        <!-- arrows -->
-                        <div id="divArrows">
-                            <a class="pfeil pfeil-links" onclick="umschalten(-1)"><span>&#10094;</span></a>
-                            <a class="pfeil pfeil-rechts" onclick="umschalten(1)"><span>&#10095;</span></a>
-                        </div>
-                    </div>   
-
-
-                </div>
-                <div id="projectsSub">
-                        <hr class="shortLine" id="hrBeneathProject">
-                        <h4 style="cursor: pointer;" id="aProjectTitle" data-url="https://nyrasaphira.itch.io/download-verdyn" >Verdyn</h4>
-                        <div id="divProjectsSubText">
-                            <p id="pProjectsSubText">3D Coop Jump n Run in Unreal Engine. After the original team project, I continued development independently, improving gameplay, visuals and polish while integrating the timer mechanic from my bachelor's thesis. </p>
-                        </div>
-                </div>
-            </section>
-
-            <!-- LookAndOffer -->
-            
-            <!-- Look -->
-           <section id="secLookAndOffer" class="section1">
-            <div class="divQuarterMain" id="divQuarterLowerMain">
-                <h3 class="hLookingMain" class="headings">Currently looking for...</h3>
-                <p id="pInternshipMain">a Working Student Position</p>
-                <ul id="ulLooking">
-                    <li class="liLookingMain">Gameplay Programming</li>
-                    <li class="liLookingMain">10-20 hours/week</li>
-                    <li class="liLookingMain">presence or hybrid</li>
-                    <li class="liLookingMain">in Berlin or Brandenburg</li>
-                </ul>
-            </div>
-            <!-- Offer -->
-            <div class="divQuarterMain" id="divQuarterMainLooking">
-                <p id="pInternshipMain">What I can offer </p>
-                <div id="divLookingMain">
-                    <div class="divLookingHalf">
-                        <div class="divOffers" id="divProgram">
-                            <h5>Technologies</h5>
-                            <li class="liLookingMain">Unity</li>
-                            <li class="liLookingMain">Unreal</li>
-                            <li class="liLookingMain">Git</li>
-                            <li class="liLookingMain">Perforce</li>
-                        </div>
-                        <div class="divOffers" id="divProgram">
-                              <h5>Languages</h5>
-                            <li class="liLookingMain">English (fluent)</li>
-                            <li class="liLookingMain">German (native)</li>
-                            <li class="liLookingMain">Spanish (basics)</li>
-                            <li class="liLookingMain">Latin (Latinum)</li>
-                            <li class="liLookingMain">Ancient Greek (Graecum)</li>
-                        </div>
-                    </div>
-                    <div class="divLookingHalf">
-                        <div class="divOffers" id="divEngine">
-                           <h5>Programming Languages</h5>
-                            <li class="liLookingMain">C</li>
-                            <li class="liLookingMain">C++</li>
-                            <li class="liLookingMain">C#</li>
-                            <li class="liLookingMain">HTML, CSS and JS</li>
-                            <li class="liLookingMain">Blueprints</li>
-                        </div>
-                        <div class="divOffers" id="div">
-                            <h5>Softskills</h5>
-                            <li class="liLookingMain">teamwork</li>
-                            <li class="liLookingMain">empathy</li>
-                            <li class="liLookingMain">patience</li>
-                            <li class="liLookingMain">learning fast</li>
-                        </div>
-                    </div>
-                </div>
-            </div>
-           </section>
-
-            <!-- About -->
-            <section id="secAboutMe" class="section2">
-                <a href="about.html"><h3 class="headings" id="hrAboutHead">About Me</h3></a>
-                <div id="divCVHome">
-                    <a id="aCVHome" href="CV_PS.pdf"><img id="imgCVHome" src="images/icon_cv.jpeg"></a>
-                </div>
-                <hr class="shortLine" id="hrAboutMe">
-                <div id="divMiddleOfAbout">
-                    <div class="divAboutHalf" id="divPictureHalf">
-                        <div id="divMyPic">
-                            <img id="imgMyPic" src="images/me/imgMeAska2.jpg" alt="profile Pic">
-                        </div>
-                    </div>
-                    <div  class="divAboutHalf">
-                        <div id="divAboutMeText">
-                            <p> Hi, I'm Patricia, a Gameplay Programmer currently pursuing a Master's degree in Computer Science after completing my Bachelor's in Game Design. <br>
-                                I enjoy building gameplay systems, solving technical problems and working closely with interdisciplinary teams. Besides programming, I've also worked as a producer and programming lead in several student projects. <br>
-                                One unique skill I have is I would say, that the more stress there is, the calmer I become which my crazy horse taught me. <br>
-                                Because the saying "Horses: Teaching you to stay calm in the face of certain death, because only one of you gets to freak out at a time and it's never your turn" is very true. 
-                            </p>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-
-        <!-- foot /--> 
-        <footer>
-            <!-- Contact -->
-            <h3 id="hContact" class="headings">Contact</h3>
-            <div id="divContactBoth">
-                <div class="divContact">
-                    <p class="pContactTitle">   <img class="imgMail" src="images/mailBlue.png" alt="">  Mail:</p>
-                    <a class="pContactText" id="mail" href="mailto:patricia.schultze@gmx.de" style="color: white; ">patricia.schultze@gmx.de</a>
-                </div>
-                <div class="divContact">
-                    <p class="pContactTitle">   Other:</p>
-                    <a target="_blank" rel="noopener noreferrer" class="pContactText" id="linekdin" href="https://www.linkedin.com/in/patricia-schultze">LinkedIn</a>
-                </div>
-            </div>
-        </footer>
-
-        <script src="patriciaSchultze.js"></script>
-
-    </body>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Patricia Schultze | Game Developer &amp; Producer</title>
+  <meta name="description" content="Explore Patricia Schultze’s game development projects and her work in gameplay programming and production.">
+  <link rel="icon" href="images/roundLogo.jpg">
+  <link rel="stylesheet" href="home.css">
+  <link rel="stylesheet" href="project-cards.css">
+  <script defer src="project-cards.js"></script>
+  <script defer src="focus.js"></script>
+  <script defer src="home.js"></script>
+  <link rel="stylesheet" href="header.css">
+  <script defer src="header.js"></script>
+  <script defer src="footer.js"></script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site-header"></header>
+  <main id="main">
+    <section class="hero" aria-labelledby="welcome">
+      <div class="intro">
+        <p class="eyebrow">Game Developer &amp; Producer</p>
+        <h1 id="welcome">Welcome <span>to my portfolio!</span></h1>
+        <p class="lede">I’m Patricia Schultze, and what I enjoy most about making games is the combination of technical challenges, creative decisions and working with people.</p>
+        <div class="actions">
+          <a class="button primary" href="#secProjects">View Projects <span aria-hidden="true">↓</span></a>
+          <a class="button" href="contact.html">Get in Touch</a>
+        </div>
+      </div>
+    </section>
+    <div class="content">
+      <section id="secProjects" aria-labelledby="selected">
+        <div class="carousel" role="group" aria-roledescription="carousel" aria-labelledby="selected">
+          <div class="section-head">
+            <h2 id="selected">Projects</h2>
+            <div class="project-position" role="group" aria-label="Choose a project"></div>
+            <a class="text-link" href="projects.html">Project Overview <span aria-hidden="true">→</span></a>
+          </div>
+          <button class="previous" aria-label="Previous project">‹</button>
+          <div class="cards"></div>
+          <button class="next" aria-label="Next project">›</button>
+        </div>
+      </section>
+      <section class="focus" aria-label="Skills and opportunities"></section>
+      <section class="about" aria-labelledby="about-title">
+        <img src="images/me/profil.jpeg" alt="Patricia Schultze" loading="lazy">
+        <div>
+          <h2 id="about-title">A Little About Me</h2>
+          <!-- TODO: Revisit this introduction with Patricia when working on the About Me page. -->
+          <p>I graduated in Game Design from Mediadesign Hochschule Berlin in May 2026. I’m now studying computer science at TU Berlin, working towards a master’s degree.</p>
+          <p>I love sitting down with a team, hearing everyone’s ideas and figuring out how we can turn them into a game. When I’m programming, it’s the puzzle I enjoy most, especially that moment when the pieces finally fit.</p>
+          <p>The best part of making games for me is watching people have fun with something we’ve built. I have a soft spot for co-op games. I love watching two players put their heads together, figure out a solution and burst out laughing when their plan works.</p>
+          <p>The more hectic things get, the calmer I tend to be. I owe that to my wonderfully chaotic horse, Askanya. There’s a saying that sums it up pretty well. “Horses: Teaching you to stay calm in the face of certain death, because only one of you gets to freak out at a time and it’s never your turn.”</p>
+          <div class="actions">
+            <a class="button primary" href="about.html">Learn More <span aria-hidden="true">→</span></a>
+            <a class="text-link" href="CV_PS.pdf">View CV (PDF)</a>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+  <footer class="site-footer"><noscript><a href="legal.html" lang="de">Impressum &amp; Datenschutz</a></noscript></footer>
+</body>
 </html>
-
-<!-- 
-<a class="imgSlide left" href=""><img src="images/MansionOfTimepic.png" alt="project: Mansion of Time - group" class="project-slide"></a>
-<a class="imgSlide middle" href=""><img src="images/HopsyFlopsie.png" alt="project: Hopsie Flopsie - group" class="project-slide"></a>
-<a  class="imgSlide middle" href=""><img src="images/fireWater.png" alt="project: Fireboy Watergirl - solo" class="project-slide"></a>  -->

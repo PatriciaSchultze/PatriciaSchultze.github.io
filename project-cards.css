@@ -1,0 +1,15 @@
+.card { display: block; background: #fffaf3; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 10px #47392822; }
+.card:hover { box-shadow: 0 5px 16px #47392838; }
+.card img { display: block; width: 100%; aspect-ratio: 2.05; object-fit: cover; background: var(--mint); }
+.card div { position: relative; padding: 1rem 3.2rem 1rem 1.15rem; }
+.card div::after { content: '→'; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); width: 1.85rem; line-height: 1.85rem; background: var(--mint); border-radius: 50%; text-align: center; }
+.card p { font-size: .9rem; }
+.studio-cover {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 2.05;
+  color: #fffaf3;
+  background: radial-gradient(ellipse at 82% 110%, #ba7780, transparent 70%), linear-gradient(135deg, #193b47, #4a3753);
+  font: 600 1rem Georgia, serif;
+  letter-spacing: .04em;
+}
