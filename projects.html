@@ -8,6 +8,9 @@
         <link rel="stylesheet" href="project-cards.css">
         <link rel="stylesheet" href="projects.css">
         <script defer src="project-cards.js"></script>
+        <link rel="stylesheet" href="gallery.css">
+        <script defer src="gallery-wheel.js"></script>
+        <script defer src="gallery.js"></script>
         <script defer src="projects.js"></script>
         <link rel="icon" type="image/x-icon" href="/images/LogoPS.jpg">
         <link rel="stylesheet" href="header.css">
@@ -22,7 +25,26 @@
         <main class="content">
             <div id="overview">
                 <h1 class="sr-only">Projects</h1>
-                <div class="filters" role="group" aria-label="Filter projects"></div>
+                <div class="filters" role="group" aria-label="Filter projects">
+                    <button type="button" data-reset>All</button>
+                    <div class="filter-field" role="group" aria-label="Area of work">
+                        <button type="button" aria-controls="programming-tools" aria-expanded="false">Programming</button>
+                        <button type="button">Producing</button>
+                        <button type="button">Other</button>
+                    </div>
+                    <div class="filter-team" role="group" aria-label="Team size">
+                        <button type="button">Solo</button>
+                        <button type="button">Team</button>
+                        <span class="team-note" hidden></span>
+                    </div>
+                    <div id="programming-tools" role="group" aria-label="Programming technologies, select one or more" hidden>
+                        <button type="button">Unity</button>
+                        <button type="button">Unreal</button>
+                        <button type="button">Web</button>
+                        <button type="button">Processing</button>
+                    </div>
+                </div>
+                <p class="filter-status sr-only" role="status"></p>
                 <div class="project-strip" role="group" aria-label="Browse projects">
                     <button aria-label="Previous projects" aria-controls="project-list">‹</button>
                     <div class="project-grid" id="project-list"></div>
@@ -38,6 +60,23 @@
                 <a class="project-nav-link" id="next-project">Next project →</a>
             </nav>
         </main>
+        <dialog class="viewer" aria-label="Project gallery">
+            <div class="viewer-bar">
+                <span class="viewer-count"></span>
+                <div class="viewer-zoom">
+                    <button aria-label="Zoom out" title="Zoom out (−)">−</button>
+                    <button aria-label="Reset zoom" title="Reset zoom (0)">100%</button>
+                    <button aria-label="Zoom in" title="Zoom in (+)">+</button>
+                </div>
+                <button class="viewer-close" aria-label="Close gallery" title="Close (Esc)" autofocus>×</button>
+            </div>
+            <div class="viewer-stage"></div>
+            <div class="viewer-nav">
+                <button aria-label="Previous slide">‹</button>
+                <p aria-live="polite" aria-atomic="true"></p>
+                <button aria-label="Next slide">›</button>
+            </div>
+        </dialog>
         <footer class="site-footer"><noscript><a href="legal.html" lang="de">Impressum &amp; Datenschutz</a></noscript></footer>
 
         <template id="project-library">
@@ -84,10 +123,10 @@
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Purrfect Catch — production planning">
                         <div class="divSlides">
-                            <img loading="lazy" src="images/purrfect-miro.webp" alt="Miro planning overview">
-                            <img loading="lazy" src="images/purrfect-work-breakdown.jpg" alt="Work breakdown structure">
-                            <img loading="lazy" src="images/purrfect-milestones.webp" alt="Milestone goals">
-                            <img loading="lazy" src="images/purrfect-taiga.webp" alt="Taiga task board">
+                            <img loading="lazy" src="images/purrfect-miro.webp" alt="Miro planning overview" data-caption="I kept our production calendar, milestones and task breakdown together on one Miro board.">
+                            <img loading="lazy" src="images/purrfect-work-breakdown.jpg" alt="Work breakdown structure" data-caption="The leads and I mapped out which tasks depended on work from other departments.">
+                            <img loading="lazy" src="images/purrfect-milestones.webp" alt="Milestone goals" data-caption="For each milestone, we agreed on what players should be able to do in that build.">
+                            <img loading="lazy" src="images/purrfect-taiga.webp" alt="Taiga task board" data-caption="Everyone wrote their own cards in Taiga. Each week, the leads reviewed tasks marked “Done”.">
                         </div>
                     </div>
                 </div>
@@ -139,9 +178,9 @@
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Verdyn — level design and interface">
                         <div class="divSlides">
-                            <img loading="lazy" src="images/verdyn-map.webp" alt="Level layout seen from above">
-                            <img loading="lazy" src="images/verdyn-note.webp" alt="A note about the abandoned city">
-                            <img loading="lazy" src="images/time-to-play-03.jpg" alt="Verdyn main menu with the playtime timer">
+                            <img loading="lazy" src="images/verdyn-map.webp" alt="Level layout seen from above" data-caption="The first level I rebuilt for Verdyn, seen from above.">
+                            <img loading="lazy" src="images/verdyn-note.webp" alt="A note about the abandoned city" data-caption="Notes like this one guide both players towards the TV tower.">
+                            <img loading="lazy" src="images/time-to-play-03.jpg" alt="Verdyn main menu with the playtime timer" data-caption="The optional timer I built for my thesis stays visible in the main menu.">
                         </div>
                     </div>
                 </div>
@@ -154,8 +193,8 @@
                                 <img src="images/duo-dash-trailer.jpg" alt="">
                                 <span>▶ Watch trailer on YouTube ↗</span>
                             </a>
-                            <img loading="lazy" src="images/duo-dash-pond.png" alt="Duo Dash environment render with giant leaves over a pond and ivy-covered walls">
-                            <img loading="lazy" src="images/duo-dash-courtyard.png" alt="Duo Dash courtyard render with a tree and an abandoned car">
+                            <img loading="lazy" src="images/duo-dash-pond.png" alt="Duo Dash screenshot showing giant leaves over a pond surrounded by ivy-covered walls">
+                            <img loading="lazy" src="images/duo-dash-courtyard.png" alt="Duo Dash screenshot showing a courtyard with a tree and an abandoned car">
                             <video preload="metadata" controls playsinline poster="images/duoDash.png" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
                             <img loading="lazy" src="images/DD_RoboConcepts.png" alt="Robot concepts">
                             <img loading="lazy" src="images/DD_RoboFinal.png" alt="Final robot design">
@@ -235,10 +274,10 @@
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Time to Play — project details">
                         <div class="divSlides">
-                            <img loading="lazy" src="images/time-to-play-01.jpg" alt="Personal timer settings">
-                            <img loading="lazy" src="images/timer-settings.png" alt="Timer configuration in the full game window">
-                            <img loading="lazy" src="images/time-to-play-02.jpg" alt="Five-minute break with suggestions for activities away from the screen">
-                            <img loading="lazy" src="images/time-to-play-04.jpg" alt="Choosing whether to continue after a break">
+                            <img loading="lazy" src="images/time-to-play-01.jpg" alt="Personal timer settings" data-caption="Players choose how long to play and what happens when time runs out.">
+                            <img loading="lazy" src="images/timer-settings.png" alt="Timer configuration in the full game window" data-caption="I integrated the timer settings into Verdyn so players can change their plans mid-session.">
+                            <img loading="lazy" src="images/time-to-play-02.jpg" alt="Five-minute break with suggestions for activities away from the screen" data-caption="The soft timer pauses play for five minutes and suggests things to do away from the screen.">
+                            <img loading="lazy" src="images/time-to-play-04.jpg" alt="Choosing whether to continue after a break" data-caption="After the break, the player decides whether to keep playing.">
                         </div>
                     </div>
                 </div>
@@ -284,8 +323,8 @@
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Selina: Mind at Large — project details">
                         <div class="divSlides">
-                            <img loading="lazy" src="images/selina-menu.webp" alt="Pause menu in the VR environment">
-                            <img loading="lazy" src="images/selina-subtitles.webp" alt="Subtitles during dialogue">
+                            <img loading="lazy" src="images/selina-menu.webp" alt="Pause menu in the VR environment" data-caption="I designed the menu structure and programmed the VR interactions. An artist created the final graphics.">
+                            <img loading="lazy" src="images/selina-subtitles.webp" alt="Subtitles during dialogue" data-caption="My subtitle system loads the dialogue text and synchronises each line with the voice recording.">
                         </div>
                     </div>
                 </div>
@@ -434,13 +473,13 @@
                 <div class="story-row">
                     <div class="divSlideshowProject" role="group" aria-label="Levels and dialogue created by the children">
                         <div class="divSlides">
-                            <img loading="lazy" src="images/pocket-platformer-01.jpg" alt="The opening level at night">
-                            <img loading="lazy" src="images/pocket-intro.webp" alt="Introductory story text">
-                            <img loading="lazy" src="images/pocket-platformer-02.jpg" alt="An NPC sharing a clue">
-                            <img loading="lazy" src="images/pocket-level3.webp" alt="The third level at sunset">
-                            <img loading="lazy" src="images/pocket-platformer-03.jpg" alt="An optional expert challenge">
-                            <img loading="lazy" src="images/pocket-platformer-04.jpg" alt="A particularly challenging platforming level">
-                            <img loading="lazy" src="images/pocket-end.png" alt="Final message for the scavenger hunt">
+                            <img loading="lazy" src="images/pocket-platformer-01.jpg" alt="The opening level at night" data-caption="The children built every level themselves, starting with this night scene.">
+                            <img loading="lazy" src="images/pocket-intro.webp" alt="Introductory story text" data-caption="The opening text connects the game to the school scavenger hunt.">
+                            <img loading="lazy" src="images/pocket-platformer-02.jpg" alt="An NPC sharing a clue" data-caption="The children put themselves in the game as NPCs and wrote clues for the players.">
+                            <img loading="lazy" src="images/pocket-level3.webp" alt="The third level at sunset" data-caption="For the third level, the children chose a sunset backdrop.">
+                            <img loading="lazy" src="images/pocket-platformer-03.jpg" alt="An optional expert challenge" data-caption="Making the hardest jumps optional meant everyone could finish the hunt.">
+                            <img loading="lazy" src="images/pocket-platformer-04.jpg" alt="A particularly challenging platforming level" data-caption="Watching classmates play helped the children spot jumps that needed adjusting.">
+                            <img loading="lazy" src="images/pocket-end.png" alt="Final message for the scavenger hunt" data-caption="The final message brings players back to the scavenger hunt.">
                         </div>
                     </div>
                     <div class="story-copy">
@@ -694,51 +733,6 @@
                             <img loading="lazy" src="images/PS_Concept.png" alt="First page layout sketch">
                             <img loading="lazy" src="images/PS_Concepts.png" alt="Portfolio layout concepts">
                             <img loading="lazy" src="images/PS_HTMLSkeleton.png" alt="Early HTML structure">
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <section class="secProjects project-story" id="secTunnels">
-                <header class="story-heading">
-                    <div>
-                        <h2>The Tunnels</h2>
-                        <p>Short story and storyboard · Creative writing &amp; animation</p>
-                    </div>
-                    <dl class="story-facts">
-                        <div><dt>Completed</dt><dd>Summer 2019</dd></div>
-                        <div><dt>Duration</dt><dd>~6 months</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
-                        <div><dt>Project</dt><dd>School in Canada</dd></div>
-                    </dl>
-                </header>
-                <div class="story-row">
-                    <div class="divSlideshowProject" role="group" aria-label="The Tunnels overview">
-                        <div class="divSlides">
-                            <img loading="lazy" src="images/Tunnels.png" alt="The Tunnels title artwork">
-                            <img loading="lazy" src="images/Tunnels_process.png" alt="Story development">
-                            <img loading="lazy" src="images/tunnels_chars.png" alt="Character studies">
-                            <img loading="lazy" src="images/tunnels_board.png" alt="Storyboard">
-                        </div>
-                    </div>
-                    <div class="story-copy">
-                        <h3>The story</h3>
-                        <p>At school in Canada, a prompt about urban exploration inspired my first storyboard. Two friends venture into an old tunnel system said to be home to a monster. When my creative writing class asked us to write a short story, I followed them a little further into the tunnels.</p>
-                        <div class="story-links">
-                            <a href="images/TheTunnels.docx">Read the story (DOCX) ↗</a>
-                        </div>
-                    </div>
-                </div>
-                <div class="story-row contribution">
-                    <div class="story-copy">
-                        <h3>A different ending</h3>
-                        <p>I thought I knew how the story ended. I’d already drawn it, after all. But as I wrote about the two friends, a different ending started to feel right. You can still see the original in the storyboard and compare it with the one in the short story.</p>
-                        <p>In animation class I also built my first 3D model of the tunnels. I couldn’t take it home from the school computer, but it gave me a new appreciation for the work behind even a short animation.</p>
-                    </div>
-                    <div class="divSlideshowProject" role="group" aria-label="The Tunnels — project details">
-                        <div class="divSlides">
-                            <img loading="lazy" src="images/tunnels_done.png" alt="Finished storyboard panels">
-                            <img loading="lazy" src="images/tunnels_boardChars.png" alt="Character drawings for the storyboard">
                         </div>
                     </div>
                 </div>

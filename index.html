@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="project-cards.css">
   <script defer src="project-cards.js"></script>
   <script defer src="focus.js"></script>
+  <script defer src="gallery-wheel.js"></script>
   <script defer src="home.js"></script>
   <link rel="stylesheet" href="header.css">
   <script defer src="header.js"></script>
@@ -45,16 +46,15 @@
       </section>
       <section class="focus" aria-label="Skills and opportunities"></section>
       <section class="about" aria-labelledby="about-title">
-        <img src="images/me/profil.jpeg" alt="Patricia Schultze" loading="lazy">
+        <a class="portrait-link" href="about.html" aria-label="More about Patricia Schultze">
+          <img src="images/me/profil.jpeg" alt="Patricia Schultze" loading="lazy">
+        </a>
         <div>
           <h2 id="about-title">A Little About Me</h2>
-          <!-- TODO: Revisit this introduction with Patricia when working on the About Me page. -->
           <p>I graduated in Game Design from Mediadesign Hochschule Berlin in May 2026. I’m now studying computer science at TU Berlin, working towards a master’s degree.</p>
-          <p>I love sitting down with a team, hearing everyone’s ideas and figuring out how we can turn them into a game. When I’m programming, it’s the puzzle I enjoy most, especially that moment when the pieces finally fit.</p>
-          <p>The best part of making games for me is watching people have fun with something we’ve built. I have a soft spot for co-op games. I love watching two players put their heads together, figure out a solution and burst out laughing when their plan works.</p>
           <p>The more hectic things get, the calmer I tend to be. I owe that to my wonderfully chaotic horse, Askanya. There’s a saying that sums it up pretty well. “Horses: Teaching you to stay calm in the face of certain death, because only one of you gets to freak out at a time and it’s never your turn.”</p>
           <div class="actions">
-            <a class="button primary" href="about.html">Learn More <span aria-hidden="true">→</span></a>
+            <a class="button primary" href="about.html" aria-label="A Little More about Patricia">A Little More <span aria-hidden="true">→</span></a>
             <a class="text-link" href="CV_PS.pdf">View CV (PDF)</a>
           </div>
         </div>

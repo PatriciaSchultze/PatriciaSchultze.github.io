@@ -56,6 +56,10 @@ function showProject(index) {
   });
 }
 
+enableGalleryWheel(track, {
+  move: direction => showProject(current + direction),
+  canMove: (direction, horizontal) => horizontal || Boolean(cards[current + direction])
+});
 carousel.querySelector('.previous').addEventListener('click', () => showProject(current - 1));
 carousel.querySelector('.next').addEventListener('click', () => showProject(current + 1));
 carousel.addEventListener('keydown', event => {

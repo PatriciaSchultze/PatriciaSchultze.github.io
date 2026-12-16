@@ -59,6 +59,18 @@ function cardStep() {
   return card.getBoundingClientRect().width + parseFloat(getComputedStyle(grid).columnGap);
 }
 
+enableGalleryWheel(grid, {
+  nativeHorizontal: true,
+  canMove(direction) {
+    const left = sliderTarget ?? grid.scrollLeft;
+    return direction < 0 ? left > 1 : left < grid.scrollWidth - grid.clientWidth - 1;
+  },
+  move(direction) {
+    slider.valueAsNumber = (sliderTarget ?? grid.scrollLeft) + direction * cardStep();
+    slider.dispatchEvent(new Event('input'));
+  }
+});
+
 slider.addEventListener('keydown', event => {
   const direction = { ArrowRight: 1, ArrowUp: 1, ArrowLeft: -1, ArrowDown: -1 }[event.key];
   if (!direction) return;
@@ -96,49 +108,6 @@ function syncNavigation() {
 grid.addEventListener('scrollend', syncNavigation);
 new ResizeObserver(syncNavigation).observe(grid);
 
-function setupGallery(container) {
-  const slides = [...container.querySelector('.divSlides').children];
-  for (const image of container.querySelectorAll('.divSlides > img')) {
-    image.addEventListener('click', () => {
-      if (document.fullscreenElement) document.exitFullscreen();
-      else image.requestFullscreen?.();
-    });
-  }
-  if (slides.length < 2) return;
-
-  const controls = document.createElement('div');
-  controls.className = 'gallery-controls';
-  controls.innerHTML = '<button aria-label="Previous slide">‹</button><button aria-label="Next slide">›</button>';
-  const positions = document.createElement('div');
-  positions.className = 'project-position';
-  positions.setAttribute('role', 'group');
-  positions.setAttribute('aria-label', 'Choose a slide');
-  const dots = slides.map((slide, index) => {
-    const dot = document.createElement('button');
-    const description = slide.alt || slide.getAttribute('aria-label') || slide.title;
-    const number = `Slide ${index + 1} of ${slides.length}`;
-    dot.title = description ? `${number} – ${description}` : number;
-    dot.setAttribute('aria-label', dot.title);
-    dot.addEventListener('click', () => show(index));
-    positions.append(dot);
-    return dot;
-  });
-  container.prepend(positions);
-  container.append(controls);
-  let current = 0;
-  function show(index) {
-    slides[current].pause?.();
-    current = (index + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.hidden = i !== current;
-      dots[i].setAttribute('aria-pressed', i === current);
-    });
-  }
-  controls.firstElementChild.onclick = () => show(current - 1);
-  controls.lastElementChild.onclick = () => show(current + 1);
-  show(0);
-}
-
 function updateNextProject() {
   const visible = cards.filter(card => !card.hidden);
   const current = visible.findIndex(card => card.hasAttribute('aria-current'));
@@ -169,14 +138,53 @@ function selectProject(project, scroll) {
   }
 }
 
-function filterProjects(tag) {
+const resetFilter = filters.querySelector('[data-reset]');
+const filterStatus = document.querySelector('.filter-status');
+const fieldGroup = filters.querySelector('.filter-field');
+const teamGroup = filters.querySelector('.filter-team');
+const teamNote = teamGroup.querySelector('.team-note');
+const toolsGroup = document.querySelector('#programming-tools');
+const programmingButton = fieldGroup.querySelector('[aria-controls]');
+const technologies = new Set();
+const selection = new Map();
+
+function matchesProject(project, field, team) {
+  // Any selected technology qualifies within Programming.
+  if (field === 'Programming' && technologies.size && !technologies.has(project.technology)) return false;
+  // Both filters must apply to the same phase of a project.
+  return (project.phases ?? [project.tags]).some(tags =>
+    (!field || tags.includes(field)) && (!team || tags.includes(team))
+  );
+}
+
+function filterProjects() {
   sliderTarget = null;
-  for (const button of filters.children) {
-    button.setAttribute('aria-pressed', button.textContent === tag);
+  const field = selection.get(fieldGroup)?.textContent;
+  toolsGroup.hidden = field !== 'Programming';
+  programmingButton.setAttribute('aria-expanded', !toolsGroup.hidden);
+  if (toolsGroup.hidden) technologies.clear();
+  for (const button of toolsGroup.children) {
+    button.setAttribute('aria-pressed', technologies.has(button.textContent));
+  }
+  const sizes = [...teamGroup.querySelectorAll('button')].filter(button =>
+    sliderProjects.some(project => matchesProject(project, field, button.textContent))
+  );
+  // A single available team size is a property of the results, not a filter.
+  if (sizes.length < 2) selection.delete(teamGroup);
+  teamNote.hidden = sizes.length !== 1;
+  teamNote.textContent = teamNote.hidden ? '' : sizes[0].textContent + ' projects only';
+  const team = selection.get(teamGroup)?.textContent;
+  resetFilter.setAttribute('aria-pressed', selection.size === 0);
+  for (const button of filters.querySelectorAll('.filter-field button, .filter-team button')) {
+    button.setAttribute('aria-pressed', selection.get(button.parentElement) === button);
+    button.disabled = button.parentElement === fieldGroup &&
+      !sliderProjects.some(project => matchesProject(project, button.textContent));
   }
   cards.forEach((card, i) => {
-    card.hidden = tag !== 'All' && !sliderProjects[i].tags.includes(tag);
+    card.hidden = !matchesProject(sliderProjects[i], field, team);
   });
+  const count = cards.filter(card => !card.hidden).length;
+  filterStatus.textContent = count + (count === 1 ? ' project' : ' projects') + '. ' + teamNote.textContent;
   if (grid.querySelector('[aria-current]')?.hidden) {
     selectProject(sliderProjects[cards.findIndex(card => !card.hidden)], false);
   }
@@ -186,27 +194,37 @@ function filterProjects(tag) {
   updateNextProject();
 }
 
+function resetProjects() {
+  selection.clear();
+  filterProjects();
+}
+
 // Filters reuse #overview, so returning there may not trigger a hash change.
 document.querySelector('.content').addEventListener('click', event => {
   if (location.hash === '#overview' && event.target.closest('a[href="#overview"]')) {
-    filterProjects('All');
+    resetProjects();
   }
 });
 
-for (const tag of ['All', 'Programming', 'Producing', 'Other', 'Web', 'Solo', 'Team']) {
-  const button = document.createElement('button');
-  button.textContent = tag;
-  button.addEventListener('click', () => {
-    history.replaceState(null, '', '#overview');
-    filterProjects(tag);
-  });
-  filters.append(button);
-}
+filters.addEventListener('click', event => {
+  const button = event.target.closest('button');
+  if (!button) return;
+  history.replaceState(null, '', '#overview');
+  const group = button.parentElement;
+  if (group === toolsGroup) {
+    const technology = button.textContent;
+    if (technologies.has(technology)) technologies.delete(technology);
+    else technologies.add(technology);
+  } else if (button === resetFilter) selection.clear();
+  else if (selection.get(group) === button) selection.delete(group);
+  else selection.set(group, button);
+  filterProjects();
+});
 
 function followLink() {
   if (location.hash === '#duo-dash') {
+    if (cards[0].hidden) resetProjects();
     if (!detail.querySelector('#duo-dash')) {
-      if (cards[0].hidden) filterProjects('All');
       selectProject(featured, false);
     }
     const prototype = detail.querySelector('#duo-dash');
@@ -216,11 +234,11 @@ function followLink() {
   }
   const index = sliderProjects.findIndex(project => '#' + project.id === location.hash);
   if (index === -1) {
-    filterProjects('All');
+    resetProjects();
     if (!detail.firstElementChild || !location.hash) selectProject(featured, false);
     return;
   }
-  if (cards[index].hidden) filterProjects('All');
+  if (cards[index].hidden) resetProjects();
   if (detail.firstElementChild?.id === sliderProjects[index].id) {
     detail.firstElementChild.scrollIntoView();
     return;
@@ -228,6 +246,6 @@ function followLink() {
   selectProject(sliderProjects[index], true);
 }
 
-filterProjects('All');
+resetProjects();
 window.addEventListener('hashchange', followLink);
 followLink();
