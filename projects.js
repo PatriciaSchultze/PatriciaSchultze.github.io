@@ -148,11 +148,11 @@ const programmingButton = fieldGroup.querySelector('[aria-controls]');
 const technologies = new Set();
 const selection = new Map();
 
-function matchesProject(project, field, team) {
+function matchingPhase(project, field, team) {
   // Any selected technology qualifies within Programming.
   if (field === 'Programming' && technologies.size && !technologies.has(project.technology)) return false;
-  // Both filters must apply to the same phase of a project.
-  return (project.phases ?? [project.tags]).some(tags =>
+  // The first matching phase supplies the card. Verdyn takes priority when both match.
+  return (project.phases ?? [project]).find(({ tags }) =>
     (!field || tags.includes(field)) && (!team || tags.includes(team))
   );
 }
@@ -167,7 +167,7 @@ function filterProjects() {
     button.setAttribute('aria-pressed', technologies.has(button.textContent));
   }
   const sizes = [...teamGroup.querySelectorAll('button')].filter(button =>
-    sliderProjects.some(project => matchesProject(project, field, button.textContent))
+    sliderProjects.some(project => matchingPhase(project, field, button.textContent))
   );
   // A single available team size is a property of the results, not a filter.
   if (sizes.length < 2) selection.delete(teamGroup);
@@ -178,10 +178,13 @@ function filterProjects() {
   for (const button of filters.querySelectorAll('.filter-field button, .filter-team button')) {
     button.setAttribute('aria-pressed', selection.get(button.parentElement) === button);
     button.disabled = button.parentElement === fieldGroup &&
-      !sliderProjects.some(project => matchesProject(project, button.textContent));
+      !sliderProjects.some(project => matchingPhase(project, button.textContent));
   }
   cards.forEach((card, i) => {
-    card.hidden = !matchesProject(sliderProjects[i], field, team);
+    const project = sliderProjects[i];
+    const phase = matchingPhase(project, field, team);
+    card.hidden = !phase;
+    if (phase && project.phases) updateProjectCard(card, { ...project, ...phase });
   });
   const count = cards.filter(card => !card.hidden).length;
   filterStatus.textContent = count + (count === 1 ? ' project' : ' projects') + '. ' + teamNote.textContent;

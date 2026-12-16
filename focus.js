@@ -1,6 +1,6 @@
 (() => {
   document.querySelector('.focus').innerHTML = `
-    <details open><summary><h2>What I Offer</h2></summary>
+    <details open><summary><h2>Skills &amp; Experience</h2></summary>
       <div class="skills">
         <div>
           <h3>Production</h3>
