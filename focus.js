@@ -28,7 +28,7 @@
               <li>German (native)</li><li>English (fluent)</li><li>Spanish (basic)</li>
             </ul>
             <ul aria-label="Classical language qualifications">
-              <li>Latinum (Latin)</li><li>Graecum (Ancient Greek)</li>
+              <li>Latin (Latinum)</li><li>Ancient Greek (Graecum)</li>
             </ul>
           </div>
         </div>
@@ -36,6 +36,7 @@
     </details>
     <details class="opportunities" open>
       <summary><h2>What I’m Looking For</h2></summary>
+      <p>I’m currently studying computer science at TU Berlin.</p>
       <ul>
         <li>A working student role in game production or gameplay programming</li>
         <li>10–20 hours per week</li>

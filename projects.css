@@ -70,6 +70,7 @@
   margin: -.55rem auto .3rem;
 }
 .project-range input {
+  --thumb: 16px;
   width: min(45vw, 18rem);
   height: 28px;
   margin: 0;
@@ -79,19 +80,27 @@
 }
 .project-range input::-webkit-slider-thumb {
   appearance: none;
-  width: 16px;
-  height: 16px;
+  width: var(--thumb);
+  height: var(--thumb);
   border-radius: 50%;
   background: rgb(0 0 0 / 55%);
 }
 .project-range input::-moz-range-thumb {
-  width: 16px;
-  height: 16px;
+  width: var(--thumb);
+  height: var(--thumb);
   border: none;
   border-radius: 50%;
   background: rgb(0 0 0 / 55%);
 }
 .project-range input:focus-visible { outline: 2px solid var(--teal); }
+@media (max-width: 720px), (pointer: coarse) {
+  .project-range input {
+    --thumb: 26px;
+    width: min(62vw, 20rem);
+    height: 46px;
+    touch-action: pan-y pinch-zoom;
+  }
+}
 .project-grid {
   --count: 1;
   --gap: .85rem;
@@ -130,7 +139,6 @@
   .filters, .filters [role="group"] { gap: .4rem; }
   #overview .filters button { font-size: .87rem; padding: .38rem .65rem; }
   .project-strip { gap: 0; }
-  .project-strip > button { width: 36px; height: 36px; }
   .project-grid { --gap: .6rem; }
   .project-grid .card div { padding: .45rem; }
 }
@@ -277,18 +285,11 @@
 .story-links a:is(:hover, :focus-visible) { background: var(--mint); color: var(--ink); }
 .project-story .project-position {
   grid-area: 1 / 1;
-  max-width: 100%;
-  margin: 0 0 .55rem;
-  padding: 1px 6px;
+  margin-bottom: .55rem;
 }
 .project-story .project-position ~ :is(.divSlides, .gallery-controls) { grid-row: 2; }
 .project-story .project-position button { height: 24px; }
-@media (max-width: 448px), (min-width: 721px) and (max-width: 920px) {
-  .project-story .project-position:has(button:nth-child(12)) { width: 204px; }
-}
 .project-story .trailer span { max-width: calc(100% - 7rem); text-align: center; }
-.project-story .project-position button::before { width: 7px; height: 7px; }
-.project-story .project-position button[aria-pressed="true"]::before { width: 10px; height: 10px; }
 @media (min-width: 721px) {
   .story-heading { padding-block: .8rem 1.25rem; gap: .75rem 1.5rem; }
   .story-facts { gap: 1.25rem; }
@@ -313,9 +314,6 @@
   .story-row:not(.contribution) .story-copy > :nth-child(n+3) { grid-column: 1 / -1; }
   .story-row:not(.contribution) .story-copy > p:first-of-type { align-self: start; }
   .story-row:not(.contribution) .story-copy > h3:first-child { align-self: end; }
-}
-@media (max-width: 340px) {
-  .project-story .project-position { padding-inline: 2px; }
 }
 @media (max-width: 600px) {
   .story-facts { display: grid; width: 100%; grid-template-columns: 1fr 1fr; gap: .6rem; }

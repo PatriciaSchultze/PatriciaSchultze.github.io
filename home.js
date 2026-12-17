@@ -1,4 +1,3 @@
-const compact = window.matchMedia('(max-width: 720px)');
 const carousel = document.querySelector('.carousel');
 const track = carousel.querySelector('.cards');
 const cards = projects.map(projectCard);
@@ -41,7 +40,7 @@ function showProject(index) {
     if (i === left) position = -1;
     if (i === right) position = 1;
     card.dataset.position = position;
-    card.inert = Math.abs(position) > 1 || (compact.matches && position !== 0);
+    card.inert = Math.abs(position) > 1;
     if (position === 0) {
       card.setAttribute('href', card.dataset.href);
       card.removeAttribute('role');
@@ -58,7 +57,7 @@ function showProject(index) {
 
 enableGalleryWheel(track, {
   move: direction => showProject(current + direction),
-  canMove: (direction, horizontal) => horizontal || Boolean(cards[current + direction])
+  canMove: () => cards.length > 1
 });
 carousel.querySelector('.previous').addEventListener('click', () => showProject(current - 1));
 carousel.querySelector('.next').addEventListener('click', () => showProject(current + 1));
@@ -75,14 +74,15 @@ let start;
 track.addEventListener('touchstart', event => {
   start = event.touches.length === 1 ? event.touches[0] : null;
 }, { passive: true });
+track.addEventListener('touchcancel', () => { start = null; });
 track.addEventListener('touchend', event => {
   if (!start) return;
   const end = event.changedTouches[0];
   const distance = end.clientX - start.clientX;
-  if (Math.abs(distance) > Math.max(40, Math.abs(end.clientY))) {
+  const vertical = end.clientY - start.clientY;
+  if (Math.abs(distance) > Math.max(35, Math.abs(vertical) * 1.4)) {
     showProject(current + (distance < 0 ? 1 : -1));
   }
   start = null;
 });
-compact.addEventListener('change', () => showProject(current));
 showProject(current);

@@ -6,32 +6,44 @@ main .focus {
   margin-bottom: 0;
   align-content: center;
   padding-block: clamp(1.25rem, 3.5vw, 3.5rem);
-  font-size: .95rem;
+  font-size: var(--small-text);
 }
 .focus h2 { font-size: clamp(1.4rem, 2.2vw, 2rem); }
 .focus h3 { font-size: 1rem; }
 .focus .skills { gap: 1.15rem; }
-.focus .skills :is(p, ul) { font-size: .91rem; }
 .focus .skills, .focus details > ul { margin-top: 1rem; }
-.contact-links {
+.contact-options {
   background: var(--warm-section);
-  display: flex;
+  padding: clamp(2rem, 4vw, 4rem) var(--gutter);
+}
+.contact-options .cv-link { display: flex; width: fit-content; margin: 1.5rem auto 0; }
+.contact-links {
+  display: grid;
   align-items: center;
   justify-content: center;
-  padding: clamp(2.5rem, 6vw, 5rem) var(--gutter);
   font-style: normal;
 }
 .contact-links a {
   display: flex;
   align-items: center;
   gap: 1rem;
-  padding: .5rem clamp(1rem, 10vw - 3.5rem, 5rem);
   color: #111;
   font-size: clamp(1.05rem, 1.4vw, 1.25rem);
   font-weight: 600;
   overflow-wrap: anywhere;
 }
-.contact-links a + a { border-left: 1px solid var(--line); }
+@media (min-width: 721px) {
+  .contact-links {
+    --space: clamp(1rem, 10vw - 3.5rem, 5rem);
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .contact-links a:first-child { justify-self: end; padding: .5rem var(--space) .5rem 0; }
+  .contact-links a + a {
+    justify-self: start;
+    border-left: 1px solid var(--line);
+    padding: .5rem 0 .5rem var(--space);
+  }
+}
 .contact-links .contact-icon { width: 2.8em; height: 2.8em; }
 .contact-links strong {
   display: block;
@@ -59,7 +71,6 @@ main .focus {
   .contact-links .contact-icon { display: none; }
 }
 @media (max-width: 720px) {
-  .contact-links { display: grid; gap: 1.25rem; }
-  .contact-links a { padding: 0; gap: .65rem; font-size: clamp(.95rem, 4.5vw, 1.1rem); }
-  .contact-links a + a { border: 0; }
+  .contact-links { gap: 1.25rem; }
+  .contact-links a { gap: .65rem; font-size: clamp(.95rem, 4.5vw, 1.1rem); }
 }
