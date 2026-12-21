@@ -1,81 +1,106 @@
-//overflow
-const Menu = document.getElementsByClassName("menu");
-const headerLinks = document.getElementsByClassName("headerLinks");
-
-function activateMenu(){
-    if (document.body.clientWidth<759){
-
-        Menu[0].classList.add("activeMenu");
-
-        for (let step = 0; step < 6; step++) {
-            headerLinks[step].classList.add("menu");
-            console.log(step)
-        }
-
-    }
-    if (document.body.clientWidth>759){
-        Menu[0].classList.remove("activeMenu");
-        for (let step = 0; step < 6; step++) {
-            headerLinks[step].classList.remove("menu");
-        }
-        
-    }
+const menu = document.querySelector('#menu');
+const nav = menu.closest('nav');
+menu.hidden = false;
+function toggleMenu(open) {
+  menu.setAttribute('aria-expanded', String(open));
 }
-activateMenu()
-addEventListener("resize", (event) => {activateMenu()});
+menu.addEventListener('click', () => toggleMenu(menu.getAttribute('aria-expanded') !== 'true'));
+document.addEventListener('click', event => {
+  if (!menu.contains(event.target)) toggleMenu(false);
+});
+nav.addEventListener('focusout', event => {
+  if (!nav.contains(event.relatedTarget)) toggleMenu(false);
+});
+nav.addEventListener('keydown', event => {
+  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
+    toggleMenu(false);
+    menu.focus();
+  }
+});
 
+function setupGallery(gallery) {
+  const images = [...gallery.querySelectorAll('img')];
+  const controls = gallery.querySelector('.controls');
+  const dots = gallery.querySelector('.dots');
+  let current = 0;
+  let timer;
 
+  function show(index) {
+    current = (index + images.length) % images.length;
+    images.forEach((image, i) => {
+      image.setAttribute('aria-hidden', String(i !== current));
+      dots.children[i].setAttribute('aria-pressed', String(i === current));
+    });
+  }
 
-
-
-//slideshow ///////////////////////////////////////////////////////////////////
-
-//arrays der klassen
-const bullets = document.getElementsByClassName("indikator");
-const slides = document.getElementsByClassName("slide");
-
-//1. slide beim aufrufen der website
-bullets[0].classList.add("aktiv"); //füge dem ersten bullet beim start die klasse aktiv hinzu, sodass dieser bullet dunkler als die anderen ist
-slides[0].classList.add("aktiv");  //macht die erste slide sichtbar
-
-
-var aktuellerIndex = 0;
-var letztesKlicken = new Date();
-
-
-function umschalten(anzahl) { //anzahl = anzahl bzw richtung der slid zu der geschaltet werden soll
-    var neuerIndex = aktuellerIndex + anzahl;
-
-    if(neuerIndex < 0) {  //wenn anfang oder ende des arrays erreicht ist, dann soll es an das ende bzw den anfang
-        neuerIndex = slides.length -1;
-    }
-
-    else if(neuerIndex > slides.length -1) {
-        neuerIndex = 0;
-    }
-
-    springeZuEintrag(neuerIndex);
-}
-
-function springeZuEintrag(neuerIndex) {
-    bullets[aktuellerIndex].classList.remove("aktiv");
-    slides[aktuellerIndex].classList.remove("aktiv");
-
-    bullets[neuerIndex].classList.add("aktiv");
-    slides[neuerIndex].classList.add("aktiv");
-
-    aktuellerIndex = neuerIndex;
-    letztesKlicken = new Date(); //new date ~ jetzt
+  images.forEach((image, i) => {
+    const button = document.createElement('button');
+    button.setAttribute('aria-label', image.alt);
+    button.addEventListener('click', () => show(i));
+    dots.append(button);
+  });
+  gallery.querySelector('#prev').addEventListener('click', () => show(current - 1));
+  gallery.querySelector('#next').addEventListener('click', () => show(current + 1));
+  const play = document.createElement('button');
+  function autoplay(enabled) {
+    clearInterval(timer);
+    timer = enabled ? setInterval(() => show(current + 1), 5500) : null;
+    play.textContent = enabled ? 'Ⅱ' : '▶';
+    play.setAttribute('aria-label', enabled ? 'Bildwechsel pausieren' : 'Bildwechsel starten');
+  }
+  play.addEventListener('click', () => autoplay(!timer));
+  dots.append(play);
+  controls.addEventListener('click', event => {
+    if (event.target !== play) autoplay(false);
+  });
+  show(0);
+  controls.hidden = false;
+  autoplay(!matchMedia('(prefers-reduced-motion: reduce)').matches);
 }
 
-function automaticNextSlide() {
-    const vergangeneZeit = new Date() - letztesKlicken;
-
-    if(vergangeneZeit >= 4000) umschalten(1);
-
+function setupInquiry(form) {
+  const { arrival, departure, adults, childrenCount, guest, notes } = form.elements;
+  const type = form.elements.namedItem('type');
+  const choice = new URLSearchParams(location.search).get('typ');
+  if (['Apartment', 'Zimmer'].includes(choice)) type.value = choice;
+  const draft = form.querySelector('#draft');
+  const message = draft.querySelector('textarea');
+  const email = document.querySelector('#email').href;
+  const today = new Date();
+  today.setMinutes(today.getMinutes() - today.getTimezoneOffset());
+  arrival.min = today.toISOString().slice(0, 10);
+  function updateDates() {
+    const first = new Date(arrival.value || arrival.min);
+    first.setUTCDate(first.getUTCDate() + 1);
+    departure.min = first.toISOString().slice(0, 10);
+  }
+  updateDates();
+  form.addEventListener('input', () => {
+    draft.hidden = true;
+    updateDates();
+  });
+  const date = input => input.value.split('-').reverse().join('.');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    const subject = 'Anfrage vom ' + date(arrival) + ' bis ' + date(departure);
+    message.value = [
+      'Liebes Team der Pension Schultze,', '',
+      'bitte senden Sie mir ein Angebot für folgenden Aufenthalt.', '',
+      'Anreise: ' + date(arrival), 'Abreise: ' + date(departure),
+      'Unterkunft: ' + type.value, 'Erwachsene: ' + adults.value,
+      'Kinder: ' + childrenCount.value, notes.value.trim(), '',
+      'Viele Grüße', guest.value.trim()
+    ].join('\n');
+    draft.querySelector('a').href = email + '?subject=' + encodeURIComponent(subject)
+      + '&body=' + encodeURIComponent(message.value.replaceAll('\n', '\r\n'));
+    draft.hidden = false;
+    message.focus();
+    message.select();
+  });
+  form.hidden = false;
 }
 
-//setInterval(umschalten, 4000, 1); //umschalten ohne klammern hinten, damit die intervall funktion nicht einen rückgabe wert der umschalt funktion erwartet und damit arbeitet, sondern mit der funktion selbst
-        //funktion die aufgerufen wird, ms nach denen die funktion aufgerufen wird, wert der an die umschalt-funktion übergeben wird
-
-setInterval(automaticNextSlide,500);
+const gallery = document.querySelector('.gallery');
+if (gallery) setupGallery(gallery);
+const inquiry = document.querySelector('form');
+if (inquiry) setupInquiry(inquiry);

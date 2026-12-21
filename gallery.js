@@ -197,6 +197,7 @@ function setupGallery(container) {
       dots[i].setAttribute('aria-pressed', i === current);
     });
     const slide = slides[current];
+    if (slide.matches("video") && !slide.poster) slide.preload = "metadata";
     expand.setAttribute('aria-label', 'Open gallery – ' + slideText(slide));
     if (viewer.open) showLarge(slide, current, slides.length);
   }

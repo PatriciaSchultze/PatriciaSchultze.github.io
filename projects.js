@@ -7,7 +7,7 @@ const filters = document.querySelector('.filters');
 // The home carousel keeps Purrfect Catch to the left of Verdyn.
 const featured = projects.find(project => project.id === 'secDuoDash');
 const sliderProjects = [featured, ...projects.filter(project => project !== featured)];
-const cards = sliderProjects.map(projectCard);
+const cards = sliderProjects.map(project => projectCard(project));
 grid.append(...cards);
 
 const [previous, next] = document.querySelectorAll('.project-strip > button');
@@ -249,6 +249,6 @@ function followLink() {
   selectProject(sliderProjects[index], true);
 }
 
-resetProjects();
+if (location.hash) resetProjects();
 window.addEventListener('hashchange', followLink);
 followLink();

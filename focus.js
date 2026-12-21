@@ -4,7 +4,7 @@
       <div class="skills">
         <div>
           <h3>Production</h3>
-          <p>Milestone planning, task breakdowns and weekly reviews with Miro, Taiga and Codecks.</p>
+          <p>I break down tasks, estimate workloads with department leads and plan milestones using tools such as Miro and Taiga.</p>
         </div>
         <div>
           <h3>Programming</h3>
@@ -19,7 +19,7 @@
         </div>
         <div>
           <h3>Teamwork</h3>
-          <p>On Purrfect Catch, I held regular one-on-ones so people could bring up difficulties early and we could adjust the plan together.</p>
+          <p>I coordinate work across departments, clarify who’s responsible for each task and use team meetings and one-on-ones to spot where people need support.</p>
         </div>
         <div>
           <h3>Languages</h3>
@@ -36,9 +36,8 @@
     </details>
     <details class="opportunities" open>
       <summary><h2>What I’m Looking For</h2></summary>
-      <p>I’m currently studying computer science at TU Berlin.</p>
       <ul>
-        <li>A working student role in game production or gameplay programming</li>
+        <li>A working student role in game production or gameplay programming (currently enrolled at TU Berlin)</li>
         <li>10–20 hours per week</li>
         <li>On-site or hybrid in Berlin or Brandenburg</li>
         <li>Remote work worldwide</li>

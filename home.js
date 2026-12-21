@@ -1,6 +1,14 @@
 const carousel = document.querySelector('.carousel');
 const track = carousel.querySelector('.cards');
-const cards = projects.map(projectCard);
+const announcement = carousel.querySelector('[role="status"]');
+const cards = projects.map(project => {
+  const card = projectCard(project, { deferImage: true });
+  const role = document.createElement('strong');
+  const tags = project.tags ?? project.phases[0].tags;
+  role.textContent = project.role ?? tags.filter(tag => tag === 'Producing' || tag === 'Programming').join(' & ');
+  card.querySelector('div').append(role);
+  return card;
+});
 track.append(...cards);
 const positions = carousel.querySelector('.project-position');
 const dots = projects.map((project, index) => {
@@ -31,9 +39,11 @@ cards.forEach((card, index) => {
 
 function showProject(index) {
   current = (index + cards.length) % cards.length;
+  announcement.textContent = projects[current].title + ", " + (current + 1) + " of " + cards.length;
   const left = (current + cards.length - 1) % cards.length;
   const right = (current + 1) % cards.length;
   cards.forEach((card, i) => {
+    dots[i].tabIndex = i === current ? 0 : -1;
     dots[i].setAttribute('aria-pressed', i === current);
     let position = 2;
     if (i === current) position = 0;
@@ -41,6 +51,11 @@ function showProject(index) {
     if (i === right) position = 1;
     card.dataset.position = position;
     card.inert = Math.abs(position) > 1;
+    const image = card.querySelector('img[data-src]');
+    if (!card.inert && image) {
+      image.src = image.dataset.src;
+      delete image.dataset.src;
+    }
     if (position === 0) {
       card.setAttribute('href', card.dataset.href);
       card.removeAttribute('role');
@@ -50,7 +65,7 @@ function showProject(index) {
       card.removeAttribute('href');
       card.setAttribute('role', 'button');
       card.tabIndex = 0;
-      card.setAttribute('aria-label', 'Show ' + projects[i].title);
+      card.setAttribute('aria-label', 'Show ' + projects[i].title + ', ' + projects[i].info);
     }
   });
 }
@@ -62,6 +77,7 @@ enableGalleryWheel(track, {
 carousel.querySelector('.previous').addEventListener('click', () => showProject(current - 1));
 carousel.querySelector('.next').addEventListener('click', () => showProject(current + 1));
 carousel.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
   const targets = { ArrowLeft: current - 1, ArrowRight: current + 1, Home: 0, End: cards.length - 1 };
   if (!Object.hasOwn(targets, event.key)) return;
   event.preventDefault();

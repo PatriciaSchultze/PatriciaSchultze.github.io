@@ -17,6 +17,7 @@
     </div>`;
 
   const currentPage = location.pathname.split('/').pop() || 'index.html';
+  const mobile = window.matchMedia('(max-width: 720px)');
   const hero = document.querySelector('.hero');
   if (hero) {
     let observer;
@@ -30,7 +31,7 @@
       observer.observe(hero);
     }
     observeHero();
-    window.matchMedia('(max-width: 720px)').addEventListener('change', observeHero);
+    mobile.addEventListener('change', observeHero);
   }
   const navigation = header.querySelector('nav');
   for (const link of navigation.querySelectorAll('a')) {
@@ -59,5 +60,5 @@
   header.addEventListener('focusout', event => {
     if (!header.contains(event.relatedTarget)) closeMenu();
   });
-  window.matchMedia('(max-width: 720px)').addEventListener('change', closeMenu);
+  mobile.addEventListener('change', closeMenu);
 })();

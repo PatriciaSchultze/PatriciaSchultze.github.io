@@ -1,0 +1,31 @@
+<article class="wrap">
+  <h1 class="title">Anfrage &amp; Kontakt</h1>
+  <div class="split">
+    <img src="images/Rezeption.jpg" alt="Rezeption der Pension Schultze">
+    <div>
+      <h2>Wann möchten Sie uns besuchen?</h2>
+      <p>Schreiben Sie uns, wann Sie anreisen und wie viele Gäste mitkommen. Wir prüfen die Verfügbarkeit und melden uns mit einem Angebot.</p>
+      <p><a id="email" href="mailto:mail@pension-schultze.de">mail@pension-schultze.de</a><br><a href="tel:+49307799070">030 77 99 070</a> · täglich 8 bis 19 Uhr</p>
+      <p>Friedrichrodaer Str. 13, 12249 Berlin-Lankwitz</p>
+    </div>
+  </div>
+  <form hidden>
+    <h2>Unverbindliche Anfrage</h2>
+    <p>Das Formular erstellt einen Entwurf. Sie senden ihn selbst in Ihrem E-Mail-Programm ab. Ohne E-Mail-Programm können Sie den Text unten kopieren und per Webmail schicken.</p>
+    <div class="fields">
+      <label>Anreise<input type="date" name="arrival" required></label>
+      <label>Abreise<input type="date" name="departure" required></label>
+      <label>Erwachsene<input type="number" name="adults" min="1" value="1" required></label>
+      <label>Kinder<input type="number" name="childrenCount" min="0" value="0" required></label>
+      <label>Unterkunft<select name="type"><option>Zimmer oder Apartment</option><option>Zimmer</option><option>Apartment</option></select></label>
+      <label>Ihr Name<input name="guest" autocomplete="name" maxlength="80" required pattern=".*\S.*"></label>
+    </div>
+    <label>Wünsche oder Alter der Kinder (optional)<textarea name="notes" rows="3" maxlength="450"></textarea></label>
+    <p>Wie wir Ihre Angaben verarbeiten, erfahren Sie in unseren <a href="PensionSchultze_Datenschutz.html">Datenschutzhinweisen</a>.</p>
+    <button class="button">Anfragetext erstellen</button>
+    <div id="draft" hidden>
+      <label>Ihr Anfragetext<textarea readonly rows="9"></textarea></label>
+      <a class="button">Im E-Mail-Programm öffnen</a>
+    </div>
+  </form>
+</article>

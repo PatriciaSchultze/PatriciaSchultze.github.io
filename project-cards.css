@@ -1,6 +1,8 @@
 .card { display: block; background: #fffaf3; border-radius: 14px; overflow: hidden; box-shadow: 0 3px 10px #47392822; }
 .card:hover { box-shadow: 0 5px 16px #47392838; }
 .card img { display: block; width: 100%; aspect-ratio: 2.05; object-fit: cover; background: var(--mint); }
+/* Centre the title and both ornaments, excluding the grey page edges. */
+.card img[src$="thesis-cover.png"] { object-position: center 9.6%; clip-path: inset(3%); transform: scale(1.065); }
 .card div { position: relative; padding: 1rem 3.2rem 1rem 1.15rem; }
 .card div::after { content: '→'; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); width: 1.85rem; line-height: 1.85rem; background: var(--mint); border-radius: 50%; text-align: center; }
 .card p { font-size: .9rem; }

@@ -155,7 +155,8 @@ a + a .contact-icon svg { width: 56%; }
 .header-toggle { display: none; }
 
 @media (max-width: 720px) {
-  :root { --header-height: 66px; }
+  :root { --header-height: 68px; }
+  .header-logo { margin-bottom: 2px; }
   .header-logo img { width: 48px; height: 48px; }
 
   .header-toggle {
@@ -179,7 +180,7 @@ a + a .contact-icon svg { width: 56%; }
   }
 
   .header-toggle[aria-expanded="true"]::before { transform: translateY(7px) rotate(45deg); }
-  .header-toggle[aria-expanded="true"] span { visibility: hidden; }
+  .header-toggle[aria-expanded="true"] span { opacity: 0; transform: scaleX(0); }
   .header-toggle[aria-expanded="true"]::after { transform: translateY(-7px) rotate(-45deg); }
 
   #site-nav {
@@ -201,4 +202,14 @@ a + a .contact-icon svg { width: 56%; }
   }
 
   #site-nav a { padding-inline: 24px; }
+}
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .header-toggle::before, .header-toggle::after, .header-toggle span {
+    transition: transform .18s ease, opacity .14s ease;
+  }
+  .header-toggle[aria-expanded="true"] + #site-nav { animation: reveal-menu .18s ease-out; }
+  @keyframes reveal-menu {
+    from { opacity: 0; clip-path: inset(0 0 100%); }
+    to { opacity: 1; clip-path: inset(0); }
+  }
 }

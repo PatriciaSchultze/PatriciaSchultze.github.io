@@ -71,6 +71,7 @@
 }
 .project-range input {
   --thumb: 16px;
+  --handle: #71655c;
   width: min(45vw, 18rem);
   height: 28px;
   margin: 0;
@@ -83,14 +84,14 @@
   width: var(--thumb);
   height: var(--thumb);
   border-radius: 50%;
-  background: rgb(0 0 0 / 55%);
+  background: var(--handle);
 }
 .project-range input::-moz-range-thumb {
   width: var(--thumb);
   height: var(--thumb);
   border: none;
   border-radius: 50%;
-  background: rgb(0 0 0 / 55%);
+  background: var(--handle);
 }
 .project-range input:focus-visible { outline: 2px solid var(--teal); }
 @media (max-width: 720px), (pointer: coarse) {
@@ -134,6 +135,15 @@
 .project-grid .card h3 { font-size: .96rem; color: var(--wine); }
 .project-grid .card p { font-size: .82rem; line-height: 1.35; margin-top: .15rem; }
 .project-grid .card img { aspect-ratio: 2.45; }
+/* Keep the same thumbnail height while showing more of the portrait cover. */
+.project-grid .card img[src$="thesis-cover.png"] {
+  width: 78%;
+  margin-inline: auto;
+  aspect-ratio: calc(2.45 * .78);
+  object-position: center 14%;
+  clip-path: inset(0 3%);
+  transform: none;
+}
 @media (max-width: 600px) {
   #overview { padding: .75rem .45rem 0; }
   .filters, .filters [role="group"] { gap: .4rem; }
@@ -239,6 +249,34 @@
 .story-facts { margin: 0; font-size: .94rem; }
 .story-facts dt { font-weight: 600; color: var(--teal); font-size: .83rem; }
 .story-facts dd { margin: .15rem 0 0; }
+.thesis-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: clamp(1.5rem, 4vw, 4rem);
+  align-items: start;
+}
+.thesis-topics details { margin-top: .9rem; }
+.thesis-topics summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .6rem;
+  padding-block: .4rem;
+  border-bottom: 1px solid #47392835;
+  color: var(--teal);
+  font-weight: 600;
+  cursor: pointer;
+}
+.thesis-topics summary::after { content: '+'; font-size: 1.35rem; }
+.thesis-topics details[open] summary::after { content: '−'; }
+.thesis-topics { margin-top: 2rem; border-top: 1px solid var(--line); padding-top: 1.5rem; }
+.thesis-topics p { max-width: 70ch; }
+.thesis-cover { width: min(100%, 26rem); justify-self: center; }
+.thesis-cover img { display: block; width: 100%; height: auto; box-shadow: 0 4px 16px #47392829; }
+@media (max-width: 860px) {
+  .thesis-layout { grid-template-columns: 1fr; }
+  .thesis-cover { grid-row: 2; width: min(80%, 19rem); }
+}
 .prototype {
   margin-top: clamp(2rem, 4vw, 4rem);
   padding-top: 1.5rem;

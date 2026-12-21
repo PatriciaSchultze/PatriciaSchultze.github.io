@@ -4,27 +4,29 @@
         <meta charset="UTF-8">
         <meta name="color-scheme" content="only light">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="description" content="Explore Patricia Schultze’s game production and programming projects, from co-op games in Unreal and Unity to research on player well-being.">
         <title>Projects | Patricia Schultze</title>
-        <link rel="stylesheet" href="home.css?v=fc84888d8ccb">
-        <link rel="stylesheet" href="project-cards.css?v=dea4805ebf98">
-        <link rel="stylesheet" href="projects.css?v=1c75a0b7a9c7">
-        <script defer src="project-cards.js?v=e9ba904661cf"></script>
+        <link rel="stylesheet" href="home.css?v=8ee67632da8a">
+        <link rel="stylesheet" href="project-cards.css?v=25aa2f1966a1">
+        <link rel="stylesheet" href="projects.css?v=2e0a06daf40f">
+        <script defer src="project-cards.js?v=025eb133c47c"></script>
         <link rel="stylesheet" href="gallery.css?v=6385b777b0c0">
         <script defer src="gallery-wheel.js?v=cc95258df6df"></script>
-        <script defer src="gallery.js?v=0184feb6e2ea"></script>
-        <script defer src="projects.js?v=18734594b754"></script>
+        <script defer src="gallery.js?v=5778fd30eee3"></script>
+        <script defer src="projects.js?v=f64b6988fe2f"></script>
         <link rel="icon" type="image/x-icon" href="/images/LogoPS.jpg">
-        <link rel="stylesheet" href="header.css?v=91da6297d2bd">
-        <script defer src="header.js?v=fda542cb2526"></script>
+        <link rel="stylesheet" href="header.css?v=e217f2face83">
+        <script defer src="header.js?v=de4d0d7aae55"></script>
         <script defer src="footer.js?v=bc86ef453865"></script>
     </head>
 
     <body>
+        <a class="skip" href="#overview">Skip to projects</a>
         <header class="site-header"></header>
 
 
         <main class="content">
-            <div id="overview">
+            <div id="overview" tabindex="-1">
                 <h1 class="sr-only">Projects</h1>
                 <div class="filters" role="group" aria-label="Filter projects">
                     <button type="button" data-reset>All</button>
@@ -174,7 +176,7 @@
                     <div class="story-copy">
                         <h3>From Duo Dash to Verdyn</h3>
                         <p>During the two-month rework, I went back to our original concept and rebuilt the first level from scratch, rescaling and placing the scenery and adding details along the route through Berlin.</p>
-                        <p>I also worked through the rest of the project, fixing bugs, particularly with collisions, reworking materials and reorganising the asset library to reduce the project size. I built an optional playtime timer in Unreal Engine using Widget Blueprints and integrated it into Verdyn for my bachelor’s thesis.</p>
+                        <p>I also worked through the rest of the project, fixing bugs, particularly with collisions, reworking materials and reorganising the asset library to reduce the project size. I built an optional playtime timer in Unreal Engine using Widget Blueprints and integrated it into Verdyn for my <a href="#secThesis">bachelor’s thesis</a>.</p>
                         <p>As a producer, I’d planned time for modelling, animation and sound on our team projects. This time I got to do that work myself. Taking a model from Blender into Unreal, animating it and working on its materials and shaders gave me a much better sense of how much time to allow for each step and where I can support the artists on my team.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Verdyn — level design and interface">
@@ -196,7 +198,7 @@
                             </a>
                             <img loading="lazy" src="images/duo-dash-pond.png" alt="Duo Dash screenshot showing giant leaves over a pond surrounded by ivy-covered walls">
                             <img loading="lazy" src="images/duo-dash-courtyard.png" alt="Duo Dash screenshot showing a courtyard with a tree and an abandoned car">
-                            <video preload="metadata" controls playsinline poster="images/duoDash.png" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
+                            <video preload="none" controls playsinline poster="images/duoDash.png" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
                             <img loading="lazy" src="images/DD_RoboConcepts.png" alt="Robot concepts">
                             <img loading="lazy" src="images/DD_RoboFinal.png" alt="Final robot design">
                             <img loading="lazy" src="images/DD_plantCurrent.png" alt="Plant character design">
@@ -224,11 +226,11 @@
                         </div>
                         <div class="divSlideshowProject" role="group" aria-label="Duo Dash — testing co-op mechanics">
                         <div class="divSlides">
-                            <video preload="metadata" controls playsinline src="images/DD_switch.mp4" aria-label="Switch interaction"></video>
+                            <video preload="none" controls playsinline src="images/DD_switch.mp4" aria-label="Switch interaction"></video>
                             <img loading="lazy" src="images/DD_testingLevel.png" alt="Test level for co-op mechanics">
-                            <video preload="metadata" controls playsinline src="images/DD_trampolin.mp4" aria-label="Trampoline interaction"></video>
+                            <video preload="none" controls playsinline src="images/DD_trampolin.mp4" aria-label="Trampoline interaction"></video>
                             <img loading="lazy" src="images/DD_cablepull.png" alt="Cable lift mechanic">
-                            <video preload="metadata" controls playsinline src="images/DD_seesaw.mp4" aria-label="Seesaw interaction"></video>
+                            <video preload="none" controls playsinline src="images/DD_seesaw.mp4" aria-label="Seesaw interaction"></video>
                         </div>
                     </div>
                     </div>
@@ -244,7 +246,7 @@
                     <dl class="story-facts">
                         <div><dt>Year</dt><dd>2026</dd></div>
                         <div><dt>Project</dt><dd>Bachelor’s thesis</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Integration</dt><dd>Verdyn</dd></div>
                         <div><dt>Tools</dt><dd>Widget Blueprints</dd></div>
                     </dl>
                 </header>
@@ -271,7 +273,7 @@
                 <div class="story-row contribution">
                     <div class="story-copy">
                         <h3>Designing the timer</h3>
-                        <p>For my bachelor’s thesis, I reviewed the literature, surveyed players about their preferences and built the prototype with Widget Blueprints in Unreal Engine. I wanted players to be able to change their minds mid-session, so they can adjust warnings, hide the countdown, reset the timer or switch it off. I haven’t tested the prototype with players yet.</p>
+                        <p>For my <a href="#secThesis">bachelor’s thesis</a>, I reviewed the literature, surveyed players about their experiences and built the prototype with Widget Blueprints in Unreal Engine. I wanted players to be able to change their minds mid-session, so they can adjust warnings, hide the countdown, reset the timer or switch it off. I haven’t tested the prototype with players yet.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Time to Play — project details">
                         <div class="divSlides">
@@ -281,6 +283,100 @@
                             <img loading="lazy" src="images/time-to-play-04.jpg" alt="Choosing whether to continue after a break" data-caption="After the break, the player decides whether to keep playing.">
                         </div>
                     </div>
+                </div>
+            </section>
+
+            <section class="secProjects project-story" id="secThesis">
+                <header class="story-heading">
+                    <div>
+                        <h2>Bachelor’s Thesis</h2>
+                        <p>The Responsibility of Game Developers towards their Players’ Mental Health</p>
+                    </div>
+                    <dl class="story-facts">
+                        <div><dt>Year</dt><dd>2025–2026</dd></div>
+                        <div><dt>Degree</dt><dd>BSc Game Design</dd></div>
+                    </dl>
+                </header>
+                <div class="thesis-layout">
+                    <a class="thesis-cover" href="BachelorThesisPatriciaSchultze.pdf">
+                        <img src="images/thesis-cover.png" alt="Read the full bachelor’s thesis (PDF)">
+                    </a>
+                    <div class="story-copy">
+                        <h3>Games and player well-being</h3>
+                        <p>A shared goal can bring friends together. It can also make it hard for someone to leave a game when the rest of the team still needs them. How can we design games that people love coming back to while taking the risk of addiction seriously?</p>
+                        <p>I explored both sides of play. On the dark side, I looked at clinical definitions of gaming disorder and the smaller ways a game can affect everyday life. On the bright side, I looked at what games can give people, from a moment of calm to a lasting friendship.</p>
+                        <p>To understand how the two sides fit together, I explored what happens in the brain when we enjoy something, learn a skill or develop an addiction. Where do those processes overlap, and how do the mechanics we design interact with them?</p>
+                        <h3>Design guidelines</h3>
+                        <p>Players bring different experiences, motivations and expectations to a game. Games themselves vary enormously in genre, pace and structure. Even a small change to one mechanic can alter how several others work. With so many factors at play, it’s difficult to give advice that holds across games.</p>
+                        <p>I still wanted to see how far I could take the research towards a set of shared principles. Drawing on what I’d read and explored in Verdyn, I put together eight guidelines for designers to adapt to their own games and players.</p>
+                        <p>One example is how we make play rewarding. In my reading on oxytocin and serotonin, I was drawn to the pleasure of building trust and the satisfaction of mastering a skill. I also explored how dopamine is involved in learning and anticipating rewards. That anticipation can encourage curiosity, but an unpredictable reward can also keep someone repeating an action long after it stops being fun.</p>
+                        <p>Another guideline is to give players a natural way to stop. A save point between challenges gives them a moment to decide whether to carry on, knowing their progress is safe.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=74">Guidelines · pp. 73–75 ↗</a></p>
+                        <h3>The prototype</h3>
+                        <p>I used my existing co-op game Verdyn as a setting for the practical part of my thesis. As part of the thesis, I designed and built Time to Play, an optional timer for Verdyn. I experimented with when to show a reminder and how much control to give players over what happens next.</p>
+                        <p>I also sketched out further ideas for Verdyn, including quiet spaces where both players could put down their controllers and ways for online partners to keep playing together across sessions.</p>
+                        <div class="story-links">
+                            <a href="BachelorThesisPatriciaSchultze.pdf" download>Download thesis (PDF) ↓</a>
+                            <a href="#secTimer">Time to Play ↗</a>
+                            <a href="#secDuoDash">Verdyn ↗</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="thesis-topics story-copy">
+                    <h3>Selected sections</h3>
+                    <details>
+                        <summary>Contributing Dimensions</summary>
+                        <p>How can the same game help one person unwind and leave another feeling under pressure? I started by looking at three parts of the experience that shape one another.</p>
+                        <p><strong>Game-related structures.</strong> A ranking system gives players feedback on their progress. Tie that ranking to the performance of a whole team and it also creates a responsibility towards other people. This overlap makes it difficult to judge a mechanic in isolation.</p>
+                        <p><strong>Player characteristics.</strong> People bring different experiences, expectations and reasons for playing. Someone who enjoys testing a new skill might welcome a public ranking. Someone who joined to spend a quiet evening with friends might find the same ranking puts them on the spot.</p>
+                        <p><strong>Environmental factors.</strong> Work, family life and the support someone has outside the game also matter. Even for the same person, a regular team session can be a welcome routine one week and another commitment to juggle the next.</p>
+                        <p>As a developer, the part I can change most directly is the game. I can’t know what kind of day someone has had. I can make it easy for someone to miss a session and pick up where they left off with their friends.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=9">Thesis · pp. 8–11 ↗</a></p>
+                    </details>
+                    <details>
+                        <summary>Clinical Classifications</summary>
+                        <p>Where do clinicians draw the line between a much-loved hobby and a disorder? I compared two classification systems. They differ in what they count and in how firmly they recognise the condition.</p>
+                        <p><strong>Gaming disorder in ICD-11.</strong> The <a href="https://www.who.int/standards/classifications/frequently-asked-questions/gaming-disorder">World Health Organization</a> recognises a pattern in which someone struggles to control their gaming, increasingly puts it ahead of everyday activities and continues or plays more despite harmful consequences. It must seriously disrupt an important part of their life, such as school, relationships or work. The pattern is usually evident for at least 12 months.</p>
+                        <p><strong>Internet gaming disorder in DSM-5-TR.</strong> The <a href="https://www.psychiatry.org/patients-families/internet-gaming">American Psychiatric Association</a> includes this as a topic for further research. Its proposed threshold is at least five of nine symptoms within a year, alongside substantial distress or difficulty functioning.</p>
+                        <p>The nine concern persistent thoughts about gaming, distress when unable to play, needing more time to feel satisfied, failed attempts to cut back, losing other interests, continuing despite problems, hiding how much one plays, playing to escape difficult feelings and putting relationships, education or work at risk.</p>
+                        <p>The distinction between enthusiastic play and a disorder is still being studied. Hours played alone tell us little about the impact on someone’s life. For designers, there’s also a reason to look below the clinical threshold. A player can regularly lose sleep over a game without meeting the criteria for a disorder.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=13">Thesis · pp. 12–17 ↗</a></p>
+                    </details>
+                    <details>
+                        <summary>The Dark Side of Games</summary>
+                        <p>The research covers a wide range of possible negative effects. To make sense of them, I grouped them according to when they arise and how they relate to the time spent playing.</p>
+                        <p><strong>Immediate and short-term effects</strong> can arise during play or linger after a session ends.</p>
+                        <p><strong>Indirect effects</strong> depend on what else a player would have done with that time.</p>
+                        <p><strong>Long-term effects</strong> can emerge as patterns of play become part of a person’s daily routine.</p>
+                        <p>These effects can overlap. Pressure from teammates may linger after a match, regular late sessions can cut into sleep, and over time a game may become someone’s main way of coping with stress. Looking at patterns across sessions helped me understand how the game and a player’s circumstances can reinforce each other.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=19">Thesis · pp. 18–29 ↗</a></p>
+                    </details>
+                    <details>
+                        <summary>The Bright Side of Games</summary>
+                        <p>I used a similar approach to organise the research on what people can gain from playing. Here I distinguished between two timescales.</p>
+                        <p><strong>Short-term effects</strong> include enjoyment, relaxation and flow, the feeling of being completely absorbed in a challenge that suits your skills.</p>
+                        <p><strong>Long-term benefits</strong> include opportunities to gain knowledge, develop skills, grow as a person and build relationships.</p>
+                        <p>What I found particularly interesting was how these benefits can grow out of the experience of playing together. Working out a strategy with friends can be satisfying in the moment. Over many sessions, the same group may learn to communicate more clearly, trust one another and take on harder challenges together.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=31">Thesis · pp. 30–39 ↗</a></p>
+                    </details>
+                    <details>
+                        <summary>Learning Mechanisms in Gaming</summary>
+                        <p>Long before we sit down with a controller, we learn through play. You can see it in children inventing games together and in young animals play-fighting. Play gives us room to experiment, get things wrong and try again with relatively little at stake. I wanted to understand how several kinds of learning can happen at once, even in a simple game of jumping between moving platforms.</p>
+                        <p><strong>Classical conditioning.</strong> A short sound plays just before a platform moves. After hearing it a few times, you start to anticipate the movement. That link between a cue and what follows is the basis of classical conditioning.</p>
+                        <p><strong>Operant conditioning and trial and error.</strong> You try jumping at different points in the cycle. Landing safely encourages you to repeat a particular approach. A fall might discourage a particular move, but it takes another attempt to find out whether the problem was the timing or the distance. Each attempt gives you a chance to test your explanation.</p>
+                        <p><strong>Procedural learning.</strong> With practice, the sequence of movements starts to feel automatic. You might be able to make the jump consistently long before you could explain the timing to someone else.</p>
+                        <p>What excites me is how much else players can learn along the way. Exploring a city as it stood centuries ago can give historical events a sense of place. Following several moving objects or responding to a sudden change gives players practice in sustaining attention and reacting quickly. What they get to practise depends on the world we build and what we ask them to do in it.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=46">Thesis · pp. 45–46 ↗</a></p>
+                    </details>
+                    <details>
+                        <summary>Learning and Addiction</summary>
+                        <p>One idea stayed with me throughout this chapter. The same processes that help us learn what works can also make it hard to change a behaviour once it starts causing harm.</p>
+                        <p><strong>Learning from surprise.</strong> When a reward turns out better than expected, dopamine signals can help us update our expectations. This difference between the outcome we predicted and the one we got is called a reward prediction error. It helps us learn which actions are worth repeating.</p>
+                        <p><strong>From choice to habit.</strong> With repetition, a familiar cue can start to prompt an action almost automatically. A notification associated with a reward might have us opening a game before we’ve even thought about whether we want to play. The relief of avoiding a loss, such as a broken streak, can reinforce that habit too.</p>
+                        <p><strong>When it becomes difficult to stop.</strong> Most habits never become addictions. In my thesis I explored how repeated reinforcement can make a pattern harder to change even as the consequences get worse. Stress, past experiences and a player’s circumstances all influence how that pattern develops.</p>
+                        <p>For me, the design challenge is deciding what to reinforce and how often. I want players to feel curious enough to try a new strategy and free to call it a day without worrying about what they’ll lose.</p>
+                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=48">Thesis · pp. 47–48 ↗</a></p>
+                    </details>
                 </div>
             </section>
 
@@ -379,9 +475,9 @@
                         <h3>My contribution</h3>
                         <p>This was my first time producing a game. Alongside programming, I planned milestones and coordinated the team.</p>
                         <p>I designed most of the interface and programmed all of it in C#. I built the inventory, dialogue and hint systems, settings, triggers and save system. Towards release, I also fixed bugs in movement, camera behaviour and puzzles.</p>
-                        <h3>What I learned</h3>
+                        <h3>What I learnt</h3>
                         <p>Our milestone list told us where we wanted to be in a month, but it didn’t always tell us what to do on Monday. I started breaking milestones down into weekly tasks with the team. Looking back, I wish I’d done that from the start.</p>
-                        <p>I also learned when to bring a proposal to the team. Giving people something specific to change often led to a better discussion than asking everyone to weigh in on every small decision.</p>
+                        <p>I also learnt when to bring a proposal to the team. Giving people something specific to change often led to a better discussion than asking everyone to weigh in on every small decision.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Interface and systems I programmed">
                         <div class="divSlides">
@@ -441,7 +537,7 @@
                         <h3>My contribution</h3>
                         <p>I worked with the UI artist and art lead to design and implement the interface, including the world map, shop, settings and collectibles. I also programmed saving, the timer, win and death conditions and level ratings.</p>
                         <p>I switched to Unity’s UI Toolkit so I could change the style of every button in one place. I even drew a little sea creature for each team member in the credits.</p>
-                        <h3>What I learned</h3>
+                        <h3>What I learnt</h3>
                         <p>We had plans for more levels, features and skins. I hadn’t realised how much time the small details would take, from button feedback to animating the water bar. With few tutorials available for UI Toolkit, I spent a lot of time experimenting and checking in with the artists.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Hopsy Flopsy — project details">
@@ -507,7 +603,7 @@
                     <dl class="story-facts">
                         <div><dt>Created</dt><dd>December 2022</dd></div>
                         <div><dt>Duration</dt><dd>~2 days</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Tools</dt><dd>Blueprints</dd></div>
                         <div><dt>Project</dt><dd>University assignment</dd></div>
                     </dl>
                 </header>
@@ -539,10 +635,10 @@
                     <div class="divSlideshowProject" role="group" aria-label="First Unreal Game — project details">
                         <div class="divSlides">
                             <img loading="lazy" src="images/FG_riddle.png" alt="Colour and shape puzzle">
-                            <video preload="metadata" controls playsinline src="images/FG_disappear.mp4" aria-label="Disappearing platforms"></video>
+                            <video preload="none" controls playsinline src="images/FG_disappear.mp4" aria-label="Disappearing platforms"></video>
                             <img loading="lazy" src="images/FG_jump.png" alt="Platforming challenge">
-                            <video preload="metadata" controls playsinline src="images/FG_Riddle.mp4" aria-label="Solving the door puzzle"></video>
-                            <video preload="metadata" controls playsinline src="images/FG_moving.mp4" aria-label="Moving platforms"></video>
+                            <video preload="none" controls playsinline src="images/FG_Riddle.mp4" aria-label="Solving the door puzzle"></video>
+                            <video preload="none" controls playsinline src="images/FG_moving.mp4" aria-label="Moving platforms"></video>
                         </div>
                     </div>
                 </div>
@@ -557,17 +653,17 @@
                     <dl class="story-facts">
                         <div><dt>Created</dt><dd>March 2024</dd></div>
                         <div><dt>Duration</dt><dd>1½ days</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
+                        <div><dt>Players</dt><dd>2</dd></div>
                         <div><dt>Project</dt><dd>Software engineering exam</dd></div>
                     </dl>
                 </header>
                 <div class="story-row">
                     <div class="divSlideshowProject" role="group" aria-label="Fire and Water overview">
                         <div class="divSlides">
-                            <video preload="metadata" controls playsinline poster="images/fireWater.png" src="images/FW_fireWater.mp4" aria-label="Two-player gameplay"></video>
+                            <video preload="none" controls playsinline poster="images/fireWater.png" src="images/FW_fireWater.mp4" aria-label="Two-player gameplay"></video>
                             <img loading="lazy" src="images/fireWater.png" alt="Fire and Water level">
                             <img loading="lazy" src="images/FW_help.png" alt="Controls and instructions">
-                            <video preload="metadata" controls playsinline src="images/FW_teamwork.mp4" aria-label="Players working together"></video>
+                            <video preload="none" controls playsinline src="images/FW_teamwork.mp4" aria-label="Players working together"></video>
                         </div>
                     </div>
                     <div class="story-copy">
@@ -591,9 +687,9 @@
                         <div class="divSlides">
                             <img loading="lazy" src="images/classDiagram_Initial.png" alt="Initial class diagram">
                             <img loading="lazy" src="images/classDiagram_finished.png" alt="Final class diagram">
-                            <video preload="metadata" controls playsinline src="images/FW_diamond.mp4" aria-label="Collecting a square"></video>
-                            <video preload="metadata" controls playsinline src="images/FW_poison.mp4" aria-label="Hazard interaction"></video>
-                            <video preload="metadata" controls playsinline src="images/FW_death.mp4" aria-label="Character death"></video>
+                            <video preload="none" controls playsinline src="images/FW_diamond.mp4" aria-label="Collecting a square"></video>
+                            <video preload="none" controls playsinline src="images/FW_poison.mp4" aria-label="Hazard interaction"></video>
+                            <video preload="none" controls playsinline src="images/FW_death.mp4" aria-label="Character death"></video>
                         </div>
                     </div>
                 </div>
@@ -615,8 +711,8 @@
                 <div class="story-row">
                     <div class="divSlideshowProject" role="group" aria-label="Carrot Cutter overview">
                         <div class="divSlides">
-                            <video preload="metadata" controls playsinline poster="images/CarrotCutterBanana.png" src="images/Cut_Video.mp4" aria-label="Carrot Cutter demonstration"></video>
-                            <video preload="metadata" controls playsinline src="images/cut_möhrenCut.mp4" aria-label="Robot cutting a carrot"></video>
+                            <video preload="none" controls playsinline poster="images/CarrotCutterBanana.png" src="images/Cut_Video.mp4" aria-label="Carrot Cutter demonstration"></video>
+                            <video preload="none" controls playsinline src="images/cut_möhrenCut.mp4" aria-label="Robot cutting a carrot"></video>
                             <img loading="lazy" src="images/Cut_Concept.jpg" alt="Concept sketch">
                             <img loading="lazy" src="images/Cut_Notes.jpg" alt="Project notes">
                             <img loading="lazy" src="images/Cut_Construct.jpg" alt="Construction in progress">
@@ -660,7 +756,6 @@
                     <dl class="story-facts">
                         <div><dt>Created</dt><dd>November 2023</dd></div>
                         <div><dt>Duration</dt><dd>~1 week</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
                         <div><dt>Course</dt><dd>Graphics programming</dd></div>
                     </dl>
                 </header>
@@ -684,7 +779,7 @@
                 </div>
                 <div class="story-row contribution">
                     <div class="story-copy">
-                        <h3>What I learned</h3>
+                        <h3>What I learnt</h3>
                         <p>I was learning Unity’s UI Toolkit at the same time. Working with CSS helped me understand positioning and how children behave in a flex container. Losing track of my own classes and IDs also gave me a very practical reason to name them more carefully.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Pension Schultze — project details">
@@ -705,7 +800,6 @@
                     <dl class="story-facts">
                         <div><dt>First version</dt><dd>July 2024</dd></div>
                         <div><dt>Duration</dt><dd>~1 month</dd></div>
-                        <div><dt>Team</dt><dd>Solo</dd></div>
                         <div><dt>Purpose</dt><dd>Internship applications</dd></div>
                     </dl>
                 </header>

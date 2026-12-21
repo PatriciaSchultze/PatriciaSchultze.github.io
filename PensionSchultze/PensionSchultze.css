@@ -1,421 +1,215 @@
-/* general */
-
-html, body {
-    margin: 0;
-    padding: 0;
-    height: 100%;
-    text-align: center;
-    background-color:  rgb(255, 248, 231);
+@font-face {
+  font-family: "Roboto Serif";
+  src: url("fonts/roboto-serif.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
 }
 
-a {
-    text-decoration: none;
+* { box-sizing: border-box }
+:root {
+  --red: #900000;
+  --cream: #fff8e7;
+  --line: #dfc7ae;
+  scroll-padding-top: 100px;
+}
+body {
+  margin: 0;
+  background: var(--cream);
+  color: #392922;
+  font: 1rem/1.65 "Roboto Serif", Georgia, serif;
+  overflow-wrap: anywhere;
+}
+[hidden] { display: none !important }
+a, h1, h2, caption { color: var(--red) }
+a { text-underline-offset: .18em }
+a:hover { text-decoration-thickness: 2px }
+button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer }
+:focus-visible { outline: 3px solid #28719c; outline-offset: 3px }
+img { display: block; max-width: 100%; object-fit: cover }
+.skip { position: absolute; top: -10rem; padding: 1rem; background: white; z-index: 3 }
+.skip:focus { top: 0 }
+header {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: var(--cream);
+  border-bottom: 2px solid var(--red);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 4%;
+}
+.logo { flex: none }
+#links, .actions { display: flex; align-items: center; gap: clamp(16px, 2.2vw, 36px); flex-wrap: wrap }
+nav a, #menu {
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--red);
+  font-size: .79rem;
+  font-weight: 650;
+  padding-block: 12px;
+}
+nav a:hover, nav [aria-current] { text-decoration: underline }
+#menu { display: none }
+
+/* Startseite */
+.gallery {
+  position: relative;
+  height: clamp(320px, 60vh, 720px);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 3px 12px #421d1429;
+}
+.gallery img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  inset: 0;
+  transition: opacity 1s;
+}
+.gallery [aria-hidden=true] { opacity: 0 }
+.gallery h1 {
+  position: relative;
+  margin: 0;
+  text-align: center;
+  background: #fffdf6e8;
+  border: 1px solid var(--red);
+  border-radius: 5px;
+  padding: 1.1em 4vw .9em;
+  font-size: clamp(1rem, 2vw, 1.65rem);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+}
+.gallery span {
+  display: block;
+  border-top: 1px solid;
+  margin-top: .5em;
+  padding-top: .55em;
+  font-size: .65em;
+  letter-spacing: .24em;
+}
+.controls { position: absolute; inset: 0; color: white; pointer-events: none }
+.controls button { pointer-events: auto; width: 44px; height: 44px; padding: 0 }
+.controls button:hover { color: #ffda84 }
+.controls :focus-visible { outline-color: white }
+#prev, #next, .dots { position: absolute; background: #261b17a6; border-radius: 30px }
+#prev, #next { top: calc(50% - 22px); font-size: 1.4rem }
+#prev { left: 3% }
+#next { right: 3% }
+.dots { display: flex; bottom: 1rem; left: 50%; transform: translateX(-50%) }
+.dots [aria-pressed]::before {
+  content: "";
+  display: block;
+  margin: auto;
+  border: 1px solid;
+  border-radius: 50%;
+  width: 9px;
+  height: 9px;
+}
+.dots [aria-pressed=true]::before { background: currentColor }
+@media (prefers-reduced-motion: reduce) {
+  .gallery img { transition: none }
 }
 
-li {
-    list-style-type: none;
+/* Inhalte */
+.wrap { width: min(91%, 930px); margin: clamp(2rem, 5vw, 4rem) auto }
+.center, .times, footer { text-align: center }
+.center p { max-width: 76ch; margin: .6rem auto }
+.title {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: .75em;
+  font-size: clamp(1.1rem, 3.5vw, 1.65rem);
+  text-transform: uppercase;
+  line-height: 1.35;
+  margin: 0 0 1.25em;
 }
-
-h1, h2, h3 {
-    font-family: 'Roboto Serif', serif;
-    font-weight: 1000;
-    color: rgb(144, 0, 0);
-    text-transform: uppercase;
+.title::before, .title::after { content: ""; height: 1px; background: currentColor; width: 11% }
+h2, caption { margin: 1.5em 0 .4em; font-weight: 650; font-size: 1.3rem; line-height: 1.4 }
+h2:first-child, h2 + p { margin-top: 0 }
+.columns { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem }
+.cards, .actions, .wide, form { margin-top: 2rem }
+.cards a, .button {
+  background: var(--red);
+  color: white;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: 600;
+  display: inline-block;
+  padding: .7rem 1.2rem;
 }
-
- h4, h5, h6, a, p{
-    font-family: 'Roboto Serif', sans-serif;
-    font-weight: 500;
+.cards a { padding: 2px 2px .65rem }
+.cards img { width: 100%; aspect-ratio: 1.5; border-radius: 4px 4px 0 0; margin-bottom: .65rem }
+.cards a:hover, .button:hover { background: #640000 }
+.split { display: grid; grid-template-columns: minmax(0, 352px) 1.5fr; align-items: start; gap: 4% }
+.split img, .wide { width: 100%; border-radius: 5px }
+.wide { max-height: 320px }
+.times div { border: 1px solid var(--line); padding: 1rem; border-radius: 4px }
+.times strong { display: block; color: var(--red) }
+.prices { max-width: 740px }
+table { width: 100%; border-collapse: collapse; text-align: right; font-variant-numeric: tabular-nums }
+caption, th:first-child { text-align: left }
+thead { color: white; background: var(--red) }
+th, td { padding: .6em; border-bottom: 1px solid var(--line) }
+tbody th { font-weight: 500 }
+tbody tr:nth-child(even) { background: #fffdf7 }
+.fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1.3rem }
+label { display: block; margin-bottom: 1rem }
+input, textarea, select {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 48px;
+  font: inherit;
+  color: inherit;
+  background: white;
+  padding: .5rem;
+  border: 1px solid #906f59;
+  border-radius: 4px;
 }
+textarea { resize: vertical }
+#draft { margin-top: 1.5rem }
+footer { background: var(--red); color: white; padding: 2rem 4%; font-size: .9rem }
+footer a { color: inherit }
+footer > a { display: inline-block; padding: .75rem .4rem }
+footer [aria-current] { font-weight: 700 }
+footer strong { display: block; margin-bottom: .35rem; font-size: 1rem }
+footer .columns { max-width: 980px; margin: 0 auto 1.5rem }
+footer .columns div { padding: 1rem .25rem; border: 1px solid #ffffff85; border-radius: 5px }
 
-section {
-    height: 100hv;
-    width: 100wh;
-    background-color:  rgb(255, 248, 231);
-}
-
-
-li, p, #logo, img, a, .button { /* so that the transiotions of animation of for eg hover are smoother */
-    transition:all 300ms; -webkit-transition:all 300ms; -moz-transition:all 300ms; -o-transition:all 300ms;
-        /* it is written several times and also with sth before transitoin,  so that it works in all browsers */
-}
-
-/* preHeader *********************************************/
-
-#headerSpace{
-    width: 100%;
-    height: 78px;
-    background-color: rgb(255, 248, 231);
-}
-
-.longRed{
-    margin: 0;
-    background-color: rgb(144, 0, 0);
-    width: 100;
-    height: 2px;
-    z-index: 2;
-}
-
-
-/* header *********************************************/
-#logo{
-    width: 75px;
-    float: left;
-    margin: 4px 0 0 30px;  /* top, right, down, left, */   
-    bottom: 0y;
-
-}
-
-#logo:hover{
-    opacity: 0.5;
-}
-
-
-
-#logo img{  /* adressing the image(s) within the div container logo */
-    width: 100%;        /* same width as parent (-> in this case as the div container logo) */
-}
-
-/* styles */
-
-header nav{
-    float: right;
-    margin: 10px 10px 0 0;
-    align-items: center;
-}
-
-header nav ul li{ 
-    float: left;
-    margin-right: 24px;
-}
-
-header nav ul li:hover{ 
-    font-size: 14px;
-}
-
-header nav ul li a {
-    font-size: 11px;
-    position: relative;
-    top:4px;
-    color: rgb(144, 0, 0);
-    font-weight: bold;
-}
-
-#header{
-    z-index: 1;
-
-}
-
-header{
-    width: 100%;
-    height: 78px;
-    position: fixed;
-    top: 0px;
-    left: 0px;
-    background: rgb(255, 248, 231);
-    background-position: center center;
-    z-index: 1; /*header immer an vorderer stelle, natürlich nur, wenn andere elemente keinen höheren z-index haben */
+@media (max-width: 820px) {
+  #menu { display: block; font-size: .9rem }
+  #menu::before { content: "☰ "; font-size: 1.15rem }
+  #menu[aria-expanded=true]::before { content: "✕ " }
+  #menu[aria-expanded=false] + #links { display: none }
+  #links { flex-direction: column; gap: 0 }
+  #menu:not([hidden]) + #links {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    width: min(100%, 340px);
+    background: var(--cream);
+    max-height: calc(100dvh - 80px);
     overflow: auto;
+    box-shadow: 0 8px 14px #27100630;
+  }
+  #links a { text-align: center; width: 100% }
+  header:has(#menu[hidden]) { position: relative; justify-content: space-evenly }
+  .columns { gap: .7rem }
+  footer .columns { grid-template-columns: 1fr; max-width: 400px }
+  .split { grid-template-columns: 40% 1fr }
 }
-
-
-.headerLinks{
-    z-index: 1;
+@media (max-width: 640px) {
+  .columns, .split, .fields { grid-template-columns: 1fr }
+  .split { gap: 1.5rem }
+  .split img, .cards { max-width: 352px; margin-inline: auto }
+  .times div { padding: .55rem }
+  .times strong { display: inline; margin-left: .5rem }
+  table { font-size: clamp(.78rem, 3.6vw, 1rem) }
+  th, td { padding: .6em .2em }
+  .gallery h1 { max-width: calc(100% - 100px); padding: .8em .5em }
+  #prev { left: 3px }
+  #next { right: 3px }
 }
-
-.menu{
-    width: 0px;
-    display: none;
-}
-
-.activeMenu{
-     width: 25px;
-    display: block; 
-    /* font-size: 5px; */
-    margin: auto;
-}
-
-/* slideshow *********************************************/
-
-.slideshow {
-    display: flex;
-    width: 100vw;
-    height: 60vh;
-    box-shadow: 0px 0px 10px gray;
-    position: relative;
-    justify-content: center;
-    align-items: center;
-}
-
-.slide {
-    position: absolute;
-    top: 0;
-    right: 0;
-    bottom: 0;
-    left: 0;
-    overflow: hidden;
-    opacity: 0;    /* mache alle slides am anfang unsichtbar */
-    transition: opacity 2s;
-    justify-content: center;
-    align-items: center;
-}
-
-.slide-bild {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: 50% 50%;
-    
-}
-
-.slide-textbereich {
-    position: absolute;
-    border: 1px solid rgb(144, 0, 0);
-    border-radius: 5px;
-    background-color: rgba(255, 255, 255, 0.85);
-    color: rgb(144, 0, 0);
-    text-align: center;
-    font-family: 'Roboto Serif', serif;
-    padding: 2% 5% 1% 5%;
-    justify-content: center;
-    align-items: center;
-}
-
-.slide-text {
-    margin-top: 20px;
-    font-size: 1.29em;
-    margin: 10px 0;
-}
-
-.slide-subtext {
-    font-size: 0.9em;
-    margin: 0 0 12px 0 !important;
-
-}
-
-.thinRed{
-    width: 90%;
-    height: 1px;
-    border: 0px solid white;
-    background-color: rgb(144, 0, 0);
-    margin-bottom: 11px;
-}
-
-.pfeil {
-    position: absolute;
-    top: 0;
-    bottom: 0;
-    font-size: 50px;
-    font-weight: bold;
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    width: 15%;
-    color: rgba(255, 255, 255, 0.5);
-    user-select: none;
-    cursor: pointer;
-    
-}
-
-.pfeil:hover {
-    color: white;
-    
-}
-
-.pfeil-links {
-    left: 0;
-}
-
-.pfeil-rechts {
-    right: 0;
-}
-
-.indikatorenliste {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    list-style-type: none;
-    font-size: 40px;
-    display: flex;
-    justify-content: center;
-    margin: 0;
-    padding: 0;
-}
-
-.indikator {
-    padding: 0 10px;
-    user-select: none;
-    cursor: pointer;
-    opacity: 0.5;
-    transition: opacity 2s;
-}
-
-.aktiv {
-    opacity: 1;
-}
-
-
-/* Wilkommen *********************************************/
-.divisions{
-    width: 10%;
-    color: rgb(144, 0, 0);
-
-}
-
-#welcome{
-    padding-top: 50px;
-    justify-content: center;
-}
-
-#welcome div{
-    display: flex;
-    justify-content: center;
-    flex-direction: column;
-    align-items: center;
-    margin-top: 15px;
-}
-
-#welcome div p{
-    margin: 0;
-    font-size: 12px;
-    width: 70%;
-    font-weight: 400;
-}
-
-    /* picLinks */
-
-
-
-    #otherPages{
-        display: flex;
-        justify-content: center;
-        flex-direction: row;
-        width: 90%;
-        margin-bottom: 25px;
-    }
-
-    #otherPages ul {
-        padding: 0;
-    }
-
-    #otherPages ul li{
-        width: 33,3%;
-        float: left;
-        margin-left: 10px;
-        margin-right: 10px;
-        border: 2px solid rgb(144, 0, 0);
-        background-color: rgb(144, 0, 0);
-        border-radius: 3%;
-    }
-
-    #otherPages ul li:hover{
-        background-color: rgba(144, 0, 0, 0.5);
-    }
-
-    #otherPages ul li img{
-        border-radius: 5px;
-    }
-
-    #otherPages ul li h5{
-        margin: 3px;
-        
-        color: white;
-    }
-
-
-    img {
-        width: 200px;
-    }
-/* footer */
-
-footer {
-    background-color:  rgb(144, 0, 0);
-    margin: 0;
-}
-
-#impressum{
-    display: flex;
-    justify-content: center;
-}
-
-.info{
-    border: 1px solid white;
-    border-radius: 5px;
-    margin: 30px 10px;
-    width: 23%;
-    display: flex;
-    flex-direction: column;
-    color: white;
-    
-}
-
-.infoTitle{
-    height: 30px;
-    margin-bottom: 0;
-}
-
-.infoText{
-    margin:5px;
-    font-size: 11px;
-}
-
-footer iframe{
-    width: 100%;
-    height:50vh;
-}
-
-#mail:hover{
-    text-decoration: underline;
-}
-
-/* other pages **************************************/
-
-.subPagesMiddle{
-    height:50vh;
-    background: rgb(255, 248, 231); 
-    display:flex; 
-    justify-content: center;
-    align-items: center;
-}
-
-        /* kontakt */
-        form input, form textarea{
-            font-family: 'Times New Roman', Times, serif;
-            font-size: 15px;
-            margin-bottom: 10px;
-            border-radius: 2px;
-            border: 2px solid black;
-        }
-
-        form input{
-            width: 552px;
-            height: 30px;
-
-        }
-
-        form textarea{
-            width: 552px;
-            height: 200px;
-            resize: none;
-        }
-
-        .input_text{
-            color: #494949;
-            padding-left: 10px;
-        }
-
-        form input:first-child{
-            margin-top: 20px;
-        }
-
-        .button{
-            background-color: #f0f0f0;
-            color: #494949;
-            width: 566px;
-            height: 50px;
-        }
-        .button:hover{
-            background-color: #494949;
-            color: #f0f0f0;
-        }
