@@ -6,13 +6,13 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
         <meta name="description" content="Explore Patricia Schultze’s game production and programming projects, from co-op games in Unreal and Unity to research on player well-being.">
         <title>Projects | Patricia Schultze</title>
-        <link rel="stylesheet" href="home.css?v=d39dc8d4d805">
-        <link rel="stylesheet" href="project-cards.css?v=25aa2f1966a1">
-        <link rel="stylesheet" href="projects.css?v=2e0a06daf40f">
+        <link rel="stylesheet" href="home.css?v=33d2a59e87b9">
+        <link rel="stylesheet" href="project-cards.css?v=0e605630d15a">
+        <link rel="stylesheet" href="projects.css?v=fd130f8621f3">
         <script defer src="project-cards.js?v=025eb133c47c"></script>
         <link rel="stylesheet" href="gallery.css?v=6385b777b0c0">
         <script defer src="gallery-wheel.js?v=cc95258df6df"></script>
-        <script defer src="gallery.js?v=5778fd30eee3"></script>
+        <script defer src="gallery.js?v=6d81cd3b58d5"></script>
         <script defer src="projects.js?v=f64b6988fe2f"></script>
         <link rel="icon" type="image/x-icon" href="/images/LogoPS.jpg">
         <link rel="stylesheet" href="header.css?v=e217f2face83">
@@ -59,8 +59,8 @@
             </div>
             <div id="project-detail"></div>
             <nav class="project-actions" aria-label="Project navigation">
-                <a class="project-nav-link" href="#overview">↑ All projects</a>
-                <a class="project-nav-link" id="next-project">Next project →</a>
+                <a class="project-nav-link" href="#overview">↑ All Projects</a>
+                <a class="project-nav-link link-arrow" id="next-project">Next Project</a>
             </nav>
         </main>
         <dialog class="viewer" aria-label="Project gallery">
@@ -111,18 +111,21 @@
                     <div class="story-copy">
                         <h3>The game</h3>
                         <p>On Whiskerback Island, the fish you catch become your weapons in four dungeons. A hammerhead shark, for instance, makes a pretty good hammer.</p>
-                        <h3>How we worked</h3>
-                        <p>The leads and I mapped out milestones and dependencies in Miro. Everyone wrote their own tasks in Taiga and planned their week. Each week the leads reviewed the completed work.</p>
                         <div class="story-links">
-                            <a href="https://store.steampowered.com/app/4065550/Purrfect_Catch/">View on Steam ↗</a>
+                            <a class="link-arrow" href="https://store.steampowered.com/app/4065550/Purrfect_Catch/">View on Steam</a>
                         </div>
                     </div>
                 </div>
                 <div class="story-row contribution">
                     <div class="story-copy">
                         <h3>My contribution</h3>
-                        <p>This was the largest team I’d worked with as a producer. I put together our production calendar and held regular one-on-ones. I also helped develop the characters and wrote the introduction and NPC dialogue.</p>
-                        <p>Reading a task in someone else’s words was a useful check on my own explanations. Sometimes we thought we’d agreed on a goal, but the card described something quite different. One-on-ones gave us time to catch those misunderstandings before they held up the team.</p>
+                        <p>I spent roughly three quarters of my time producing Purrfect Catch. The leads and I agreed on what players should be able to do at each milestone, then broke the work down in Miro and mapped out which tasks depended on each other. I built our production calendar around those dependencies.</p>
+                        <p>Everyone planned their week in Taiga and wrote their own task cards. Reading a task in someone else’s words sometimes showed me we’d come away from the same meeting with different ideas. I used regular one-to-ones to clear those up, and the leads reviewed completed work each week.</p>
+                        <p>I spent the rest of my time on narrative and programming. I decided who lived on Whiskerback Island, described how I imagined each character would look and wrote their backstories. I wrote the introduction and most of the dialogue, with some help from Sam, and programmed the entire dialogue system.</p>
+                        <h3>What I learnt</h3>
+                        <p>When some team members stopped coming to meetings, I redistributed their tasks without cutting the scope. One artist ended up doing work we’d planned for three. She kept saying she could manage it, and she delivered everything we’d hoped for. By the end, she was exhausted.</p>
+                        <p>I should have reduced the scope sooner. Next time, I’ll base our plans on how much we’re actually finishing each week. If we keep falling behind, I’ll sit down with the team and agree on what to cut before the extra work falls on one person.</p>
+                        <p>In the final week, bugs we’d found in playtesting took priority. I checked in with the team about who would do what. Only afterwards did three teammates tell me how disappointed they’d been to put their own plans aside. I wish I’d also asked, “What were you hoping to finish this week?”</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Purrfect Catch — production planning">
                         <div class="divSlides">
@@ -164,25 +167,27 @@
                     </div>
                     <div class="story-copy">
                         <h3>The game</h3>
-                        <p>In an overgrown Berlin, a trail of notes leads a robot and a plant towards the TV tower. You and a friend each control one of them in local split-screen co-op. The two characters have similar controls, but the robot operates machinery while the plant interacts with the vegetation reclaiming the city. To find a route through the streets, you’ll need to look at what your partner can reach as well as what’s in front of you.</p>
+                        <p>A robot and a plant set out to reach the TV tower in an abandoned, overgrown Berlin. You and a friend each control one of them in local split-screen co-op. The robot operates machinery while the plant interacts with the vegetation reclaiming the city. Neither can get through alone. Together, you’ll need to find creative ways to combine their abilities.</p>
                         <div class="story-links">
-                            <a href="https://nyrasaphira.itch.io/download-verdyn">itch.io ↗</a>
-                            <a href="#secTimer">Time to Play ↗</a>
-                            <a href="#duo-dash">Original prototype ↓</a>
+                            <a class="link-arrow" href="https://nyrasaphira.itch.io/download-verdyn">itch.io</a>
+                            <a class="link-arrow" href="#secTimer">Time to Play</a>
+                            <a href="#duo-dash">Original Prototype ↓</a>
                         </div>
                     </div>
                 </div>
                 <div class="story-row contribution">
                     <div class="story-copy">
                         <h3>From Duo Dash to Verdyn</h3>
-                        <p>During the two-month rework, I went back to our original concept and rebuilt the first level from scratch, rescaling and placing the scenery and adding details along the route through Berlin.</p>
-                        <p>I also worked through the rest of the project, fixing bugs, particularly with collisions, reworking materials and reorganising the asset library to reduce the project size. I built an optional playtime timer in Unreal Engine using Widget Blueprints and integrated it into Verdyn for my <a href="#secThesis">bachelor’s thesis</a>.</p>
-                        <p>As a producer, I’d planned time for modelling, animation and sound on our team projects. This time I got to do that work myself. Taking a model from Blender into Unreal, animating it and working on its materials and shaders gave me a much better sense of how much time to allow for each step and where I can support the artists on my team.</p>
+                        <p>The more people we watched play Duo Dash, the more we noticed things we’d missed during development. I started my two-month rework with the list we’d put together during those playtests. I fixed collision bugs and stopped the camera from jumping when objects blocked its view of either character. I also gave the collectible notes a darker backdrop so they’d be easier to read against bright scenery.</p>
+                        <p>With those fixes in place, I returned to our original concept and rebuilt the first level from scratch. I laid out its three streets to introduce the mechanics one at a time, giving players room to try each one before moving on.</p>
+                        <p>One of my favourite parts was bringing the overgrown city back to life. We’d used so much ivy in Duo Dash that performance suffered. For Verdyn, I used Unreal’s Foliage Painter to place a mix of smaller ivy models, giving the streets more variety. I also reworked materials and reorganised the asset library to reduce the project size.</p>
+                        <p>For my <a href="#secThesis">bachelor’s thesis</a>, I also built an optional playtime timer in Unreal Engine using Widget Blueprints and integrated it into Verdyn.</p>
+                        <p>As a producer, I’d sit down with each artist to work out how much they could realistically take on. Over time, I got a feel for how long different tasks took, but I rarely saw the steps between the initial brief and the finished asset.</p>
+                        <p>For Verdyn, I had to work through those steps myself. I took a model from Blender into Unreal, animated it and worked on its materials and shaders. Even that hands-on experience with the basics helped me understand what went into the artists’ estimates on my next project.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Verdyn — level design and interface">
                         <div class="divSlides">
                             <img loading="lazy" src="images/verdyn-map.webp" alt="Level layout seen from above" data-caption="The first level I rebuilt for Verdyn, seen from above.">
-                            <img loading="lazy" src="images/verdyn-note.webp" alt="A note about the abandoned city" data-caption="Notes like this one guide both players towards the TV tower.">
                             <img loading="lazy" src="images/time-to-play-03.jpg" alt="Verdyn main menu with the playtime timer" data-caption="The optional timer I built for my thesis stays visible in the main menu.">
                         </div>
                     </div>
@@ -194,11 +199,11 @@
                         <div class="divSlides">
                             <a class="trailer" href="https://www.youtube.com/watch?v=ah2j4QSjtLQ" target="_blank" rel="noopener noreferrer" aria-label="Watch the final Duo Dash trailer on YouTube (new tab)">
                                 <img src="images/duo-dash-trailer.jpg" alt="">
-                                <span>▶ Watch trailer on YouTube ↗</span>
+                                <span class="link-arrow">▶ Watch Trailer on YouTube</span>
                             </a>
                             <img loading="lazy" src="images/duo-dash-pond.png" alt="Duo Dash screenshot showing giant leaves over a pond surrounded by ivy-covered walls">
                             <img loading="lazy" src="images/duo-dash-courtyard.png" alt="Duo Dash screenshot showing a courtyard with a tree and an abandoned car">
-                            <video preload="none" controls playsinline poster="images/duoDash.png" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
+                            <video preload="none" controls playsinline poster="images/duo-dash-gameplay.webp" src="images/DD_Gameplay.mp4" aria-label="Gameplay from the original Duo Dash prototype"></video>
                             <img loading="lazy" src="images/DD_RoboConcepts.png" alt="Robot concepts">
                             <img loading="lazy" src="images/DD_RoboFinal.png" alt="Final robot design">
                             <img loading="lazy" src="images/DD_plantCurrent.png" alt="Plant character design">
@@ -210,10 +215,11 @@
                     </div>
                         <div class="story-copy">
                             <h3>The prototype</h3>
-                            <p>After watching people play Fire and Water, I wondered what a third dimension could add to a co-op puzzle. In our fourth semester, eight of us explored that idea in Duo Dash. We gave the robot and the plant different abilities so the two players would need each other to get through Berlin.</p>
+                            <p>I’d built the single level of Fire and Water in a day and a half. Seeing how much fun people had playing it made me want to give that little idea a whole semester and see what a team could do with it.</p>
+                            <p>In our fourth semester, eight of us turned it into Duo Dash, a 3D co-op platformer. We traded fire and water for a robot and a plant. Each can interact with different parts of the world, so the two players need each other to get through Berlin.</p>
                             <div class="story-links">
-                                <a href="https://nyrasaphira.itch.io/download-our-newest-duodash-build">Download Duo Dash ↗</a>
-                                <a href="#secFireWater">Fire and Water ↗</a>
+                                <a class="link-arrow" href="https://nyrasaphira.itch.io/download-our-newest-duodash-build">Download Duo Dash</a>
+                                <a class="link-arrow" href="#secFireWater">Fire and Water</a>
                                 <a href="#secDuoDash">Back to Verdyn ↑</a>
                             </div>
                         </div>
@@ -221,16 +227,21 @@
                     <div class="story-row contribution">
                         <div class="story-copy">
                             <h3>My contribution</h3>
-                            <p>As programming lead, I built the local co-op system and programmed all the gameplay apart from the UI. I also worked on level design. Towards the end, I took on much of the planning and coordination as co-producer.</p>
-                            <p>I revisited Fireboy and Watergirl to study cooperation and Super Mario Odyssey to study movement and jumping. While the team built the city, I used a separate test level to try out switches, seesaws, moving platforms and cable lifts with both characters.</p>
+                            <p>I built the local co-op system and programmed all the gameplay apart from the UI. I also led the programming team and, towards the end, took on more of the coordination as co-producer, making sure everyone knew what they were working on and how the pieces fitted together.</p>
+                            <p>My part in level design was mostly planning. I brainstormed layouts with the team and joined playtests as the streets took shape. To get a feel for the jumps and how the camera could follow them, I went back to Super Mario Odyssey.</p>
+                            <p>In a separate test level, I tried out switches, seesaws and moving platforms with both characters. I also reworked the collectible notes that tell the city’s story, using a teammate’s writing.</p>
+                            <h3>What I learnt</h3>
+                            <p>I doubted we had time for a new feature, but I could see how excited people were to build it, so I went along with it. We spent a lot of time on something we eventually cut. I should have trusted my judgement and suggested we finish the essentials first, then revisit the idea if we had time.</p>
+                            <p>We chose our roles when we barely knew each other. I underestimated how much responsibility a teammate could take on simply because it was their first project. Next time, I’d revisit those decisions a few weeks in, once we’ve worked together and everyone’s had a chance to see how their role suits them.</p>
                         </div>
-                        <div class="divSlideshowProject" role="group" aria-label="Duo Dash — testing co-op mechanics">
+                        <div class="divSlideshowProject" role="group" aria-label="Duo Dash — co-op mechanics and collectibles">
                         <div class="divSlides">
-                            <video preload="none" controls playsinline src="images/DD_switch.mp4" aria-label="Switch interaction"></video>
+                            <video preload="none" controls playsinline poster="images/duo-dash-switch.webp" src="images/DD_switch.mp4" aria-label="Switch interaction"></video>
                             <img loading="lazy" src="images/DD_testingLevel.png" alt="Test level for co-op mechanics">
-                            <video preload="none" controls playsinline src="images/DD_trampolin.mp4" aria-label="Trampoline interaction"></video>
-                            <img loading="lazy" src="images/DD_cablepull.png" alt="Cable lift mechanic">
-                            <video preload="none" controls playsinline src="images/DD_seesaw.mp4" aria-label="Seesaw interaction"></video>
+                            <video preload="none" controls playsinline poster="images/duo-dash-trampoline.webp" src="images/DD_trampolin.mp4" aria-label="Trampoline interaction"></video>
+                            <img loading="lazy" src="images/DD_cablepull.png" alt="Cable lift prototype" data-caption="The cable lift worked in some tests and failed in others. We cut it from the final build because we couldn’t get it to work reliably.">
+                            <video preload="none" controls playsinline poster="images/duo-dash-seesaw.webp" src="images/DD_seesaw.mp4" aria-label="Seesaw interaction"></video>
+                            <img class="duo-note" loading="lazy" src="images/duo-dash-note.webp" alt="A collected note displayed across the bottom of the split screen" data-caption="In Duo Dash, collecting optional notes reveals more of the city’s story.">
                         </div>
                     </div>
                     </div>
@@ -265,7 +276,7 @@
                         <p>How can a game help you stick to your plans for the evening while still letting you get lost in its world? Time to Play is an optional timer built into Verdyn: Bound to Run.</p>
                         <p>Before you start, you choose how long you’d like to play. When time runs out, the hard timer closes the game. The soft timer pauses it for five minutes, suggests things to do away from the screen and then asks whether you’d like to continue.</p>
                         <div class="story-links">
-                            <a href="#secDuoDash">Explore Verdyn ↗</a>
+                            <a class="link-arrow" href="#secDuoDash">Explore Verdyn</a>
                             <a href="BachelorThesisPatriciaSchultze.pdf" download aria-label="Download Bachelor’s Thesis (PDF)">Bachelor’s Thesis <span aria-hidden="true">↓</span></a>
                         </div>
                     </div>
@@ -292,10 +303,15 @@
                         <h2>Bachelor’s Thesis</h2>
                         <p>The Responsibility of Game Developers towards their Players’ Mental Health</p>
                     </div>
-                    <dl class="story-facts">
-                        <div><dt>Year</dt><dd>2025–2026</dd></div>
-                        <div><dt>Degree</dt><dd>BSc Game Design</dd></div>
-                    </dl>
+                    <div class="thesis-info">
+                        <dl class="story-facts">
+                            <div><dt>Year</dt><dd>2025–2026</dd></div>
+                            <div><dt>Degree</dt><dd>BSc Game Design</dd></div>
+                        </dl>
+                        <div class="story-links">
+                            <a href="BachelorThesisPatriciaSchultze.pdf" download aria-label="Download Bachelor’s Thesis (PDF)">Thesis <span aria-hidden="true">↓</span></a>
+                        </div>
+                    </div>
                 </header>
                 <div class="thesis-layout">
                     <a class="thesis-cover" href="BachelorThesisPatriciaSchultze.pdf">
@@ -311,14 +327,14 @@
                         <p>I still wanted to see how far I could take the research towards a set of shared principles. Drawing on what I’d read and explored in Verdyn, I put together eight guidelines for designers to adapt to their own games and players.</p>
                         <p>One example is how we make play rewarding. In my reading on oxytocin and serotonin, I was drawn to the pleasure of building trust and the satisfaction of mastering a skill. I also explored how dopamine is involved in learning and anticipating rewards. That anticipation can encourage curiosity, but an unpredictable reward can also keep someone repeating an action long after it stops being fun.</p>
                         <p>Another guideline is to give players a natural way to stop. A save point between challenges gives them a moment to decide whether to carry on, knowing their progress is safe.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=74">Guidelines · pp. 73–75 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=74">Guidelines · pp. 73–75</a></p>
                         <h3>The prototype</h3>
                         <p>I used my existing co-op game Verdyn as a setting for the practical part of my thesis. As part of the thesis, I designed and built Time to Play, an optional timer for Verdyn. I experimented with when to show a reminder and how much control to give players over what happens next.</p>
                         <p>I also sketched out further ideas for Verdyn, including quiet spaces where both players could put down their controllers and ways for online partners to keep playing together across sessions.</p>
                         <div class="story-links">
-                            <a href="BachelorThesisPatriciaSchultze.pdf" download>Download thesis (PDF) ↓</a>
-                            <a href="#secTimer">Time to Play ↗</a>
-                            <a href="#secDuoDash">Verdyn ↗</a>
+                            <a href="BachelorThesisPatriciaSchultze.pdf" download aria-label="Download Bachelor’s Thesis (PDF)">Thesis <span aria-hidden="true">↓</span></a>
+                            <a class="link-arrow" href="#secTimer">Time to Play</a>
+                            <a class="link-arrow" href="#secDuoDash">Verdyn</a>
                         </div>
                     </div>
                 </div>
@@ -331,7 +347,7 @@
                         <p><strong>Player characteristics.</strong> People bring different experiences, expectations and reasons for playing. Someone who enjoys testing a new skill might welcome a public ranking. Someone who joined to spend a quiet evening with friends might find the same ranking puts them on the spot.</p>
                         <p><strong>Environmental factors.</strong> Work, family life and the support someone has outside the game also matter. Even for the same person, a regular team session can be a welcome routine one week and another commitment to juggle the next.</p>
                         <p>As a developer, the part I can change most directly is the game. I can’t know what kind of day someone has had. I can make it easy for someone to miss a session and pick up where they left off with their friends.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=9">Thesis · pp. 8–11 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=9">Thesis · pp. 8–11</a></p>
                     </details>
                     <details>
                         <summary>Clinical Classifications</summary>
@@ -340,7 +356,7 @@
                         <p><strong>Internet gaming disorder in DSM-5-TR.</strong> The <a href="https://www.psychiatry.org/patients-families/internet-gaming">American Psychiatric Association</a> includes this as a topic for further research. Its proposed threshold is at least five of nine symptoms within a year, alongside substantial distress or difficulty functioning.</p>
                         <p>The nine concern persistent thoughts about gaming, distress when unable to play, needing more time to feel satisfied, failed attempts to cut back, losing other interests, continuing despite problems, hiding how much one plays, playing to escape difficult feelings and putting relationships, education or work at risk.</p>
                         <p>The distinction between enthusiastic play and a disorder is still being studied. Hours played alone tell us little about the impact on someone’s life. For designers, there’s also a reason to look below the clinical threshold. A player can regularly lose sleep over a game without meeting the criteria for a disorder.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=13">Thesis · pp. 12–17 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=13">Thesis · pp. 12–17</a></p>
                     </details>
                     <details>
                         <summary>The Dark Side of Games</summary>
@@ -349,7 +365,7 @@
                         <p><strong>Indirect effects</strong> depend on what else a player would have done with that time.</p>
                         <p><strong>Long-term effects</strong> can emerge as patterns of play become part of a person’s daily routine.</p>
                         <p>These effects can overlap. Pressure from teammates may linger after a match, regular late sessions can cut into sleep, and over time a game may become someone’s main way of coping with stress. Looking at patterns across sessions helped me understand how the game and a player’s circumstances can reinforce each other.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=19">Thesis · pp. 18–29 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=19">Thesis · pp. 18–29</a></p>
                     </details>
                     <details>
                         <summary>The Bright Side of Games</summary>
@@ -357,7 +373,7 @@
                         <p><strong>Short-term effects</strong> include enjoyment, relaxation and flow, the feeling of being completely absorbed in a challenge that suits your skills.</p>
                         <p><strong>Long-term benefits</strong> include opportunities to gain knowledge, develop skills, grow as a person and build relationships.</p>
                         <p>What I found particularly interesting was how these benefits can grow out of the experience of playing together. Working out a strategy with friends can be satisfying in the moment. Over many sessions, the same group may learn to communicate more clearly, trust one another and take on harder challenges together.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=31">Thesis · pp. 30–39 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=31">Thesis · pp. 30–39</a></p>
                     </details>
                     <details>
                         <summary>Learning Mechanisms in Gaming</summary>
@@ -366,7 +382,7 @@
                         <p><strong>Operant conditioning and trial and error.</strong> You try jumping at different points in the cycle. Landing safely encourages you to repeat a particular approach. A fall might discourage a particular move, but it takes another attempt to find out whether the problem was the timing or the distance. Each attempt gives you a chance to test your explanation.</p>
                         <p><strong>Procedural learning.</strong> With practice, the sequence of movements starts to feel automatic. You might be able to make the jump consistently long before you could explain the timing to someone else.</p>
                         <p>What excites me is how much else players can learn along the way. Exploring a city as it stood centuries ago can give historical events a sense of place. Following several moving objects or responding to a sudden change gives players practice in sustaining attention and reacting quickly. What they get to practise depends on the world we build and what we ask them to do in it.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=46">Thesis · pp. 45–46 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=46">Thesis · pp. 45–46</a></p>
                     </details>
                     <details>
                         <summary>Learning and Addiction</summary>
@@ -375,7 +391,7 @@
                         <p><strong>From choice to habit.</strong> With repetition, a familiar cue can start to prompt an action almost automatically. A notification associated with a reward might have us opening a game before we’ve even thought about whether we want to play. The relief of avoiding a loss, such as a broken streak, can reinforce that habit too.</p>
                         <p><strong>When it becomes difficult to stop.</strong> Most habits never become addictions. In my thesis I explored how repeated reinforcement can make a pattern harder to change even as the consequences get worse. Stress, past experiences and a player’s circumstances all influence how that pattern develops.</p>
                         <p>For me, the design challenge is deciding what to reinforce and how often. I want players to feel curious enough to try a new strategy and free to call it a day without worrying about what they’ll lose.</p>
-                        <p><a href="BachelorThesisPatriciaSchultze.pdf#page=48">Thesis · pp. 47–48 ↗</a></p>
+                        <p><a class="link-arrow" href="BachelorThesisPatriciaSchultze.pdf#page=48">Thesis · pp. 47–48</a></p>
                     </details>
                 </div>
             </section>
@@ -407,8 +423,8 @@
                         <h3>The game</h3>
                         <p>Selina is coming to terms with the loss of her parents. She encounters Aniles, a part of herself she initially struggles to accept. The puzzles play with perspective and gravity in the space around you.</p>
                         <div class="story-links">
-                            <a href="https://www.selinavr.com/">Official website ↗</a>
-                            <a href="https://www.meta.com/experiences/selina-mind-at-large/26936442492671236/">Meta Quest Store ↗</a>
+                            <a class="link-arrow" href="https://www.selinavr.com/">Official Website</a>
+                            <a class="link-arrow" href="https://www.meta.com/experiences/selina-mind-at-large/26936442492671236/">Meta Quest Store</a>
                         </div>
                     </div>
                 </div>
@@ -445,7 +461,7 @@
                         <div class="divSlides">
                             <a class="trailer" href="https://www.youtube.com/watch?v=lCr58DfvBDw" target="_blank" rel="noopener noreferrer" aria-label="Watch the Mansion of Time trailer on YouTube (new tab)">
                                 <img src="images/home-mansion.jpg" alt="">
-                                <span>▶ Watch trailer on YouTube ↗</span>
+                                <span class="link-arrow">▶ Watch Trailer on YouTube</span>
                             </a>
                             <img loading="lazy" src="images/MansionOfTimepic.png" alt="The mansion’s dining room on Halloween">
                             <img loading="lazy" src="images/MoT_Room.png" alt="Exploring a room in the mansion">
@@ -464,9 +480,9 @@
                         <p>It’s Halloween in the 1920s, and you’re living the same night over and over. To get back to your own time, you’ll need to explore the mansion, piece together clues and repair your time machine.</p>
                         <p>Inspired by <em>Groundhog Day</em> and <em>Edge of Tomorrow</em>, we wanted each loop to give players a chance to notice something they’d missed. Our team included two programmers, two 2D artists, a 3D artist and an art lead who also handled sound.</p>
                         <div class="story-links">
-                            <a href="https://alz113.itch.io/mansion-of-time">itch.io ↗</a>
-                            <a href="https://nyrasaphira.itch.io/download-mansion-of-time">Download ↗</a>
-                            <a href="https://drive.google.com/file/d/1Reo5lgcrtAqLmMUl-t1t7Gipx1iy4ZhT/view">Presentation ↗</a>
+                            <a class="link-arrow" href="https://alz113.itch.io/mansion-of-time">itch.io</a>
+                            <a class="link-arrow" href="https://nyrasaphira.itch.io/download-mansion-of-time">Download</a>
+                            <a class="link-arrow" href="https://drive.google.com/file/d/1Reo5lgcrtAqLmMUl-t1t7Gipx1iy4ZhT/view">Presentation</a>
                         </div>
                     </div>
                 </div>
@@ -509,7 +525,7 @@
                         <div class="divSlides">
                             <a class="trailer" href="https://www.youtube.com/watch?v=sZsIHahS7MM" target="_blank" rel="noopener noreferrer" aria-label="Watch the Hopsy Flopsy trailer on YouTube (new tab)">
                                 <img src="images/home-hopsy.jpg" alt="">
-                                <span>▶ Watch trailer on YouTube ↗</span>
+                                <span class="link-arrow">▶ Watch Trailer on YouTube</span>
                             </a>
                             <img loading="lazy" src="images/HopsyFlopsie.png" alt="Hopsy Flopsy gameplay">
                             <img loading="lazy" src="images/HF_Lv2Far.png" alt="Overview of the second level">
@@ -524,11 +540,11 @@
                         <p>How does a sea creature get across a city and back to the ocean? In Hopsy Flopsy, you use touch controls to guide it through the streets from an angled, top-down perspective.</p>
                         <p>Our team included five artists, a producer who also programmed and four programmers, one of whom handled sound.</p>
                         <div class="story-links">
-                            <a href="https://www.youtube.com/watch?v=sZsIHahS7MM">Trailer ↗</a>
-                            <a href="https://github.com/AlbertSchiemann/HopsyFlopsyUnity">GitHub ↗</a>
-                            <a href="https://nyrasaphira.itch.io/download-hopsy-flopsy">Download ↗</a>
-                            <a href="https://hammerbuddies.itch.io/hopsy-flopsy">itch.io ↗</a>
-                            <a href="https://docs.google.com/document/d/1WyVc7k2eNsbl33eibc1YwyoVeY1B18aR/edit">Design document ↗</a>
+                            <a class="link-arrow" href="https://www.youtube.com/watch?v=sZsIHahS7MM">Trailer</a>
+                            <a class="link-arrow" href="https://github.com/AlbertSchiemann/HopsyFlopsyUnity">GitHub</a>
+                            <a class="link-arrow" href="https://nyrasaphira.itch.io/download-hopsy-flopsy">Download</a>
+                            <a class="link-arrow" href="https://hammerbuddies.itch.io/hopsy-flopsy">itch.io</a>
+                            <a class="link-arrow" href="https://docs.google.com/document/d/1WyVc7k2eNsbl33eibc1YwyoVeY1B18aR/edit">Design Document</a>
                         </div>
                     </div>
                 </div>
@@ -588,7 +604,7 @@
                         <p>Some of the first versions were incredibly hard. A jump that seemed obvious to its designer could stop a classmate in their tracks. The children watched each other play, exchanged feedback and revised their levels.</p>
                         <p>My favourite part was seeing them figure out which jumps everyone needed to make and where they could leave an extra challenge for the experts. By the end, they could hardly wait to see their parents play.</p>
                         <div class="story-links">
-                            <a href="https://the-l0bster.itch.io/pocket-platformer">Explore the level editor ↗</a>
+                            <a class="link-arrow" href="https://the-l0bster.itch.io/pocket-platformer">Explore the Level Editor</a>
                         </div>
                     </div>
                 </div>
@@ -623,7 +639,7 @@
                         <p>Five coins are scattered around a short platforming level. To collect them all, you’ll need to solve a puzzle and cross platforms that move or disappear beneath your feet.</p>
                         <p>For my first project in a game engine, I had to design about five minutes of play. I used Blueprints to build the platforms and made my first start and win screens.</p>
                         <div class="story-links">
-                            <a href="https://nyrasaphira.itch.io/download-projects">Download ↗</a>
+                            <a class="link-arrow" href="https://nyrasaphira.itch.io/download-projects">Download</a>
                         </div>
                     </div>
                 </div>
@@ -635,10 +651,10 @@
                     <div class="divSlideshowProject" role="group" aria-label="First Unreal Game — project details">
                         <div class="divSlides">
                             <img loading="lazy" src="images/FG_riddle.png" alt="Colour and shape puzzle">
-                            <video preload="none" controls playsinline src="images/FG_disappear.mp4" aria-label="Disappearing platforms"></video>
+                            <video preload="none" controls playsinline poster="images/unreal-disappearing-platforms.webp" src="images/FG_disappear.mp4" aria-label="Disappearing platforms"></video>
                             <img loading="lazy" src="images/FG_jump.png" alt="Platforming challenge">
-                            <video preload="none" controls playsinline src="images/FG_Riddle.mp4" aria-label="Solving the door puzzle"></video>
-                            <video preload="none" controls playsinline src="images/FG_moving.mp4" aria-label="Moving platforms"></video>
+                            <video preload="none" controls playsinline poster="images/unreal-door-puzzle.webp" src="images/FG_Riddle.mp4" aria-label="Solving the door puzzle"></video>
+                            <video preload="none" controls playsinline poster="images/unreal-moving-platforms.webp" src="images/FG_moving.mp4" aria-label="Moving platforms"></video>
                         </div>
                     </div>
                 </div>
@@ -663,7 +679,7 @@
                             <video preload="none" controls playsinline poster="images/fireWater.png" src="images/FW_fireWater.mp4" aria-label="Two-player gameplay"></video>
                             <img loading="lazy" src="images/fireWater.png" alt="Fire and Water level">
                             <img loading="lazy" src="images/FW_help.png" alt="Controls and instructions">
-                            <video preload="none" controls playsinline src="images/FW_teamwork.mp4" aria-label="Players working together"></video>
+                            <video preload="none" controls playsinline poster="images/fire-water-teamwork.webp" src="images/FW_teamwork.mp4" aria-label="Players working together"></video>
                         </div>
                     </div>
                     <div class="story-copy">
@@ -671,10 +687,10 @@
                         <p>One player controls fire, the other water. Touching the opposite element is fatal. Both players have to collect all the squares before the exit doors open.</p>
                         <p>For an exam on clean code, I chose to build a single level inspired by Fireboy and Watergirl, a childhood favourite. After working mostly on UI and saving, I got to plan how the scripts would interact and build character movement and physics from scratch.</p>
                         <div class="story-links">
-                            <a href="https://github.com/NyraSaphira/PatriciaSchultze_Exam_SoftwareEngineering">GitHub ↗</a>
-                            <a href="images/Documentation of the Software Engineering Exam.docx">Exam notes (DOCX) ↗</a>
-                            <a href="https://www.1001spiele.de/abenteuer/fireboy-and-watergirl-1-forest-temple">Inspiration ↗</a>
-                            <a href="#secDuoDash">Verdyn ↗</a>
+                            <a class="link-arrow" href="https://github.com/NyraSaphira/PatriciaSchultze_Exam_SoftwareEngineering">GitHub</a>
+                            <a class="link-arrow" href="images/Documentation of the Software Engineering Exam.docx">Exam Notes (DOCX)</a>
+                            <a class="link-arrow" href="https://www.1001spiele.de/abenteuer/fireboy-and-watergirl-1-forest-temple">Inspiration</a>
+                            <a class="link-arrow" href="#secDuoDash">Verdyn</a>
                         </div>
                     </div>
                 </div>
@@ -687,9 +703,9 @@
                         <div class="divSlides">
                             <img loading="lazy" src="images/classDiagram_Initial.png" alt="Initial class diagram">
                             <img loading="lazy" src="images/classDiagram_finished.png" alt="Final class diagram">
-                            <video preload="none" controls playsinline src="images/FW_diamond.mp4" aria-label="Collecting a square"></video>
-                            <video preload="none" controls playsinline src="images/FW_poison.mp4" aria-label="Hazard interaction"></video>
-                            <video preload="none" controls playsinline src="images/FW_death.mp4" aria-label="Character death"></video>
+                            <video preload="none" controls playsinline poster="images/fire-water-collectible.webp" src="images/FW_diamond.mp4" aria-label="Collecting a square"></video>
+                            <video preload="none" controls playsinline poster="images/fire-water-poison.webp" src="images/FW_poison.mp4" aria-label="Hazard interaction"></video>
+                            <video preload="none" controls playsinline poster="images/fire-water-game-over.webp" src="images/FW_death.mp4" aria-label="Character death"></video>
                         </div>
                     </div>
                 </div>
@@ -711,8 +727,8 @@
                 <div class="story-row">
                     <div class="divSlideshowProject" role="group" aria-label="Carrot Cutter overview">
                         <div class="divSlides">
-                            <video preload="none" controls playsinline poster="images/CarrotCutterBanana.png" src="images/Cut_Video.mp4" aria-label="Carrot Cutter demonstration"></video>
-                            <video preload="none" controls playsinline src="images/cut_möhrenCut.mp4" aria-label="Robot cutting a carrot"></video>
+                            <video preload="none" controls playsinline poster="images/carrot-cutter-demo.webp" src="images/Cut_Video.mp4" aria-label="Carrot Cutter demonstration"></video>
+                            <video preload="none" controls playsinline poster="images/carrot-cutter-cutting.webp" src="images/cut_möhrenCut.mp4" aria-label="Robot cutting a carrot"></video>
                             <img loading="lazy" src="images/Cut_Concept.jpg" alt="Concept sketch">
                             <img loading="lazy" src="images/Cut_Notes.jpg" alt="Project notes">
                             <img loading="lazy" src="images/Cut_Construct.jpg" alt="Construction in progress">
@@ -725,9 +741,9 @@
                         <p>I cut carrots for my horse almost every day. That gave me an idea for our robotics lab. Could we build a machine that divides a carrot into pieces of roughly equal volume, even as it gets narrower?</p>
                         <p>The four of us built a robot that uses a camera to measure fruit and vegetables. One of our biggest challenges was finding a mechanical design that could handle a carrot with the small motors available to us.</p>
                         <div class="story-links">
-                            <a href="https://www.mintgruen.tu-berlin.de/robotikWiki/doku.php?id=projektesose22:ougpublic:start">Lab report ↗</a>
-                            <a href="Robotik/Obst &amp; Gemüse.pptx">Presentation ↗</a>
-                            <a href="Robotik/codeRobotik.zip">Code (ZIP) ↗</a>
+                            <a class="link-arrow" href="https://www.mintgruen.tu-berlin.de/robotikWiki/doku.php?id=projektesose22:ougpublic:start">Lab Report</a>
+                            <a class="link-arrow" href="Robotik/Obst &amp; Gemüse.pptx">Presentation</a>
+                            <a class="link-arrow" href="Robotik/codeRobotik.zip">Code (ZIP)</a>
                         </div>
                     </div>
                 </div>
@@ -772,8 +788,8 @@
                         <p>My mother had often asked if I could “just” build a website for her guesthouse. When we got to choose a topic for a university assignment, I finally had a reason to give it a try.</p>
                         <p>After comparing hotel websites, I wanted to make the essentials easy to find. My mother liked her existing layout, so I kept it familiar and coded the homepage from scratch. The original demo loads Google Maps and Google Fonts.</p>
                         <div class="story-links">
-                            <a href="PensionSchultze/PensionSchultze.html">Open demo ↗</a>
-                            <a href="https://www.pension-schultze.de/">Guesthouse website ↗</a>
+                            <a class="link-arrow" href="PensionSchultze/PensionSchultze.html">Open Demo</a>
+                            <a class="link-arrow" href="https://www.pension-schultze.de/">Guesthouse Website</a>
                         </div>
                     </div>
                 </div>
@@ -814,7 +830,7 @@
                         <h3>The first version</h3>
                         <p>I wanted to show how my games actually play, so I sketched each page and coded the site by hand in 2024. The screenshots show that first version. This was my first time working with responsive breakpoints, and I soon discovered how easily a layout that worked on one phone could fall apart on another.</p>
                         <div class="story-links">
-                            <a href="index.html">Visit Home ↗</a>
+                            <a class="link-arrow" href="index.html">Visit Home</a>
                         </div>
                     </div>
                 </div>

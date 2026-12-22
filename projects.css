@@ -210,6 +210,20 @@
   max-height: 65vh;
 }
 .divSlides > img { cursor: zoom-in; }
+/* The 1280 × 720 game view starts 35px below the window title bar. */
+.divSlides > img.duo-note, .viewer-stage > img.duo-note {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center 92%;
+  clip-path: inset(.7% .4% .7% round 1px);
+}
+.divSlides > img.duo-note {
+  max-width: calc(65vh * 16 / 9);
+  margin-inline: auto;
+}
+.viewer-stage > img.duo-note {
+  width: calc(min(100cqw, 100cqh * 16 / 9) * var(--scale, 1));
+}
 .divSlides .trailer:not([hidden]) {
   display: grid;
   place-items: center;
@@ -238,7 +252,7 @@
 }
 .gallery-controls > button { pointer-events: auto; }
 .divSlideshowProject .project-position button { width: 24px; }
-.story-heading, .story-facts, .story-links {
+.story-heading, .story-facts, .story-links, .thesis-info {
   display: flex;
   align-items: center;
   flex-wrap: wrap;
@@ -249,6 +263,8 @@
 .story-facts { margin: 0; font-size: .94rem; }
 .story-facts dt { font-weight: 600; color: var(--teal); font-size: .83rem; }
 .story-facts dd { margin: .15rem 0 0; }
+.thesis-info { gap: 1rem 1.5rem; }
+.thesis-info .story-links { margin: 0; }
 .thesis-layout {
   display: grid;
   grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);

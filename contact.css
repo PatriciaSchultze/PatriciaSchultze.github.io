@@ -52,15 +52,10 @@ main .focus {
   color: var(--wine);
 }
 .contact-action { display: flex; align-items: center; gap: .4em; }
-.contact-action svg {
+.contact-action::after {
   width: .9em;
   height: .9em;
-  flex: none;
-  fill: none;
-  stroke: currentColor;
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+  margin-left: 0;
 }
 .contact-links a:is(:hover, :focus-visible) .contact-action {
   color: var(--teal);

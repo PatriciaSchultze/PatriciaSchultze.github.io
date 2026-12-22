@@ -46,7 +46,7 @@ function showLarge(slide, index, total) {
     copy.onload = fit;
     fit();
     setZoom(1);
-  } else if (copy.matches('video')) {
+  } else if (copy.matches('video') && slide.currentTime > 0) {
     copy.currentTime = slide.currentTime;
   }
 }

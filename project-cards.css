@@ -4,5 +4,5 @@
 /* Centre the title and both ornaments, excluding the grey page edges. */
 .card img[src$="thesis-cover.png"] { object-position: center 9.6%; clip-path: inset(3%); transform: scale(1.065); }
 .card div { position: relative; padding: 1rem 3.2rem 1rem 1.15rem; }
-.card div::after { content: '→'; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); width: 1.85rem; line-height: 1.85rem; background: var(--mint); border-radius: 50%; text-align: center; }
+.card div::after { content: ''; position: absolute; top: 50%; right: 1rem; transform: translateY(-50%); width: 1.85rem; height: 1.85rem; background: var(--mint) var(--link-arrow) center / 1rem no-repeat; border-radius: 50%; }
 .card p { font-size: .9rem; }
