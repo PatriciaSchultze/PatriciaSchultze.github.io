@@ -8,7 +8,7 @@
         <title>Projects | Patricia Schultze</title>
         <link rel="stylesheet" href="home.css?v=33d2a59e87b9">
         <link rel="stylesheet" href="project-cards.css?v=0e605630d15a">
-        <link rel="stylesheet" href="projects.css?v=fd130f8621f3">
+        <link rel="stylesheet" href="projects.css?v=9a17cd1ecbd8">
         <script defer src="project-cards.js?v=025eb133c47c"></script>
         <link rel="stylesheet" href="gallery.css?v=6385b777b0c0">
         <script defer src="gallery-wheel.js?v=cc95258df6df"></script>
@@ -123,9 +123,10 @@
                         <p>Everyone planned their week in Taiga and wrote their own task cards. Reading a task in someone else’s words sometimes showed me we’d come away from the same meeting with different ideas. I used regular one-to-ones to clear those up, and the leads reviewed completed work each week.</p>
                         <p>I spent the rest of my time on narrative and programming. I decided who lived on Whiskerback Island, described how I imagined each character would look and wrote their backstories. I wrote the introduction and most of the dialogue, with some help from Sam, and programmed the entire dialogue system.</p>
                         <h3>What I learnt</h3>
-                        <p>When some team members stopped coming to meetings, I redistributed their tasks without cutting the scope. One artist ended up doing work we’d planned for three. She kept saying she could manage it, and she delivered everything we’d hoped for. By the end, she was exhausted.</p>
-                        <p>I should have reduced the scope sooner. Next time, I’ll base our plans on how much we’re actually finishing each week. If we keep falling behind, I’ll sit down with the team and agree on what to cut before the extra work falls on one person.</p>
-                        <p>In the final week, bugs we’d found in playtesting took priority. I checked in with the team about who would do what. Only afterwards did three teammates tell me how disappointed they’d been to put their own plans aside. I wish I’d also asked, “What were you hoping to finish this week?”</p>
+                        <p>The workload shifted gradually. Two of our artists would sometimes miss meetings or arrive very late. When their tasks repeatedly went unfinished, we scaled back our plans. I still counted on them to catch up as they’d promised. Whenever we needed a missing asset, our third artist stepped in. I was worried about how much she was taking on, so I checked in with her often. She kept saying she could manage it, and she delivered everything we’d hoped for. By the end, she was exhausted.</p>
+                        <p>I should have recognised when a temporary fix became something we relied on every week. As a producer, it’s my responsibility to keep the workload fair and make sure the people who step up to help aren’t routinely expected to cover for others. I should have pushed for deeper cuts, even while she was still willing to help.</p>
+                        <p>In the last two or three weeks, playtest feedback highlighted changes we needed to make before release. Each teammate and I discussed what they’d take on, how they’d approach it and whether they had enough time. I thought I’d heard everyone out. Afterwards, three teammates told me they’d felt their own priorities had been overlooked.</p>
+                        <p>I stand by the decision to prioritise those changes. Still, I wish I’d taken a step back with each person to understand what they were putting on hold, why it mattered to them and how they felt about the shift in priorities. I could also have explained more clearly why we needed to change course.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Purrfect Catch — production planning">
                         <div class="divSlides">
@@ -159,7 +160,6 @@
                         <div class="divSlides">
                             <img loading="lazy" src="images/verdyn-city.webp" alt="Overgrown streets in Berlin">
                             <img loading="lazy" src="images/verdyn-street.webp" alt="The route through the flooded street">
-                            <img loading="lazy" src="images/verdyn-gameplay.png" alt="Local co-op gameplay in Verdyn">
                             <img loading="lazy" src="images/verdyn-trunks.webp" alt="Crossing the street on fallen trees">
                             <img loading="lazy" src="images/verdyn-poison.webp" alt="Hazardous ground on the way to the tower">
                             <img loading="lazy" src="images/verdyn-tower.webp" alt="The TV tower at the end of the route">
@@ -171,23 +171,24 @@
                         <div class="story-links">
                             <a class="link-arrow" href="https://nyrasaphira.itch.io/download-verdyn">itch.io</a>
                             <a class="link-arrow" href="#secTimer">Time to Play</a>
-                            <a href="#duo-dash">Original Prototype ↓</a>
+                            <a class="link-arrow jump-down" href="#duo-dash">Original Prototype</a>
                         </div>
                     </div>
                 </div>
                 <div class="story-row contribution">
                     <div class="story-copy">
                         <h3>From Duo Dash to Verdyn</h3>
-                        <p>The more people we watched play Duo Dash, the more we noticed things we’d missed during development. I started my two-month rework with the list we’d put together during those playtests. I fixed collision bugs and stopped the camera from jumping when objects blocked its view of either character. I also gave the collectible notes a darker backdrop so they’d be easier to read against bright scenery.</p>
-                        <p>With those fixes in place, I returned to our original concept and rebuilt the first level from scratch. I laid out its three streets to introduce the mechanics one at a time, giving players room to try each one before moving on.</p>
-                        <p>One of my favourite parts was bringing the overgrown city back to life. We’d used so much ivy in Duo Dash that performance suffered. For Verdyn, I used Unreal’s Foliage Painter to place a mix of smaller ivy models, giving the streets more variety. I also reworked materials and reorganised the asset library to reduce the project size.</p>
-                        <p>For my <a href="#secThesis">bachelor’s thesis</a>, I also built an optional playtime timer in Unreal Engine using Widget Blueprints and integrated it into Verdyn.</p>
-                        <p>As a producer, I’d sit down with each artist to work out how much they could realistically take on. Over time, I got a feel for how long different tasks took, but I rarely saw the steps between the initial brief and the finished asset.</p>
-                        <p>For Verdyn, I had to work through those steps myself. I took a model from Blender into Unreal, animated it and worked on its materials and shaders. Even that hands-on experience with the basics helped me understand what went into the artists’ estimates on my next project.</p>
+                        <p>I started with the issues we’d spotted while watching people play Duo Dash. I fixed collision bugs, stopped the camera from jumping when scenery got in the way and gave the collectible notes a darker backdrop to make them easier to read.</p>
+                        <p>I then rebuilt the first level from scratch, using its three streets to introduce the mechanics one at a time. The dense ivy in Duo Dash had slowed the game down, so I used Unreal’s Foliage Painter to give the streets more variety with smaller ivy models.</p>
+                        <h3>What I learnt</h3>
+                        <p>As a producer, I’d plan workloads with the artists, but I rarely saw how they got from a brief to a finished asset. Taking a model from Blender into Unreal, animating it and working on its materials and shaders gave me a better sense of the time behind each step. That helped me understand the artists’ estimates on my next project.</p>
+                        <h3>My bachelor’s thesis</h3>
+                        <p>Verdyn was the setting for the practical part of my <a href="#secThesis">thesis</a>. I built <a href="#secTimer">Time to Play</a> to let players set their own reminders to take a break.</p>
                     </div>
                     <div class="divSlideshowProject" role="group" aria-label="Verdyn — level design and interface">
                         <div class="divSlides">
                             <img loading="lazy" src="images/verdyn-map.webp" alt="Level layout seen from above" data-caption="The first level I rebuilt for Verdyn, seen from above.">
+                            <img loading="lazy" src="images/verdyn-gameplay.png" alt="Local co-op gameplay in Verdyn">
                             <img loading="lazy" src="images/time-to-play-03.jpg" alt="Verdyn main menu with the playtime timer" data-caption="The optional timer I built for my thesis stays visible in the main menu.">
                         </div>
                     </div>
@@ -227,9 +228,9 @@
                     <div class="story-row contribution">
                         <div class="story-copy">
                             <h3>My contribution</h3>
-                            <p>I built the local co-op system and programmed all the gameplay apart from the UI. I also led the programming team and, towards the end, took on more of the coordination as co-producer, making sure everyone knew what they were working on and how the pieces fitted together.</p>
-                            <p>My part in level design was mostly planning. I brainstormed layouts with the team and joined playtests as the streets took shape. To get a feel for the jumps and how the camera could follow them, I went back to Super Mario Odyssey.</p>
-                            <p>In a separate test level, I tried out switches, seesaws and moving platforms with both characters. I also reworked the collectible notes that tell the city’s story, using a teammate’s writing.</p>
+                            <p>I led the programming team and took on more of the project planning as co-producer towards the end. I made sure everyone knew what they were working on and how their tasks fitted into the wider plan.</p>
+                            <p>I programmed the entire game apart from the UI. For example, I built the local co-op system and used a separate test level to try out switches, seesaws and moving platforms with both characters. After revisiting Super Mario Odyssey to see how its camera tracked jumps, I added a slight delay before ours followed a character upwards. I also reworked the collectible notes that tell the city’s story, using a teammate’s writing.</p>
+                            <p>My part in level design was mostly planning. I brainstormed layouts with the team and joined playtests as the streets took shape.</p>
                             <h3>What I learnt</h3>
                             <p>I doubted we had time for a new feature, but I could see how excited people were to build it, so I went along with it. We spent a lot of time on something we eventually cut. I should have trusted my judgement and suggested we finish the essentials first, then revisit the idea if we had time.</p>
                             <p>We chose our roles when we barely knew each other. I underestimated how much responsibility a teammate could take on simply because it was their first project. Next time, I’d revisit those decisions a few weeks in, once we’ve worked together and everyone’s had a chance to see how their role suits them.</p>

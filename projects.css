@@ -326,6 +326,7 @@
 .story-copy p { margin-top: .65rem; }
 .story-copy p + h3, .story-links { margin-top: 1.4rem; }
 .story-links { gap: .55rem; }
+.link-arrow.jump-down::after { transform: scaleY(-1); }
 .story-links a {
   padding: .55rem 1rem;
   border: 1px solid var(--teal);
