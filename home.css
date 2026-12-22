@@ -46,21 +46,9 @@ h3 { font-size: 1.08rem; line-height: 1.35; }
 }
 @media (min-width: 721px) and (max-aspect-ratio: 1/1) {
   .hero::before {
-    /* Only the extra sky and branches are visible above the original artwork. */
-    background: linear-gradient(100deg, #faeddb 10%, #faeddbf5 45%, transparent 68%),
-                url('images/home-landscape-tall.jpg') right calc(100% + 8vw) / 100% max(125vw, 100% + 8vw) no-repeat;
-    filter: saturate(.7);
-    z-index: -2;
-  }
-  .hero::after {
-    content: '';
-    position: absolute;
-    inset: auto 0 0;
-    z-index: -1;
-    aspect-ratio: 3 / 2;
-    background: linear-gradient(100deg, #faeddb 10%, #faeddbf5 45%, transparent 68%),
-                var(--landscape) right bottom / cover no-repeat;
-    mask-image: linear-gradient(transparent 8%, black 30%);
+    background: linear-gradient(100deg, #faeddb 10%, #faeddbf5 45%, transparent 65%),
+                url('images/home-landscape-tall.jpg') right bottom / cover no-repeat;
+    filter: saturate(.74);
   }
 }
 .intro { max-width: clamp(52%, 24rem, 60%); }
@@ -311,9 +299,12 @@ summary::-webkit-details-marker { display: none; }
 }
 .project-position button:is(:hover, [aria-pressed="true"])::before { background: var(--teal); }
 .project-position button[aria-pressed="true"]::before {
-  width: 18px;
-  height: 18px;
-  background: radial-gradient(circle closest-side, var(--teal) 52%, transparent 58% 86%, var(--teal) 91% 96%, transparent);
+  box-sizing: border-box;
+  width: 20px;
+  height: 20px;
+  border: 2px solid var(--teal);
+  padding: 3px;
+  background: var(--teal) content-box;
 }
 @media (max-width: 940px) {
   .cards .card div { padding: .8rem; }
