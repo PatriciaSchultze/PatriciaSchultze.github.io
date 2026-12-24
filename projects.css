@@ -324,6 +324,22 @@
   color: var(--wine);
 }
 .story-copy p { margin-top: .65rem; }
+.reflections { margin-top: 1.5rem; }
+.thesis-note > div + div { margin-top: 1.4rem; }
+@media (min-width: 721px) {
+  .reflections {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    column-gap: clamp(2rem, 4vw, 4rem);
+  }
+  .reflections > h3 { grid-column: 1 / -1; }
+  .thesis-note { grid-template-columns: 1.6fr 1fr; }
+  .thesis-note > div + div { margin-top: 0; }
+  .reflections p, .contribution:has(+ .reflections) p { line-height: 1.5; }
+}
+@media (min-width: 961px) {
+  .contribution:has(+ .reflections) { grid-template-columns: 1.1fr 1fr; }
+}
 .story-copy p + h3, .story-links { margin-top: 1.4rem; }
 .story-links { gap: .55rem; }
 .link-arrow.jump-down::after { transform: scaleY(-1); }

@@ -10,6 +10,33 @@ function slideText(slide) {
   return slide.dataset.caption || slide.alt || slide.getAttribute('aria-label') || slide.title;
 }
 
+// Some mobile players leave the native poster blank until playback starts.
+function showVideoPreview(video) {
+  if (!video.poster || video.currentTime > 0 || !video.paused) return;
+  const preview = document.createElement('button');
+  preview.type = 'button';
+  preview.className = 'video-preview';
+  preview.setAttribute('aria-label', 'Play video – ' + slideText(video));
+  const image = new Image();
+  image.alt = '';
+  image.src = video.poster;
+  preview.append(image);
+  video.after(preview);
+  video.inert = true;
+  function revealPlayer() {
+    video.inert = false;
+    if (preview === document.activeElement) video.focus({ preventScroll: true });
+    preview.remove();
+    video.removeEventListener('play', revealPlayer);
+  }
+  image.onerror = revealPlayer;
+  video.addEventListener('play', revealPlayer);
+  preview.onclick = () => {
+    revealPlayer();
+    video.play().catch(() => { /* Keep native controls available for a retry. */ });
+  };
+}
+
 function setZoom(value) {
   if (!stage.firstElementChild?.matches('img')) return;
   const scale = Math.min(5, Math.max(1, value));
@@ -46,8 +73,10 @@ function showLarge(slide, index, total) {
     copy.onload = fit;
     fit();
     setZoom(1);
-  } else if (copy.matches('video') && slide.currentTime > 0) {
-    copy.currentTime = slide.currentTime;
+  } else if (copy.matches('video')) {
+    copy.inert = false;
+    if (slide.currentTime > 0) copy.currentTime = slide.currentTime;
+    else showVideoPreview(copy);
   }
 }
 
@@ -197,7 +226,7 @@ function setupGallery(container) {
       dots[i].setAttribute('aria-pressed', i === current);
     });
     const slide = slides[current];
-    if (slide.matches("video") && !slide.poster) slide.preload = "metadata";
+    if (slide.matches('video') && !slide.inert) showVideoPreview(slide);
     expand.setAttribute('aria-label', 'Open gallery – ' + slideText(slide));
     if (viewer.open) showLarge(slide, current, slides.length);
   }

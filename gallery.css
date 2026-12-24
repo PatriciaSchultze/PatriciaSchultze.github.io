@@ -1,4 +1,37 @@
 .divSlides > img, .divSlides .trailer { touch-action: pan-y pinch-zoom; }
+.divSlides, .viewer-stage { position: relative; }
+.divSlides video[hidden] + .video-preview { display: none; }
+.divSlides .video-preview, .viewer-stage .video-preview {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  padding: 0;
+  border-radius: 0;
+  background: inherit;
+  cursor: pointer;
+  outline-offset: -4px;
+  touch-action: pan-y pinch-zoom;
+}
+.video-preview img {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  pointer-events: none;
+}
+.video-preview::after {
+  content: '';
+  position: relative;
+  width: clamp(44px, 6vw, 64px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: rgb(0 0 0 / 65%) center / 45% no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='white' d='M6 2 22 12 6 22Z'/%3E%3C/svg%3E");
+}
+.video-preview:is(:hover, :focus-visible)::after { background-color: var(--teal); }
 .gallery-expand {
   grid-area: 1 / 1;
   place-self: start end;
@@ -55,7 +88,7 @@ html:has(.viewer[open]) { overflow: hidden; }
 }
 .viewer-count { font-size: .9rem; font-variant-numeric: tabular-nums; color: var(--mint); }
 .viewer-zoom:not([hidden]) { display: flex; align-items: center; gap: .25rem; }
-.viewer button {
+.viewer button:not(.video-preview) {
   background: #ffffff14;
   color: inherit;
   border-radius: 50%;
@@ -73,7 +106,7 @@ html:has(.viewer[open]) { overflow: hidden; }
   border-radius: 2rem;
 }
 .viewer button:disabled { opacity: .4; cursor: default; }
-.viewer button:enabled:hover { background-color: var(--teal); }
+.viewer button:enabled:not(.video-preview):hover { background-color: var(--teal); }
 .viewer :focus-visible { outline: 2px solid var(--mint); outline-offset: 1px; }
 .viewer-close, .viewer-nav button:last-child { grid-column: 3; justify-self: end; }
 .viewer-nav p {
@@ -114,6 +147,6 @@ html:has(.viewer[open]) { overflow: hidden; }
 .viewer-stage .trailer { display: grid; place-items: center; grid-template: 100% / 100%; }
 @media (max-height: 480px) {
   .viewer-bar, .viewer-nav { padding-block: .2rem; }
-  .viewer button { width: 36px; height: 36px; }
+  .viewer button:not(.video-preview) { width: 36px; height: 36px; }
   .viewer-nav p { font-size: .8rem; }
 }
